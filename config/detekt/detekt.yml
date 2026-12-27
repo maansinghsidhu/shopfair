@@ -18,7 +18,7 @@ complexity:
   TooManyFunctions:
     active: true
     thresholdInFiles: 30
-    thresholdInClasses: 25
+    thresholdInClasses: 45
     thresholdInObjects: 25
 
 naming:

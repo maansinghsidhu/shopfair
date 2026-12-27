@@ -55,229 +55,265 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.headlineSmall,
             )
         }
-
-        // Benchmarks & Appearance
         item {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_defaults_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_region_preset),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        items(RegionalRateProfile.entries) { profile ->
-                            val label = when (profile) {
-                                RegionalRateProfile.INDEPENDENT -> stringResource(R.string.profile_independent)
-                                RegionalRateProfile.DEALER -> stringResource(R.string.profile_dealer)
-                                RegionalRateProfile.NATIONAL_CHAIN -> stringResource(R.string.profile_national_chain)
-                                RegionalRateProfile.RURAL_CUSTOM -> stringResource(R.string.profile_rural_custom)
-                            }
-                            FilterChip(
-                                selected = uiState.preferences.regionalProfile == profile,
-                                onClick = { onSelectRegionalProfile(profile) },
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                                label = { Text(label) },
-                            )
-                        }
-                    }
+            SettingsDefaultsCard(
+                uiState = uiState,
+                onSelectRegionalProfile = onSelectRegionalProfile,
+                onToggleDynamicColor = onToggleDynamicColor,
+            )
+        }
+        item {
+            SettingsBillingCard(
+                uiState = uiState,
+                onOpenPaywall = onOpenPaywall,
+                onRestorePurchases = onRestorePurchases,
+                onToggleTestProPreview = onToggleTestProPreview,
+            )
+        }
+        item {
+            SettingsCloudSyncCard(
+                signedInEmail = uiState.cloudSync.signedInEmail,
+                onSignInGoogle = onSignInGoogle,
+                onSyncNow = onSyncNow,
+                onSignOut = onSignOut,
+            )
+        }
+        item {
+            SettingsPrivacyCard(onOpenPrivacyPolicy = onOpenPrivacyPolicy)
+        }
+    }
+}
 
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.settings_dynamic_color),
-                                style = MaterialTheme.typography.bodyLarge,
-                            )
-                            Text(
-                                text = stringResource(R.string.settings_dynamic_color_sub),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = uiState.preferences.useDynamicColor,
-                            onCheckedChange = onToggleDynamicColor,
-                            modifier = Modifier.testTag("switch_dynamic_color"),
-                        )
+@Composable
+private fun SettingsDefaultsCard(
+    uiState: ShopFairUiState,
+    onSelectRegionalProfile: (RegionalRateProfile) -> Unit,
+    onToggleDynamicColor: (Boolean) -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.settings_defaults_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(R.string.settings_region_preset),
+                style = MaterialTheme.typography.labelLarge,
+            )
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(RegionalRateProfile.entries) { profile ->
+                    val label = when (profile) {
+                        RegionalRateProfile.INDEPENDENT -> stringResource(R.string.profile_independent)
+                        RegionalRateProfile.DEALER -> stringResource(R.string.profile_dealer)
+                        RegionalRateProfile.NATIONAL_CHAIN -> stringResource(R.string.profile_national_chain)
+                        RegionalRateProfile.RURAL_CUSTOM -> stringResource(R.string.profile_rural_custom)
                     }
+                    FilterChip(
+                        selected = uiState.preferences.regionalProfile == profile,
+                        onClick = { onSelectRegionalProfile(profile) },
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                        label = { Text(label) },
+                    )
                 }
             }
-        }
-
-        // Pro Billing & Debug Pro Preview
-        item {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
+            Row(
                 modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.settings_billing_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    if (uiState.entitlement.tier == AppTier.PRO) {
-                        Text(
-                            text = stringResource(R.string.settings_pro_active),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.tertiary,
-                        )
-                    } else {
-                        Button(
-                            onClick = onOpenPaywall,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .defaultMinSize(minHeight = 48.dp)
-                                .testTag("btn_settings_upgrade"),
-                        ) {
-                            Text(stringResource(R.string.settings_upgrade_cta))
-                        }
-                    }
-
-                    OutlinedButton(
-                        onClick = onRestorePurchases,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_settings_restore"),
-                    ) {
-                        Text(stringResource(R.string.settings_restore_purchases))
-                    }
-
-                    if (BuildConfig.DEBUG) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.settings_debug_pro_preview),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                                Text(
-                                    text = stringResource(R.string.settings_debug_pro_sub),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Switch(
-                                checked = uiState.preferences.testProPreview,
-                                onCheckedChange = onToggleTestProPreview,
-                                modifier = Modifier.testTag("switch_debug_pro_preview"),
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
-        // Optional Cloud Sync
-        item {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_cloud_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    val email = uiState.cloudSync.signedInEmail
-                    if (email == null) {
-                        Text(
-                            text = stringResource(R.string.settings_cloud_signed_out),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        OutlinedButton(
-                            onClick = onSignInGoogle,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .defaultMinSize(minHeight = 48.dp)
-                                .testTag("btn_google_signin"),
-                        ) {
-                            Text(stringResource(R.string.settings_google_signin))
-                        }
-                    } else {
-                        Text(
-                            text = stringResource(R.string.settings_cloud_signed_in_fmt, email),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.tertiary,
-                        )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Button(
-                                onClick = onSyncNow,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .defaultMinSize(minHeight = 48.dp)
-                                    .testTag("btn_sync_now"),
-                            ) {
-                                Text(stringResource(R.string.settings_sync_now))
-                            }
-                            OutlinedButton(
-                                onClick = onSignOut,
-                                modifier = Modifier.defaultMinSize(minHeight = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.settings_sign_out))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Privacy & Disclaimer
-        item {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.settings_privacy_section),
-                        style = MaterialTheme.typography.titleMedium,
+                        text = stringResource(R.string.settings_dynamic_color),
+                        style = MaterialTheme.typography.bodyLarge,
                     )
                     Text(
-                        text = stringResource(R.string.settings_disclaimer),
+                        text = stringResource(R.string.settings_dynamic_color_sub),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    OutlinedButton(
-                        onClick = onOpenPrivacyPolicy,
+                }
+                Switch(
+                    checked = uiState.preferences.useDynamicColor,
+                    onCheckedChange = onToggleDynamicColor,
+                    modifier = Modifier.testTag("switch_dynamic_color"),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsBillingCard(
+    uiState: ShopFairUiState,
+    onOpenPaywall: () -> Unit,
+    onRestorePurchases: () -> Unit,
+    onToggleTestProPreview: (Boolean) -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.settings_billing_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (uiState.entitlement.tier == AppTier.PRO) {
+                Text(
+                    text = stringResource(R.string.settings_pro_active),
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            } else {
+                Button(
+                    onClick = onOpenPaywall,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("btn_settings_upgrade"),
+                ) {
+                    Text(stringResource(R.string.settings_upgrade_cta))
+                }
+            }
+            OutlinedButton(
+                onClick = onRestorePurchases,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_settings_restore"),
+            ) {
+                Text(stringResource(R.string.settings_restore_purchases))
+            }
+            if (BuildConfig.DEBUG) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_debug_pro_preview),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Text(
+                            text = stringResource(R.string.settings_debug_pro_sub),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = uiState.preferences.testProPreview,
+                        onCheckedChange = onToggleTestProPreview,
+                        modifier = Modifier.testTag("switch_debug_pro_preview"),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsCloudSyncCard(
+    signedInEmail: String?,
+    onSignInGoogle: () -> Unit,
+    onSyncNow: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.settings_cloud_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            if (signedInEmail == null) {
+                Text(
+                    text = stringResource(R.string.settings_cloud_signed_out),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                OutlinedButton(
+                    onClick = onSignInGoogle,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .defaultMinSize(minHeight = 48.dp)
+                        .testTag("btn_google_signin"),
+                ) {
+                    Text(stringResource(R.string.settings_google_signin))
+                }
+            } else {
+                Text(
+                    text = stringResource(R.string.settings_cloud_signed_in_fmt, signedInEmail),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button(
+                        onClick = onSyncNow,
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .weight(1f)
                             .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_privacy_policy"),
+                            .testTag("btn_sync_now"),
                     ) {
-                        Text(stringResource(R.string.settings_privacy_policy))
+                        Text(stringResource(R.string.settings_sync_now))
+                    }
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        modifier = Modifier.defaultMinSize(minHeight = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.settings_sign_out))
                     }
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SettingsPrivacyCard(onOpenPrivacyPolicy: () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.settings_privacy_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(R.string.settings_disclaimer),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(
+                onClick = onOpenPrivacyPolicy,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_privacy_policy"),
+            ) {
+                Text(stringResource(R.string.settings_privacy_policy))
             }
         }
     }

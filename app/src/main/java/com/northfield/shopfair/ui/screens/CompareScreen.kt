@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.northfield.shopfair.R
 import com.northfield.shopfair.domain.RegionalRateProfile
+import com.northfield.shopfair.domain.RepairEstimate
+import com.northfield.shopfair.domain.ShopComparisonEntry
 import com.northfield.shopfair.ui.ShopFairUiState
 import com.northfield.shopfair.ui.theme.TabularNumberStyle
 import java.util.Locale
@@ -60,164 +62,15 @@ fun CompareScreen(
                 style = MaterialTheme.typography.headlineSmall,
             )
         }
-
-        // Multimodal AI Estimate Scanner Card
+        item { AiScannerPromoCard(onOpenScanner = onOpenScanner) }
+        item { RegionalMatrixCard(entries = uiState.comparisonMatrix) }
         item {
-            Surface(
-                shape = MaterialTheme.shapes.large,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.compare_ai_scanner_card_title),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    Text(
-                        text = stringResource(R.string.compare_ai_scanner_card_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    Button(
-                        onClick = onOpenScanner,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_open_scanner_card"),
-                    ) {
-                        Icon(Icons.Default.DocumentScanner, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(4.dp))
-                        Text(stringResource(R.string.compare_open_scanner))
-                    }
-                }
-            }
+            ExportsActionsCard(
+                onExportPdf = onExportPdf,
+                onExportCsv = onExportCsv,
+                onShareChecklist = onShareChecklist,
+            )
         }
-
-        // Regional Rate Matrix
-        item {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.compare_matrix_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        text = stringResource(R.string.compare_matrix_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    uiState.comparisonMatrix.forEach { entry ->
-                        val profileLabel = when (entry.profile) {
-                            RegionalRateProfile.INDEPENDENT -> stringResource(R.string.profile_independent)
-                            RegionalRateProfile.DEALER -> stringResource(R.string.profile_dealer)
-                            RegionalRateProfile.NATIONAL_CHAIN -> stringResource(R.string.profile_national_chain)
-                            RegionalRateProfile.RURAL_CUSTOM -> stringResource(R.string.profile_rural_custom)
-                        }
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(text = profileLabel, style = MaterialTheme.typography.titleSmall)
-                                Text(
-                                    text = stringResource(R.string.workbench_shop_rate_fmt, entry.hourlyRate.toInt()),
-                                    style = TabularNumberStyle.copy(fontSize = 12.sp),
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Column(horizontalAlignment = Alignment.End) {
-                                Text(
-                                    text = String.format(Locale.US, "$%.0f", entry.grandTotal),
-                                    style = TabularNumberStyle.copy(fontWeight = FontWeight.Bold),
-                                )
-                                val deltaText = if (entry.potentialSavingsVsQuoted >= 0.0) {
-                                    stringResource(R.string.compare_save_delta_fmt, entry.potentialSavingsVsQuoted)
-                                } else {
-                                    stringResource(R.string.compare_more_delta_fmt, -entry.potentialSavingsVsQuoted)
-                                }
-                                Text(
-                                    text = deltaText,
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = if (entry.potentialSavingsVsQuoted > 10.0) {
-                                        MaterialTheme.colorScheme.tertiary
-                                    } else {
-                                        MaterialTheme.colorScheme.onSurfaceVariant
-                                    },
-                                )
-                            }
-                        }
-                    }
-                }
-            }
-        }
-
-        // Export & Share Actions
-        item {
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(
-                    modifier = Modifier.padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.compare_exports_title),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Button(
-                        onClick = onExportPdf,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_export_pdf"),
-                    ) {
-                        Icon(Icons.Default.PictureAsPdf, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(4.dp))
-                        Text(stringResource(R.string.compare_export_pdf))
-                    }
-                    OutlinedButton(
-                        onClick = onExportCsv,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_export_csv"),
-                    ) {
-                        Icon(Icons.Default.TableChart, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(4.dp))
-                        Text(stringResource(R.string.compare_export_csv))
-                    }
-                    OutlinedButton(
-                        onClick = onShareChecklist,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .defaultMinSize(minHeight = 48.dp)
-                            .testTag("btn_share_checklist"),
-                    ) {
-                        Icon(Icons.Default.Share, contentDescription = null)
-                        Spacer(modifier = Modifier.padding(4.dp))
-                        Text(stringResource(R.string.compare_share_checklist))
-                    }
-                }
-            }
-        }
-
-        // Saved Estimates History
         item {
             Text(
                 text = stringResource(R.string.compare_saved_quotes_title, uiState.estimates.size),
@@ -225,41 +78,218 @@ fun CompareScreen(
             )
         }
         items(uiState.estimates, key = { it.id }) { est ->
-            Surface(
-                onClick = { onSelectEstimate(est.id) },
-                shape = MaterialTheme.shapes.medium,
-                color = if (est.id == uiState.activeEstimate.id) {
-                    MaterialTheme.colorScheme.secondaryContainer
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerLow
-                },
+            SavedEstimateRow(
+                estimate = est,
+                isSelected = est.id == uiState.activeEstimate.id,
+                canDelete = uiState.estimates.size > 1,
+                onSelect = { onSelectEstimate(est.id) },
+                onDelete = { onDeleteEstimate(est.id) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun AiScannerPromoCard(onOpenScanner: () -> Unit) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.primaryContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.compare_ai_scanner_card_title),
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Text(
+                text = stringResource(R.string.compare_ai_scanner_card_body),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+            )
+            Button(
+                onClick = onOpenScanner,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .defaultMinSize(minHeight = 48.dp),
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_open_scanner_card"),
             ) {
+                Icon(Icons.Default.DocumentScanner, contentDescription = null)
+                Spacer(modifier = Modifier.padding(4.dp))
+                Text(stringResource(R.string.compare_open_scanner))
+            }
+        }
+    }
+}
+
+@Composable
+private fun RegionalMatrixCard(entries: List<ShopComparisonEntry>) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.compare_matrix_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(R.string.compare_matrix_subtitle),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            entries.forEach { entry ->
+                val profileLabel = when (entry.profile) {
+                    RegionalRateProfile.INDEPENDENT -> stringResource(R.string.profile_independent)
+                    RegionalRateProfile.DEALER -> stringResource(R.string.profile_dealer)
+                    RegionalRateProfile.NATIONAL_CHAIN -> stringResource(R.string.profile_national_chain)
+                    RegionalRateProfile.RURAL_CUSTOM -> stringResource(R.string.profile_rural_custom)
+                }
                 Row(
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
-                        Text(text = est.vehicleLabel, style = MaterialTheme.typography.titleSmall)
+                        Text(text = profileLabel, style = MaterialTheme.typography.titleSmall)
                         Text(
-                            text = "${est.shopName} · ${est.lines.size} items",
-                            style = MaterialTheme.typography.bodySmall,
+                            text = stringResource(R.string.workbench_shop_rate_fmt, entry.hourlyRate.toInt()),
+                            style = TabularNumberStyle.copy(fontSize = 12.sp),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    if (uiState.estimates.size > 1) {
-                        IconButton(
-                            onClick = { onDeleteEstimate(est.id) },
-                            modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = stringResource(R.string.action_delete),
-                            )
+                    Column(horizontalAlignment = Alignment.End) {
+                        Text(
+                            text = String.format(Locale.US, "$%.0f", entry.grandTotal),
+                            style = TabularNumberStyle.copy(fontWeight = FontWeight.Bold),
+                        )
+                        val deltaText = if (entry.potentialSavingsVsQuoted >= 0.0) {
+                            stringResource(R.string.compare_save_delta_fmt, entry.potentialSavingsVsQuoted)
+                        } else {
+                            stringResource(R.string.compare_more_delta_fmt, -entry.potentialSavingsVsQuoted)
                         }
+                        Text(
+                            text = deltaText,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (entry.potentialSavingsVsQuoted > 10.0) {
+                                MaterialTheme.colorScheme.tertiary
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            },
+                        )
                     }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ExportsActionsCard(
+    onExportPdf: () -> Unit,
+    onExportCsv: () -> Unit,
+    onShareChecklist: () -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.compare_exports_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Button(
+                onClick = onExportPdf,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_export_pdf"),
+            ) {
+                Icon(Icons.Default.PictureAsPdf, contentDescription = null)
+                Spacer(modifier = Modifier.padding(4.dp))
+                Text(stringResource(R.string.compare_export_pdf))
+            }
+            OutlinedButton(
+                onClick = onExportCsv,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_export_csv"),
+            ) {
+                Icon(Icons.Default.TableChart, contentDescription = null)
+                Spacer(modifier = Modifier.padding(4.dp))
+                Text(stringResource(R.string.compare_export_csv))
+            }
+            OutlinedButton(
+                onClick = onShareChecklist,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_share_checklist"),
+            ) {
+                Icon(Icons.Default.Share, contentDescription = null)
+                Spacer(modifier = Modifier.padding(4.dp))
+                Text(stringResource(R.string.compare_share_checklist))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SavedEstimateRow(
+    estimate: RepairEstimate,
+    isSelected: Boolean,
+    canDelete: Boolean,
+    onSelect: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    Surface(
+        onClick = onSelect,
+        shape = MaterialTheme.shapes.medium,
+        color = if (isSelected) {
+            MaterialTheme.colorScheme.secondaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceContainerLow
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .defaultMinSize(minHeight = 48.dp),
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = estimate.vehicleLabel, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = "${estimate.shopName} · ${estimate.lines.size} items",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            if (canDelete) {
+                IconButton(
+                    onClick = onDelete,
+                    modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.action_delete),
+                    )
                 }
             }
         }

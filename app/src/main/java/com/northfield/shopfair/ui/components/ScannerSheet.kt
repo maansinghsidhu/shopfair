@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
 import com.northfield.shopfair.R
+import com.northfield.shopfair.domain.AiEstimateScanPayload
 import com.northfield.shopfair.ui.ScannerUiState
 import com.northfield.shopfair.ui.theme.TabularNumberStyle
 import java.util.Locale
@@ -63,35 +64,7 @@ fun ScannerSheet(
                 text = stringResource(R.string.scanner_sheet_title),
                 style = MaterialTheme.typography.headlineSmall,
             )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedButton(
-                    onClick = onTakePhoto,
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .testTag("btn_scan_camera"),
-                ) {
-                    Icon(Icons.Default.CameraAlt, contentDescription = null)
-                    Spacer(modifier = Modifier.padding(2.dp))
-                    Text(stringResource(R.string.scanner_take_photo))
-                }
-                OutlinedButton(
-                    onClick = onPickFile,
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .testTag("btn_scan_pick_file"),
-                ) {
-                    Icon(Icons.Default.Description, contentDescription = null)
-                    Spacer(modifier = Modifier.padding(2.dp))
-                    Text(stringResource(R.string.scanner_pick_file))
-                }
-            }
-
+            ScannerCaptureRow(onTakePhoto = onTakePhoto, onPickFile = onPickFile)
             OutlinedTextField(
                 value = state.rawText,
                 onValueChange = onTextChanged,
@@ -102,33 +75,11 @@ fun ScannerSheet(
                 maxLines = 5,
                 label = { Text(stringResource(R.string.scanner_paste_hint)) },
             )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = { onAnalyzeText(state.rawText) },
-                    enabled = !state.isLoading && state.rawText.isNotBlank(),
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .testTag("btn_scan_analyze_text"),
-                ) {
-                    Text(stringResource(R.string.scanner_run_text))
-                }
-                OutlinedButton(
-                    onClick = onRunSampleScan,
-                    enabled = !state.isLoading,
-                    modifier = Modifier
-                        .weight(1f)
-                        .defaultMinSize(minHeight = 48.dp)
-                        .testTag("btn_scan_sample"),
-                ) {
-                    Text(stringResource(R.string.scanner_run_sample))
-                }
-            }
-
+            ScannerActionRow(
+                state = state,
+                onAnalyzeText = onAnalyzeText,
+                onRunSampleScan = onRunSampleScan,
+            )
             if (state.isLoading) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -141,92 +92,10 @@ fun ScannerSheet(
                     )
                 }
             }
-
             state.lastPayload?.let { payload ->
-                Surface(
-                    shape = MaterialTheme.shapes.medium,
-                    color = MaterialTheme.colorScheme.surfaceContainer,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Column(
-                        modifier = Modifier.padding(14.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                text = payload.vehicleLabel,
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Surface(
-                                shape = MaterialTheme.shapes.small,
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                            ) {
-                                Text(
-                                    text = if (payload.isOfflinePreview) {
-                                        stringResource(R.string.scanner_preview_badge)
-                                    } else {
-                                        stringResource(R.string.scanner_live_badge)
-                                    },
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                )
-                            }
-                        }
-
-                        payload.lines.forEach { line ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                            ) {
-                                Text(
-                                    text = line.description,
-                                    modifier = Modifier.weight(1f),
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                                Text(
-                                    text = String.format(
-                                        Locale.US,
-                                        "%.1fh · $%.0f",
-                                        line.laborHours,
-                                        line.partCost,
-                                    ),
-                                    style = TabularNumberStyle.copy(
-                                        fontSize = MaterialTheme.typography.bodySmall.fontSize,
-                                    ),
-                                )
-                            }
-                        }
-
-                        payload.flaggedNotes.forEach { note ->
-                            Text(
-                                text = "• $note",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.primary,
-                            )
-                        }
-
-                        Button(
-                            onClick = onApplyToWorkbench,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .defaultMinSize(minHeight = 48.dp)
-                                .testTag("btn_scan_apply_quote"),
-                        ) {
-                            Text(stringResource(R.string.scanner_apply_quote))
-                        }
-                    }
-                }
+                ScannerPreviewCard(payload = payload, onApplyToWorkbench = onApplyToWorkbench)
             }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-            ) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                 TextButton(
                     onClick = onDismiss,
                     modifier = Modifier
@@ -237,6 +106,142 @@ fun ScannerSheet(
                 }
             }
             Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun ScannerCaptureRow(onTakePhoto: () -> Unit, onPickFile: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedButton(
+            onClick = onTakePhoto,
+            modifier = Modifier
+                .weight(1f)
+                .defaultMinSize(minHeight = 48.dp)
+                .testTag("btn_scan_camera"),
+        ) {
+            Icon(Icons.Default.CameraAlt, contentDescription = null)
+            Spacer(modifier = Modifier.padding(2.dp))
+            Text(stringResource(R.string.scanner_take_photo))
+        }
+        OutlinedButton(
+            onClick = onPickFile,
+            modifier = Modifier
+                .weight(1f)
+                .defaultMinSize(minHeight = 48.dp)
+                .testTag("btn_scan_pick_file"),
+        ) {
+            Icon(Icons.Default.Description, contentDescription = null)
+            Spacer(modifier = Modifier.padding(2.dp))
+            Text(stringResource(R.string.scanner_pick_file))
+        }
+    }
+}
+
+@Composable
+private fun ScannerActionRow(
+    state: ScannerUiState,
+    onAnalyzeText: (String) -> Unit,
+    onRunSampleScan: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = { onAnalyzeText(state.rawText) },
+            enabled = !state.isLoading && state.rawText.isNotBlank(),
+            modifier = Modifier
+                .weight(1f)
+                .defaultMinSize(minHeight = 48.dp)
+                .testTag("btn_scan_analyze_text"),
+        ) {
+            Text(stringResource(R.string.scanner_run_text))
+        }
+        OutlinedButton(
+            onClick = onRunSampleScan,
+            enabled = !state.isLoading,
+            modifier = Modifier
+                .weight(1f)
+                .defaultMinSize(minHeight = 48.dp)
+                .testTag("btn_scan_sample"),
+        ) {
+            Text(stringResource(R.string.scanner_run_sample))
+        }
+    }
+}
+
+@Composable
+private fun ScannerPreviewCard(
+    payload: AiEstimateScanPayload,
+    onApplyToWorkbench: () -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(text = payload.vehicleLabel, style = MaterialTheme.typography.titleSmall)
+                Surface(
+                    shape = MaterialTheme.shapes.small,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Text(
+                        text = if (payload.isOfflinePreview) {
+                            stringResource(R.string.scanner_preview_badge)
+                        } else {
+                            stringResource(R.string.scanner_live_badge)
+                        },
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                    )
+                }
+            }
+            payload.lines.forEach { line ->
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(
+                        text = line.description,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
+                    Text(
+                        text = String.format(Locale.US, "%.1fh · $%.0f", line.laborHours, line.partCost),
+                        style = TabularNumberStyle.copy(fontSize = MaterialTheme.typography.bodySmall.fontSize),
+                    )
+                }
+            }
+            payload.flaggedNotes.forEach { note ->
+                Text(
+                    text = "• $note",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            Button(
+                onClick = onApplyToWorkbench,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = 48.dp)
+                    .testTag("btn_scan_apply_quote"),
+            ) {
+                Text(stringResource(R.string.scanner_apply_quote))
+            }
         }
     }
 }

@@ -1,6 +1,7 @@
 package com.northfield.shopfair.ui
 
 import android.app.Activity
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -59,6 +60,7 @@ import com.northfield.shopfair.ui.screens.CompareScreen
 import com.northfield.shopfair.ui.screens.SettingsScreen
 import com.northfield.shopfair.ui.screens.WorkbenchScreen
 import com.northfield.shopfair.ui.theme.ShopFairTheme
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -70,24 +72,18 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
     val activity = context as? Activity
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
-
     var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
 
     val filePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
     ) { uri ->
-        if (uri != null) {
-            viewModel.scanSharedOrPickedUri(uri)
-        }
+        if (uri != null) viewModel.scanSharedOrPickedUri(uri)
     }
-
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture(),
     ) { success ->
         val uri = pendingCameraUri
-        if (success && uri != null) {
-            viewModel.scanSharedOrPickedUri(uri)
-        }
+        if (success && uri != null) viewModel.scanSharedOrPickedUri(uri)
     }
 
     LaunchedEffect(uiState.snackbarMessage) {
@@ -105,30 +101,22 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
                 .semantics { testTagsAsResourceId = true },
         ) {
             val useRail = maxWidth >= 600.dp
-
             Scaffold(
                 topBar = {
                     ShopFairTopBar(
                         vehicleLabel = uiState.activeEstimate.vehicleLabel,
                         isPro = uiState.entitlement.tier == AppTier.PRO,
-                        onBadgeClick = { viewModel.openPaywall() },
+                        onBadgeClick = viewModel::openPaywall,
                         onScanClick = { viewModel.openScanner(requireProGate = true) },
                     )
                 },
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                 bottomBar = {
                     if (!useRail) {
-                        NavigationBar {
-                            AppDestination.entries.forEach { dest ->
-                                NavigationBarItem(
-                                    selected = uiState.destination == dest,
-                                    onClick = { viewModel.navigateTo(dest) },
-                                    icon = { Icon(destIcon(dest), contentDescription = null) },
-                                    label = { Text(destLabel(dest)) },
-                                    modifier = Modifier.testTag(destTag(dest)),
-                                )
-                            }
-                        }
+                        ShopFairBottomBar(
+                            current = uiState.destination,
+                            onSelect = viewModel::navigateTo,
+                        )
                     }
                 },
             ) { innerPadding ->
@@ -138,90 +126,19 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
                         .padding(innerPadding),
                 ) {
                     if (useRail) {
-                        NavigationRail {
-                            AppDestination.entries.forEach { dest ->
-                                NavigationRailItem(
-                                    selected = uiState.destination == dest,
-                                    onClick = { viewModel.navigateTo(dest) },
-                                    icon = { Icon(destIcon(dest), contentDescription = null) },
-                                    label = { Text(destLabel(dest)) },
-                                    modifier = Modifier.testTag(destTag(dest)),
-                                )
-                            }
-                        }
-                    }
-
-                    val contentModifier = Modifier.weight(1f)
-                    when (uiState.destination) {
-                        AppDestination.WORKBENCH -> WorkbenchScreen(
-                            uiState = uiState,
-                            onSelectRate = viewModel::updateShopHourlyRate,
-                            onSwitchPartTier = viewModel::switchAllPartsTier,
-                            onSaveLine = viewModel::addOrUpdateLineItem,
-                            onDeleteLine = viewModel::deleteLineItem,
-                            onSelectEstimate = viewModel::selectEstimate,
-                            onCreateQuote = viewModel::createNewBlankEstimate,
-                            onLoadBrakeSample = viewModel::loadBrakeCheckPreset,
-                            onOpenCatalog = { viewModel.navigateTo(AppDestination.CATALOG) },
-                            onOpenScanner = { viewModel.openScanner(requireProGate = true) },
-                            modifier = contentModifier,
-                        )
-
-                        AppDestination.COMPARE -> CompareScreen(
-                            uiState = uiState,
-                            onOpenScanner = { viewModel.openScanner(requireProGate = true) },
-                            onShareChecklist = {
-                                val intent = viewModel.buildChecklistShareIntent()
-                                context.startActivity(Intent.createChooser(intent, null))
-                            },
-                            onExportCsv = {
-                                scope.launch {
-                                    viewModel.exportCsvShareIntent().onSuccess { intent ->
-                                        context.startActivity(Intent.createChooser(intent, null))
-                                    }
-                                }
-                            },
-                            onExportPdf = {
-                                scope.launch {
-                                    viewModel.exportPdfShareIntent().onSuccess { intent ->
-                                        context.startActivity(Intent.createChooser(intent, null))
-                                    }
-                                }
-                            },
-                            onSelectEstimate = {
-                                viewModel.selectEstimate(it)
-                                viewModel.navigateTo(AppDestination.WORKBENCH)
-                            },
-                            onDeleteEstimate = viewModel::deleteEstimate,
-                            modifier = contentModifier,
-                        )
-
-                        AppDestination.CATALOG -> CatalogScreen(
-                            onAddJobToEstimate = { job ->
-                                viewModel.addFlatRateJobToActiveEstimate(job)
-                            },
-                            modifier = contentModifier,
-                        )
-
-                        AppDestination.SETTINGS -> SettingsScreen(
-                            uiState = uiState,
-                            onToggleDynamicColor = viewModel::setDynamicColor,
-                            onSelectRegionalProfile = viewModel::setDefaultRegionalProfile,
-                            onOpenPaywall = viewModel::openPaywall,
-                            onRestorePurchases = viewModel::restorePurchases,
-                            onToggleTestProPreview = viewModel::setTestProPreview,
-                            onSignInGoogle = { viewModel.signInWithGoogle(activity) },
-                            onSyncNow = viewModel::syncQuotesNow,
-                            onSignOut = viewModel::signOut,
-                            onOpenPrivacyPolicy = {
-                                val url = "https://maansinghsidhu.github.io/" +
-                                    "northfield-software-ltd/privacy-policy.html#shopfair"
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-                                runCatching { context.startActivity(intent) }
-                            },
-                            modifier = contentModifier,
+                        ShopFairNavRail(
+                            current = uiState.destination,
+                            onSelect = viewModel::navigateTo,
                         )
                     }
+                    ShopFairScreenHost(
+                        uiState = uiState,
+                        viewModel = viewModel,
+                        context = context,
+                        activity = activity,
+                        scope = scope,
+                        modifier = Modifier.weight(1f),
+                    )
                 }
             }
 
@@ -240,9 +157,7 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
                     onTextChanged = viewModel::updateScannerText,
                     onAnalyzeText = viewModel::runTextScan,
                     onRunSampleScan = viewModel::runSampleScan,
-                    onPickFile = {
-                        filePickerLauncher.launch(arrayOf("image/*", "application/pdf"))
-                    },
+                    onPickFile = { filePickerLauncher.launch(arrayOf("image/*", "application/pdf")) },
                     onTakePhoto = {
                         val scanDir = File(context.cacheDir, "scans").apply { mkdirs() }
                         val photoFile = File(scanDir, "quote-${System.currentTimeMillis()}.jpg")
@@ -258,6 +173,116 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
                     onDismiss = viewModel::closeScanner,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun ShopFairScreenHost(
+    uiState: ShopFairUiState,
+    viewModel: ShopFairViewModel,
+    context: Context,
+    activity: Activity?,
+    scope: CoroutineScope,
+    modifier: Modifier = Modifier,
+) {
+    when (uiState.destination) {
+        AppDestination.WORKBENCH -> WorkbenchScreen(
+            uiState = uiState,
+            onSelectRate = viewModel::updateShopHourlyRate,
+            onSwitchPartTier = viewModel::switchAllPartsTier,
+            onSaveLine = viewModel::addOrUpdateLineItem,
+            onDeleteLine = viewModel::deleteLineItem,
+            onSelectEstimate = viewModel::selectEstimate,
+            onCreateQuote = viewModel::createNewBlankEstimate,
+            onLoadBrakeSample = viewModel::loadBrakeCheckPreset,
+            onOpenCatalog = { viewModel.navigateTo(AppDestination.CATALOG) },
+            onOpenScanner = { viewModel.openScanner(requireProGate = true) },
+            modifier = modifier,
+        )
+        AppDestination.COMPARE -> CompareScreen(
+            uiState = uiState,
+            onOpenScanner = { viewModel.openScanner(requireProGate = true) },
+            onShareChecklist = {
+                context.startActivity(Intent.createChooser(viewModel.buildChecklistShareIntent(), null))
+            },
+            onExportCsv = {
+                scope.launch {
+                    viewModel.exportCsvShareIntent().onSuccess { intent ->
+                        context.startActivity(Intent.createChooser(intent, null))
+                    }
+                }
+            },
+            onExportPdf = {
+                scope.launch {
+                    viewModel.exportPdfShareIntent().onSuccess { intent ->
+                        context.startActivity(Intent.createChooser(intent, null))
+                    }
+                }
+            },
+            onSelectEstimate = {
+                viewModel.selectEstimate(it)
+                viewModel.navigateTo(AppDestination.WORKBENCH)
+            },
+            onDeleteEstimate = viewModel::deleteEstimate,
+            modifier = modifier,
+        )
+        AppDestination.CATALOG -> CatalogScreen(
+            onAddJobToEstimate = viewModel::addFlatRateJobToActiveEstimate,
+            modifier = modifier,
+        )
+        AppDestination.SETTINGS -> SettingsScreen(
+            uiState = uiState,
+            onToggleDynamicColor = viewModel::setDynamicColor,
+            onSelectRegionalProfile = viewModel::setDefaultRegionalProfile,
+            onOpenPaywall = viewModel::openPaywall,
+            onRestorePurchases = viewModel::restorePurchases,
+            onToggleTestProPreview = viewModel::setTestProPreview,
+            onSignInGoogle = { viewModel.signInWithGoogle(activity) },
+            onSyncNow = viewModel::syncQuotesNow,
+            onSignOut = viewModel::signOut,
+            onOpenPrivacyPolicy = {
+                val url = "https://maansinghsidhu.github.io/" +
+                    "northfield-software-ltd/privacy-policy.html#shopfair"
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+            },
+            modifier = modifier,
+        )
+    }
+}
+
+@Composable
+private fun ShopFairBottomBar(
+    current: AppDestination,
+    onSelect: (AppDestination) -> Unit,
+) {
+    NavigationBar {
+        AppDestination.entries.forEach { dest ->
+            NavigationBarItem(
+                selected = current == dest,
+                onClick = { onSelect(dest) },
+                icon = { Icon(destIcon(dest), contentDescription = null) },
+                label = { Text(destLabel(dest)) },
+                modifier = Modifier.testTag(destTag(dest)),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ShopFairNavRail(
+    current: AppDestination,
+    onSelect: (AppDestination) -> Unit,
+) {
+    NavigationRail {
+        AppDestination.entries.forEach { dest ->
+            NavigationRailItem(
+                selected = current == dest,
+                onClick = { onSelect(dest) },
+                icon = { Icon(destIcon(dest), contentDescription = null) },
+                label = { Text(destLabel(dest)) },
+                modifier = Modifier.testTag(destTag(dest)),
+            )
         }
     }
 }
@@ -294,7 +319,6 @@ private fun ShopFairTopBar(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-
             Surface(
                 onClick = onBadgeClick,
                 shape = MaterialTheme.shapes.small,
@@ -326,7 +350,6 @@ private fun ShopFairTopBar(
                     )
                 }
             }
-
             IconButton(
                 onClick = onScanClick,
                 modifier = Modifier

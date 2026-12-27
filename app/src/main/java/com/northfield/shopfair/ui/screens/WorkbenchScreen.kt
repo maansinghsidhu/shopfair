@@ -87,150 +87,34 @@ fun WorkbenchScreen(
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val isSplitPane = maxWidth >= 600.dp
-
         if (isSplitPane) {
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                LazyColumn(
-                    modifier = Modifier.weight(1.05f),
-                    contentPadding = PaddingValues(vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    item {
-                        EstimateSwitcherBar(
-                            uiState = uiState,
-                            onSelectEstimate = onSelectEstimate,
-                            onNewQuote = { showNewQuoteDialog = true },
-                            onBrakeSample = onLoadBrakeSample,
-                        )
-                    }
-                    item {
-                        ControlsPanel(
-                            uiState = uiState,
-                            onSelectRate = onSelectRate,
-                            onSwitchPartTier = onSwitchPartTier,
-                        )
-                    }
-                    item {
-                        LineHeaderActions(
-                            lineCount = uiState.activeEstimate.lines.size,
-                            onAddLine = { showAddLineDialog = true },
-                            onBrowseCatalog = onOpenCatalog,
-                            onOpenScanner = onOpenScanner,
-                        )
-                    }
-                    if (uiState.activeEstimate.lines.isEmpty()) {
-                        item { EmptyLinesCard(onBrowseCatalog = onOpenCatalog) }
-                    } else {
-                        itemsIndexed(
-                            items = uiState.activeEstimate.lines,
-                            key = { _, item -> item.id },
-                        ) { index, line ->
-                            val audit = uiState.auditSummary.lineAudits.getOrNull(index)
-                            EstimateLineCard(
-                                index = index,
-                                line = line,
-                                benchmarkLow = audit?.benchmarkHoursLow ?: line.laborHoursCharged,
-                                benchmarkHigh = audit?.benchmarkHoursHigh ?: line.laborHoursCharged,
-                                markupRatio = audit?.markupRatio ?: 1.0,
-                                laborRating = audit?.laborFairness ?: FairnessRating.FAIR,
-                                onEdit = { editingLine = line },
-                                onDelete = { onDeleteLine(line.id) },
-                            )
-                        }
-                    }
-                }
-
-                LazyColumn(
-                    modifier = Modifier.weight(0.95f),
-                    contentPadding = PaddingValues(vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    item {
-                        DualArcFairnessGauge(
-                            summary = uiState.auditSummary,
-                            shopHourlyRate = uiState.activeEstimate.parameters.shopHourlyRate,
-                            onSelectRate = onSelectRate,
-                        )
-                    }
-                    item {
-                        QuoteKpiStrip(uiState = uiState)
-                    }
-                    item {
-                        OverlapAndQuestionsCard(uiState = uiState)
-                    }
-                }
-            }
+            WorkbenchSplitPane(
+                uiState = uiState,
+                onSelectRate = onSelectRate,
+                onSwitchPartTier = onSwitchPartTier,
+                onSelectEstimate = onSelectEstimate,
+                onNewQuote = { showNewQuoteDialog = true },
+                onLoadBrakeSample = onLoadBrakeSample,
+                onAddLine = { showAddLineDialog = true },
+                onEditLine = { editingLine = it },
+                onDeleteLine = onDeleteLine,
+                onOpenCatalog = onOpenCatalog,
+                onOpenScanner = onOpenScanner,
+            )
         } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                item {
-                    EstimateSwitcherBar(
-                        uiState = uiState,
-                        onSelectEstimate = onSelectEstimate,
-                        onNewQuote = { showNewQuoteDialog = true },
-                        onBrakeSample = onLoadBrakeSample,
-                    )
-                }
-                item {
-                    DualArcFairnessGauge(
-                        summary = uiState.auditSummary,
-                        shopHourlyRate = uiState.activeEstimate.parameters.shopHourlyRate,
-                        onSelectRate = onSelectRate,
-                    )
-                }
-                item {
-                    QuoteKpiStrip(uiState = uiState)
-                }
-                item {
-                    ControlsPanel(
-                        uiState = uiState,
-                        onSelectRate = onSelectRate,
-                        onSwitchPartTier = onSwitchPartTier,
-                    )
-                }
-                item {
-                    LineHeaderActions(
-                        lineCount = uiState.activeEstimate.lines.size,
-                        onAddLine = { showAddLineDialog = true },
-                        onBrowseCatalog = onOpenCatalog,
-                        onOpenScanner = onOpenScanner,
-                    )
-                }
-                if (uiState.activeEstimate.lines.isEmpty()) {
-                    item { EmptyLinesCard(onBrowseCatalog = onOpenCatalog) }
-                } else {
-                    itemsIndexed(
-                        items = uiState.activeEstimate.lines,
-                        key = { _, item -> item.id },
-                    ) { index, line ->
-                        val audit = uiState.auditSummary.lineAudits.getOrNull(index)
-                        EstimateLineCard(
-                            index = index,
-                            line = line,
-                            benchmarkLow = audit?.benchmarkHoursLow ?: line.laborHoursCharged,
-                            benchmarkHigh = audit?.benchmarkHoursHigh ?: line.laborHoursCharged,
-                            markupRatio = audit?.markupRatio ?: 1.0,
-                            laborRating = audit?.laborFairness ?: FairnessRating.FAIR,
-                            onEdit = { editingLine = line },
-                            onDelete = { onDeleteLine(line.id) },
-                        )
-                    }
-                }
-                item {
-                    OverlapAndQuestionsCard(uiState = uiState)
-                }
-                item {
-                    Spacer(modifier = Modifier.height(16.dp))
-                }
-            }
+            WorkbenchCompactPane(
+                uiState = uiState,
+                onSelectRate = onSelectRate,
+                onSwitchPartTier = onSwitchPartTier,
+                onSelectEstimate = onSelectEstimate,
+                onNewQuote = { showNewQuoteDialog = true },
+                onLoadBrakeSample = onLoadBrakeSample,
+                onAddLine = { showAddLineDialog = true },
+                onEditLine = { editingLine = it },
+                onDeleteLine = onDeleteLine,
+                onOpenCatalog = onOpenCatalog,
+                onOpenScanner = onOpenScanner,
+            )
         }
     }
 
@@ -257,6 +141,169 @@ fun WorkbenchScreen(
             },
             onDismiss = { showNewQuoteDialog = false },
         )
+    }
+}
+
+@Composable
+private fun WorkbenchSplitPane(
+    uiState: ShopFairUiState,
+    onSelectRate: (Double) -> Unit,
+    onSwitchPartTier: (PartType) -> Unit,
+    onSelectEstimate: (String) -> Unit,
+    onNewQuote: () -> Unit,
+    onLoadBrakeSample: () -> Unit,
+    onAddLine: () -> Unit,
+    onEditLine: (EstimateLineItem) -> Unit,
+    onDeleteLine: (String) -> Unit,
+    onOpenCatalog: () -> Unit,
+    onOpenScanner: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        LazyColumn(
+            modifier = Modifier.weight(1.05f),
+            contentPadding = PaddingValues(vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                EstimateSwitcherBar(
+                    uiState = uiState,
+                    onSelectEstimate = onSelectEstimate,
+                    onNewQuote = onNewQuote,
+                    onBrakeSample = onLoadBrakeSample,
+                )
+            }
+            item {
+                ControlsPanel(
+                    uiState = uiState,
+                    onSelectRate = onSelectRate,
+                    onSwitchPartTier = onSwitchPartTier,
+                )
+            }
+            item {
+                LineHeaderActions(
+                    lineCount = uiState.activeEstimate.lines.size,
+                    onAddLine = onAddLine,
+                    onBrowseCatalog = onOpenCatalog,
+                    onOpenScanner = onOpenScanner,
+                )
+            }
+            if (uiState.activeEstimate.lines.isEmpty()) {
+                item { EmptyLinesCard(onBrowseCatalog = onOpenCatalog) }
+            } else {
+                itemsIndexed(
+                    items = uiState.activeEstimate.lines,
+                    key = { _, item -> item.id },
+                ) { index, line ->
+                    val audit = uiState.auditSummary.lineAudits.getOrNull(index)
+                    EstimateLineCard(
+                        index = index,
+                        line = line,
+                        benchmarkLow = audit?.benchmarkHoursLow ?: line.laborHoursCharged,
+                        benchmarkHigh = audit?.benchmarkHoursHigh ?: line.laborHoursCharged,
+                        markupRatio = audit?.markupRatio ?: 1.0,
+                        laborRating = audit?.laborFairness ?: FairnessRating.FAIR,
+                        onEdit = { onEditLine(line) },
+                        onDelete = { onDeleteLine(line.id) },
+                    )
+                }
+            }
+        }
+
+        LazyColumn(
+            modifier = Modifier.weight(0.95f),
+            contentPadding = PaddingValues(vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                DualArcFairnessGauge(
+                    summary = uiState.auditSummary,
+                    shopHourlyRate = uiState.activeEstimate.parameters.shopHourlyRate,
+                    onSelectRate = onSelectRate,
+                )
+            }
+            item { QuoteKpiStrip(uiState = uiState) }
+            item { OverlapAndQuestionsCard(uiState = uiState) }
+        }
+    }
+}
+
+@Composable
+private fun WorkbenchCompactPane(
+    uiState: ShopFairUiState,
+    onSelectRate: (Double) -> Unit,
+    onSwitchPartTier: (PartType) -> Unit,
+    onSelectEstimate: (String) -> Unit,
+    onNewQuote: () -> Unit,
+    onLoadBrakeSample: () -> Unit,
+    onAddLine: () -> Unit,
+    onEditLine: (EstimateLineItem) -> Unit,
+    onDeleteLine: (String) -> Unit,
+    onOpenCatalog: () -> Unit,
+    onOpenScanner: () -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        item {
+            EstimateSwitcherBar(
+                uiState = uiState,
+                onSelectEstimate = onSelectEstimate,
+                onNewQuote = onNewQuote,
+                onBrakeSample = onLoadBrakeSample,
+            )
+        }
+        item {
+            DualArcFairnessGauge(
+                summary = uiState.auditSummary,
+                shopHourlyRate = uiState.activeEstimate.parameters.shopHourlyRate,
+                onSelectRate = onSelectRate,
+            )
+        }
+        item { QuoteKpiStrip(uiState = uiState) }
+        item {
+            ControlsPanel(
+                uiState = uiState,
+                onSelectRate = onSelectRate,
+                onSwitchPartTier = onSwitchPartTier,
+            )
+        }
+        item {
+            LineHeaderActions(
+                lineCount = uiState.activeEstimate.lines.size,
+                onAddLine = onAddLine,
+                onBrowseCatalog = onOpenCatalog,
+                onOpenScanner = onOpenScanner,
+            )
+        }
+        if (uiState.activeEstimate.lines.isEmpty()) {
+            item { EmptyLinesCard(onBrowseCatalog = onOpenCatalog) }
+        } else {
+            itemsIndexed(
+                items = uiState.activeEstimate.lines,
+                key = { _, item -> item.id },
+            ) { index, line ->
+                val audit = uiState.auditSummary.lineAudits.getOrNull(index)
+                EstimateLineCard(
+                    index = index,
+                    line = line,
+                    benchmarkLow = audit?.benchmarkHoursLow ?: line.laborHoursCharged,
+                    benchmarkHigh = audit?.benchmarkHoursHigh ?: line.laborHoursCharged,
+                    markupRatio = audit?.markupRatio ?: 1.0,
+                    laborRating = audit?.laborFairness ?: FairnessRating.FAIR,
+                    onEdit = { onEditLine(line) },
+                    onDelete = { onDeleteLine(line.id) },
+                )
+            }
+        }
+        item { OverlapAndQuestionsCard(uiState = uiState) }
+        item { Spacer(modifier = Modifier.height(16.dp)) }
     }
 }
 
