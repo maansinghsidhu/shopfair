@@ -1,0 +1,6 @@
+Version initiale commerciale de ShopFair :
+- Tachymètre interactif double pour la main-d'œuvre et les marges de pièces.
+- Plus de 120 références de temps barémés automobiles hors-ligne.
+- Détecteur automatique de chevauchement d'horaires sur assemblages partagés.
+- Scanner de devis par IA Gemini 2.5 Flash et export PDF de second avis (Pro).
+- Widget d'écran d'accueil, raccourcis d'application et support de 13 langues.

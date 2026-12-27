@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">مراجع عروض أسعار مواصفات الورشة</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">طاولة العمل</string>
+    <string name="nav_compare">مقارنة</string>
+    <string name="nav_catalog">الأسعار الثابتة</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="tier_free_badge">مجاني</string>
+    <string name="tier_pro_badge">برو</string>
+    <string name="cd_scan_estimate">مسح تقدير ورقي أو PDF</string>
+    <string name="cd_open_paywall">الترقية إلى ShopFair Pro</string>
+    <string name="cd_add_line_item">إضافة عنصر بند الإصلاح</string>
+    <string name="cd_delete_line_item">إزالة عنصر بند الإصلاح</string>
+    <string name="cd_edit_line_item">تعديل عنصر بند الإصلاح</string>
+    <string name="cd_gauge_semantics">مقياس عداد سرعة عدالة ساعات العمل وهوامش قطع الغيار</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">فحص الفرامل</string>
+    <string name="shortcut_brake_long">فحص عرض أسعار الفرامل</string>
+    <string name="shortcut_scan_short">مسح العرض</string>
+    <string name="shortcut_scan_long">مسح تقدير جديد</string>
+    <string name="shortcut_catalog_short">الأسعار الثابتة</string>
+    <string name="shortcut_catalog_long">فتح دليل الأسعار الثابتة</string>
+    <string name="widget_description">إجمالي عروض أسعار الميكانيكي النشط، درجة العدالة، ومسح التقدير السريع.</string>
+    <string name="widget_score_fmt">الدرجة %1$d/100</string>
+    <string name="widget_scan_cta">مسح</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">التقدير النشط</string>
+    <string name="workbench_new_quote">عرض جديد</string>
+    <string name="workbench_load_brake_sample">فحص الفرامل</string>
+    <string name="workbench_gauge_title">عداد العمل &amp; هامش الربح</string>
+    <string name="workbench_score_label">درجة العدالة</string>
+    <string name="workbench_quoted_total">الإجمالي المعروض</string>
+    <string name="workbench_fair_range">النطاق العادل</string>
+    <string name="workbench_potential_savings">التوفير المتوقع</string>
+    <string name="workbench_verdict_fair">عرض عادل</string>
+    <string name="workbench_verdict_slightly_high">مرتفع قليلاً</string>
+    <string name="workbench_verdict_overpriced">مبالغ في سعره</string>
+    <string name="workbench_labor_arc_label">العمل %1$.1fh / %2$.1fh كتاب</string>
+    <string name="workbench_markup_arc_label">القطع %1$.2fx هامش</string>
+    <string name="workbench_shop_rate_label">معدل الورشة بالساعة</string>
+    <string name="workbench_shop_rate_fmt">$%1$d/ساعة</string>
+    <string name="workbench_supplies_pct_fmt">المستلزمات %1$.1f%% ($%2$.0f)</string>
+    <string name="workbench_supplies_label" formatted="false">مستلزمات الورشة %</string>
+    <string name="workbench_hazmat_label">المواد الخطرة والأساسية ($)</string>
+    <string name="workbench_part_tier_label">فئة القطع</string>
+    <string name="part_type_oem">أصلي OEM</string>
+    <string name="part_type_aftermarket">تجارية Aftermarket</string>
+    <string name="part_type_reman">مجددة Reman</string>
+    <string name="workbench_oem_savings_fmt">التحول إلى القطع التجارية يوفر ~$%1$.0f</string>
+    <string name="workbench_lines_header">بنود التقدير (%1$d)</string>
+    <string name="workbench_add_custom_line">إضافة بند</string>
+    <string name="workbench_browse_flat_rate">120+ وظيفة</string>
+    <string name="workbench_scan_ai_cta">مسح العرض بالذكاء الاصطناعي</string>
+    <string name="workbench_empty_title">لا توجد بنود إصلاح بعد</string>
+    <string name="workbench_empty_body">أضف وظيفة من دليل الأسعار الثابتة غير المتصل (120+) أو امح عرض أسعار ورقي للميكانيكي.</string>
+    <string name="workbench_line_hrs_fmt">محسوب %1$.1fh (الكتاب %2$.1f–%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">القطع $%1$.0f (%2$.2fx)</string>
+    <string name="workbench_overlap_header">عمالة الفك المتداخلة</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: ~%3$.1fh تداخل (~$%4$.0f)</string>
+    <string name="workbench_advisor_header">أسئلة مستشار الخدمة</string>
+    <string name="workbench_advisor_empty">جميع ساعات العمل المفوترة وهوامش القطع تقع ضمن حدود الأسعار الثابتة القياسية.</string>
+    <string name="question_overlap_fmt">كلا %1$s يشاركان في الوصول للفك—هل يمكن دمج العمالة المتداخلة (~$%2$.0f)؟</string>
+    <string name="question_hours_fmt">%1$s يفوتر فوق الحد الأقصى للكتاب %2$.1fh—ما هي حالة السيارة التي تضيف وقتاً إضافياً (~$%3$.0f)؟</string>
+    <string name="question_markup_fmt">%1$s يحمل هامش قطع %2$.2fx—هل يمكنك مطابقة التجزئة القياسية (~$%3$.0f أقل)؟</string>
+    <string name="question_oem_fmt">هل يمكننا تسعير قطع غيار CAPA أو التجارية لتوفير ~$%1$.0f؟</string>
+    <string name="question_supplies_fmt">مستلزمات الورشة تتجاوز الحد النموذجي بمقدار ~$%1$.0f—هل يمكنك تحديد هذه الرسوم؟</string>
+    <string name="question_rate_fmt">معدلك $%1$.0f/ساعة يتجاوز المعيار المحلي—هل هناك خصم للوظائف المتعددة (~$%2$.0f)؟</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">إضافة بند إصلاح</string>
+    <string name="dialog_edit_line_title">تعديل بند الإصلاح</string>
+    <string name="field_job_description">وصف الوظيفة</string>
+    <string name="field_labor_hours">ساعات العمل المحسوبة</string>
+    <string name="field_part_cost">تكلفة القطع ($)</string>
+    <string name="field_vehicle_label">السيارة (السنة الشركة الطراز)</string>
+    <string name="field_shop_name">اسم الورشة</string>
+    <string name="dialog_new_quote_title">إنشاء تقدير جديد</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_delete">حذف</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">مقارنة &amp; الرأي الثاني</string>
+    <string name="compare_matrix_title">مصفوفة أسعار الورش الإقليمية</string>
+    <string name="compare_matrix_subtitle">قارن نطاق الإصلاح الدقيق هذا عبر معدلات المستقلين والوكلاء والشبكات الوطنية بالساعة.</string>
+    <string name="profile_independent">ورشة مستقلة</string>
+    <string name="profile_dealer">وكيل معتمد</string>
+    <string name="profile_national_chain">سلسلة وطنية</string>
+    <string name="profile_rural_custom">ريفي / مخصص</string>
+    <string name="compare_save_delta_fmt">وفر $%1$.0f</string>
+    <string name="compare_more_delta_fmt">+$%1$.0f</string>
+    <string name="compare_exports_title">مشاركة &amp; تصدير</string>
+    <string name="compare_share_checklist">مشاركة قائمة التحقق للمستشار</string>
+    <string name="compare_export_csv">تصدير تفاصيل CSV</string>
+    <string name="compare_export_pdf">تصدير PDF الرأي الثاني (Pro)</string>
+    <string name="compare_ai_scanner_card_title">ماسح التقديرات بالذكاء الاصطناعي</string>
+    <string name="compare_ai_scanner_card_body">التقاط عرض ورقي، اختيار PDF، أو لصق خطوط التقدير لاستخراج الساعات والهوامش باستخدام Gemini 2.5 Flash.</string>
+    <string name="compare_open_scanner">فتح ماسح العروض بالذكاء الاصطناعي</string>
+    <string name="compare_saved_quotes_title">التقديرات المحفوظة (%1$d)</string>
+    <string name="export_success_msg">التصدير جاهز للمشاركة</string>
+    <string name="export_error_msg">تعذر تصدير الملف</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">ماسح التقديرات بالذكاء الاصطناعي</string>
+    <string name="scanner_paste_hint">لصق نص تقدير الميكانيكي (مثل وسادات الفرامل الأمامية 1.8 ساعة $180)…</string>
+    <string name="scanner_pick_file">اختيار صورة / PDF</string>
+    <string name="scanner_take_photo">التقاط كاميرا</string>
+    <string name="scanner_run_text">تحليل نص العرض</string>
+    <string name="scanner_run_sample">تشغيل مسح تجريبي</string>
+    <string name="scanner_loading">جاري استخراج ساعات العمل وهامش القطع…</string>
+    <string name="scanner_preview_badge">تحليل المعاينة دون اتصال</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash مباشر</string>
+    <string name="scanner_apply_quote">تحميل إلى طاولة العمل</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">دليل عمالة الأسعار الثابتة</string>
+    <string name="catalog_subtitle">120+ وظيفة مرجعية للسيارات دون اتصال</string>
+    <string name="catalog_search_hint">بحث عن الفرامل، سير التوقيت، الدينامو…</string>
+    <string name="catalog_all_categories">الكل</string>
+    <string name="catalog_hours_fmt">%1$.1f–%2$.1f ساعات</string>
+    <string name="catalog_oem_parts_fmt">أصلي $%1$.0f–$%2$.0f</string>
+    <string name="catalog_add_to_quote">إضافة</string>
+    <string name="catalog_added_toast">تم إتمام إضافة %1$s إلى التقدير النشط</string>
+    <string name="cat_brakes">الفرامل</string>
+    <string name="cat_engine_timing">المحرك &amp; التوقيت</string>
+    <string name="cat_electrical">الكهرباء</string>
+    <string name="cat_suspension">التعليق</string>
+    <string name="cat_cooling_ac">التبريد &amp; المكيف</string>
+    <string name="cat_drivetrain">نقل الحركة</string>
+    <string name="cat_exhaust_fuel">العادم &amp; الوقود</string>
+    <string name="cat_maintenance">الصيانة</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">إعدادات ShopFair</string>
+    <string name="settings_defaults_section">المعايير &amp; المظهر</string>
+    <string name="settings_dynamic_color">لون Material You الديناميكي</string>
+    <string name="settings_dynamic_color_sub">متوقف افتراضياً للحفاظ على لوحة ألوان ورشة العمل الكهرمانية/الكوبالت</string>
+    <string name="settings_region_preset">إعداد معدل عمالة المنطقة مسبقاً</string>
+    <string name="settings_cloud_section">مزامنة السحابة الاختيارية (Pro)</string>
+    <string name="settings_cloud_signed_out">وضع عدم الاتصال نشط. سجل الدخول باستخدام Google فقط إذا كنت تريد المزامنة بين عدة أجهزة.</string>
+    <string name="settings_cloud_signed_in_fmt">تمت المزامنة باسم %1$s</string>
+    <string name="settings_google_signin">تسجيل الدخول بواسطة Google</string>
+    <string name="settings_sync_now">مزامنة العروض الآن</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro نشط</string>
+    <string name="settings_upgrade_cta">الترقية إلى ShopFair Pro</string>
+    <string name="settings_restore_purchases">استعادة المشتريات</string>
+    <string name="settings_debug_pro_preview">اختبار تصحيح معاينة Pro (دون اتصال)</string>
+    <string name="settings_debug_pro_sub">مفتاح تحقق المطور لاختبار Pro E2E بدون اتصال</string>
+    <string name="settings_privacy_section">الخصوصية &amp; الشؤون القانونية</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_disclaimer">معايير العمل هي تقديرات مرجعية للمستهلك بأسعار ثابتة؛ تحقق من ظروف الصدأ أو الزخرفة أو التشخيص الخاصة بالسيارة مع فني الصيانة.</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">فتح ShopFair Pro</string>
+    <string name="paywall_subtitle">اكتشف هوامش الورش المخفية في كل تقدير إصلاح ورقي أو PDF.</string>
+    <string name="paywall_feat_ai">ماسح التقديرات المتجعدة و PDF بواسطة Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">ورقة مقارنة PDF برأي ثانٍ للعروض المتنافسة</string>
+    <string name="paywall_feat_sync">سجل السحابة متعدد المركبات ومصفوفة الأسعار الإقليمية</string>
+    <string name="paywall_plan_yearly">Pro السنوي (أفضل قيمة)</string>
+    <string name="paywall_plan_monthly">Pro الشهري</string>
+    <string name="paywall_plan_lifetime">فتح مدى الحياة</string>
+    <string name="paywall_pending_msg">عملية الشراء بانتظار التأكيد في Google Play.</string>
+    <string name="paywall_billing_unavailable">نفوذ الفوترة في Google Play غير متوفر دون اتصال. حاول مرة أخرى على جهاز يدعم متجر Play.</string>
+</resources>

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">Revisione Preventivi Auto</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">Banco Lavoro</string>
+    <string name="nav_compare">Confronta</string>
+    <string name="nav_catalog">Prezzo Fisso</string>
+    <string name="nav_settings">Impostazioni</string>
+    <string name="tier_free_badge">GRATIS</string>
+    <string name="tier_pro_badge">PRO</string>
+    <string name="cd_scan_estimate">Scansiona preventivo cartaceo o PDF</string>
+    <string name="cd_open_paywall">Passa a ShopFair Pro</string>
+    <string name="cd_add_line_item">Aggiungi voce di riparazione</string>
+    <string name="cd_delete_line_item">Rimuovi voce di riparazione</string>
+    <string name="cd_edit_line_item">Modifica voce di riparazione</string>
+    <string name="cd_gauge_semantics">Tachimetro indicatore di equità per ore di lavoro e ricarico ricambi</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">Controllo Freni</string>
+    <string name="shortcut_brake_long">Verifica Preventivo Freni</string>
+    <string name="shortcut_scan_short">Scansiona Preventivo</string>
+    <string name="shortcut_scan_long">Scansiona Nuovo Preventivo</string>
+    <string name="shortcut_catalog_short">Prezzo Fisso</string>
+    <string name="shortcut_catalog_long">Apri Guida Prezzi Fissi</string>
+    <string name="widget_description">Totale preventivo meccanico attivo, punteggio di equità e scansione rapida.</string>
+    <string name="widget_score_fmt">Punteggio %1$d/100</string>
+    <string name="widget_scan_cta">Scansiona</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">Preventivo Attivo</string>
+    <string name="workbench_new_quote">Nuovo Preventivo</string>
+    <string name="workbench_load_brake_sample">Controllo Freni</string>
+    <string name="workbench_gauge_title">Tachimetro Lavoro &amp; Ricarico</string>
+    <string name="workbench_score_label">Indice di Equità</string>
+    <string name="workbench_quoted_total">Totale Preventivato</string>
+    <string name="workbench_fair_range">Intervallo Equo</string>
+    <string name="workbench_potential_savings">Risparmio Stimato</string>
+    <string name="workbench_verdict_fair">Preventivo Equo</string>
+    <string name="workbench_verdict_slightly_high">Leggermente Alto</string>
+    <string name="workbench_verdict_overpriced">Sovraprezzato</string>
+    <string name="workbench_labor_arc_label">Lavoro %1$.1fh / %2$.1fh guida</string>
+    <string name="workbench_markup_arc_label">Ricambi %1$.2fx ricarico</string>
+    <string name="workbench_shop_rate_label">Tariffa Oraria Officina</string>
+    <string name="workbench_shop_rate_fmt">%1$d €/h</string>
+    <string name="workbench_supplies_pct_fmt">Materiali %1$.1f%% (%2$.0f €)</string>
+    <string name="workbench_supplies_label" formatted="false">% Materiali Officina</string>
+    <string name="workbench_hazmat_label">Smaltimento &amp; Core ($)</string>
+    <string name="workbench_part_tier_label">Categoria Ricambi</string>
+    <string name="part_type_oem">OEM</string>
+    <string name="part_type_aftermarket">Commerciali</string>
+    <string name="part_type_reman">Rigenerati</string>
+    <string name="workbench_oem_savings_fmt">Passare a ricambi commerciali fa risparmiare ~%1$.0f €</string>
+    <string name="workbench_lines_header">Voci di Riparazione (%1$d)</string>
+    <string name="workbench_add_custom_line">Aggiungi Voce</string>
+    <string name="workbench_browse_flat_rate">120+ Lavori</string>
+    <string name="workbench_scan_ai_cta">Scansiona con IA</string>
+    <string name="workbench_empty_title">Nessuna voce di riparazione</string>
+    <string name="workbench_empty_body">Aggiungi un lavoro dalla guida di 120+ prezzi fissi o scansiona un preventivo cartaceo.</string>
+    <string name="workbench_line_hrs_fmt">Addebitate %1$.1fh (Guida %2$.1f–%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">Ricambi %1$.0f € (%2$.2fx)</string>
+    <string name="workbench_overlap_header">Lavori di Smontaggio Sovrapposti</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: ~%3$.1fh sovrapposizione (~%4$.0f €)</string>
+    <string name="workbench_advisor_header">Domande per il Consulente di Servizio</string>
+    <string name="workbench_advisor_empty">Tutte le ore di lavoro e i ricarichi ricambi addebitati rientrano nei limiti standard dei prezzi fissi.</string>
+    <string name="question_overlap_fmt">Entrambi (%1$s) condividono fasi di smontaggio – è possibile combinare il lavoro sovrapposto (~%2$.0f €)?</string>
+    <string name="question_hours_fmt">%1$s fattura sopra il massimo della guida di %2$.1fh – quale condizione del veicolo richiede tempo extra (~%3$.0f €)?</string>
+    <string name="question_markup_fmt">%1$s applica un ricarico sui ricambi di %2$.2fx – è possibile allinearsi al prezzo al dettaglio standard (~%3$.0f € in meno)?</string>
+    <string name="question_oem_fmt">Possiamo utilizzare ricambi equivalenti CAPA o aftermarket per risparmiare ~%1$.0f €?</string>
+    <string name="question_supplies_fmt">I materiali di consumo superano il limite tipico di circa ~%1$.0f € – è possibile limitare tale costo?</string>
+    <string name="question_rate_fmt">La tariffa di %1$.0f €/h supera la media locale – è previsto uno sconto per interventi multipli (~%2$.0f €)?</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">Aggiungi Voce di Riparazione</string>
+    <string name="dialog_edit_line_title">Modifica Voce di Riparazione</string>
+    <string name="field_job_description">Descrizione Lavoro</string>
+    <string name="field_labor_hours">Ore di Lavoro Addebitate</string>
+    <string name="field_part_cost">Costo Ricambi (€)</string>
+    <string name="field_vehicle_label">Veicolo (Anno Marca Modello)</string>
+    <string name="field_shop_name">Nome Officina</string>
+    <string name="dialog_new_quote_title">Crea Nuovo Preventivo</string>
+    <string name="action_save">Salva</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_retry">Riprova</string>
+    <string name="action_delete">Elimina</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">Confronto &amp; Seconda Opinione</string>
+    <string name="compare_matrix_title">Matrice Tariffe Officina Regionali</string>
+    <string name="compare_matrix_subtitle">Confronta questo esatto intervento tra tariffe orarie di officine indipendenti, reti nazionali e concessionarie.</string>
+    <string name="profile_independent">Officina Indipendente</string>
+    <string name="profile_dealer">Concessionaria Autorizzata</string>
+    <string name="profile_national_chain">Rete Nazionale</string>
+    <string name="profile_rural_custom">Rurale / Personalizzato</string>
+    <string name="compare_save_delta_fmt">Risparmia %1$.0f €</string>
+    <string name="compare_more_delta_fmt">+%1$.0f €</string>
+    <string name="compare_exports_title">Condividi &amp; Esporta</string>
+    <string name="compare_share_checklist">Condividi Checklist Consulente</string>
+    <string name="compare_export_csv">Esporta Dettaglio CSV</string>
+    <string name="compare_export_pdf">Esporta Parere in PDF (Pro)</string>
+    <string name="compare_ai_scanner_card_title">Scanner Preventivi IA Multimodale</string>
+    <string name="compare_ai_scanner_card_body">Fotografa un preventivo cartaceo, seleziona un PDF o incolla le voci per estrarre ore e ricarichi con Gemini 2.5 Flash.</string>
+    <string name="compare_open_scanner">Apri Scanner Preventivi IA</string>
+    <string name="compare_saved_quotes_title">Preventivi Salvati (%1$d)</string>
+    <string name="export_success_msg">Esportazione pronta per la condivisione</string>
+    <string name="export_error_msg">Impossibile esportare il file</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">Scanner Preventivo IA</string>
+    <string name="scanner_paste_hint">Incolla il testo del preventivo (es. Pastiglie freni anteriori 1.8h 180 €)…</string>
+    <string name="scanner_pick_file">Seleziona Foto / PDF</string>
+    <string name="scanner_take_photo">Scatto Fotocamera</string>
+    <string name="scanner_run_text">Analizza Testo Preventivo</string>
+    <string name="scanner_run_sample">Esegui Scansione di Esempio</string>
+    <string name="scanner_loading">Estrazione ore di lavoro e ricarico ricambi…</string>
+    <string name="scanner_preview_badge">Analisi Anteprima Offline</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="scanner_apply_quote">Carica nel Banco Lavoro</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">Guida Lavoro a Prezzo Fisso</string>
+    <string name="catalog_subtitle">120+ lavori di riferimento offline</string>
+    <string name="catalog_search_hint">Cerca freni, cinghia di distribuzione, alternatore…</string>
+    <string name="catalog_all_categories">Tutti</string>
+    <string name="catalog_hours_fmt">%1$.1f–%2$.1f ore</string>
+    <string name="catalog_oem_parts_fmt">OEM %1$.0f–%2$.0f €</string>
+    <string name="catalog_add_to_quote">Aggiungi</string>
+    <string name="catalog_added_toast">%1$s aggiunto al preventivo attivo</string>
+    <string name="cat_brakes">Freni</string>
+    <string name="cat_engine_timing">Motore &amp; Distribuzione</string>
+    <string name="cat_electrical">Impianto Elettrico</string>
+    <string name="cat_suspension">Sospensioni</string>
+    <string name="cat_cooling_ac">Raffreddamento &amp; Climatizzatore</string>
+    <string name="cat_drivetrain">Trasmissione</string>
+    <string name="cat_exhaust_fuel">Scarico &amp; Alimentazione</string>
+    <string name="cat_maintenance">Manutenzione</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">Impostazioni ShopFair</string>
+    <string name="settings_defaults_section">Parametri &amp; Aspetto</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_dynamic_color_sub">Disattivato per mantenere la palette ambra/cobalto originale</string>
+    <string name="settings_region_preset">Preimpostazione Tariffa Oraria Regionale</string>
+    <string name="settings_cloud_section">Sincronizzazione Cloud Facoltativa (Pro)</string>
+    <string name="settings_cloud_signed_out">Modalità offline attiva. Accedi con Google solo se desideri la sincronizzazione tra dispositivi.</string>
+    <string name="settings_cloud_signed_in_fmt">Accesso effettuato come %1$s</string>
+    <string name="settings_google_signin">Accedi con Google</string>
+    <string name="settings_sync_now">Sincronizza Preventivi Ora</string>
+    <string name="settings_sign_out">Esci</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro Attivo</string>
+    <string name="settings_upgrade_cta">Passa a ShopFair Pro</string>
+    <string name="settings_restore_purchases">Ripristina Acquisti</string>
+    <string name="settings_debug_pro_preview">Test Debug Anteprima Pro (Offline)</string>
+    <string name="settings_debug_pro_sub">Interruttore sviluppatore per test E2E Pro offline</string>
+    <string name="settings_privacy_section">Privacy &amp; Note Legali</string>
+    <string name="settings_privacy_policy">Informativa sulla Privacy</string>
+    <string name="settings_disclaimer">I parametri di lavoro sono stime di riferimento per i consumatori; verificare condizioni specifiche di ruggine, finiture o diagnosi con il proprio tecnico.</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">Sblocca ShopFair Pro</string>
+    <string name="paywall_subtitle">Scopri i ricarichi nascosti dell\'officina su ogni preventivo cartaceo o PDF.</string>
+    <string name="paywall_feat_ai">Scanner Gemini 2.5 Flash per preventivi stropicciati &amp; PDF</string>
+    <string name="paywall_feat_pdf">Foglio di confronto PDF per seconde opinioni e offerte concorrenti</string>
+    <string name="paywall_feat_sync">Cronologia cloud multiveicolo &amp; tariffe regionali</string>
+    <string name="paywall_plan_yearly">Pro Annuale (Miglior Valore)</string>
+    <string name="paywall_plan_monthly">Pro Mensile</string>
+    <string name="paywall_plan_lifetime">Sblocco a Vita</string>
+    <string name="paywall_pending_msg">Acquisto in attesa di conferma su Google Play.</string>
+    <string name="paywall_billing_unavailable">Fatturazione Google Play non disponibile offline. Riprova su un dispositivo supportato.</string>
+</resources>

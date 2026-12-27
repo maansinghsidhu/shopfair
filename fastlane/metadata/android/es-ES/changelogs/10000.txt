@@ -1,0 +1,6 @@
+Versión inicial comercial de ShopFair:
+- Tacómetro dual interactivo para horas de taller y márgenes de piezas.
+- Más de 120 referencias de tiempo de reparación en tarifa plana sin conexión.
+- Detector automático de solapamientos de mano de obra en conjuntos compartidos.
+- Escáner de presupuestos por IA Gemini 2.5 Flash y exportación PDF de segunda opinión (Pro).
+- Widget de pantalla de inicio, accesos directos y soporte para 13 idiomas.

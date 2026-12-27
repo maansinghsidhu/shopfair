@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">ガレージスペックの見積もりチェッカー</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">ワークベンチ</string>
+    <string name="nav_compare">比較</string>
+    <string name="nav_catalog">定額ガイド</string>
+    <string name="nav_settings">設定</string>
+    <string name="tier_free_badge">無料</string>
+    <string name="tier_pro_badge">プロ</string>
+    <string name="cd_scan_estimate">紙またはPDFの見積もりをスキャン</string>
+    <string name="cd_open_paywall">ShopFair Proにアップグレード</string>
+    <string name="cd_add_line_item">修理項目を追加</string>
+    <string name="cd_delete_line_item">修理項目を削除</string>
+    <string name="cd_edit_line_item">修理項目を編集</string>
+    <string name="cd_gauge_semantics">作業時間と部品代上乗せ率の公平性タコメーターゲージ</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">ブレーキ点検</string>
+    <string name="shortcut_brake_long">ブレーキ見積もりを確認</string>
+    <string name="shortcut_scan_short">見積もりスキャン</string>
+    <string name="shortcut_scan_long">新しい見積もりをスキャン</string>
+    <string name="shortcut_catalog_short">定額ガイド</string>
+    <string name="shortcut_catalog_long">定額ガイドを開く</string>
+    <string name="widget_description">現在地の整備士見積もり合計、公平性スコア、およびクイック見積もりスキャン。</string>
+    <string name="widget_score_fmt">スコア %1$d/100</string>
+    <string name="widget_scan_cta">スキャン</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">現在の見積もり</string>
+    <string name="workbench_new_quote">新しい見積もり</string>
+    <string name="workbench_load_brake_sample">ブレーキ点検</string>
+    <string name="workbench_gauge_title">作業時間＆上乗せタコメーター</string>
+    <string name="workbench_score_label">公平性スコア</string>
+    <string name="workbench_quoted_total">見積もり合計</string>
+    <string name="workbench_fair_range">適正範囲</string>
+    <string name="workbench_potential_savings">推定節約額</string>
+    <string name="workbench_verdict_fair">適正な見積もり</string>
+    <string name="workbench_verdict_slightly_high">やや高め</string>
+    <string name="workbench_verdict_overpriced">割高</string>
+    <string name="workbench_labor_arc_label">工賃 %1$.1fh / %2$.1fh 標準</string>
+    <string name="workbench_markup_arc_label">部品 %1$.2fx 上乗せ</string>
+    <string name="workbench_shop_rate_label">ショップの時給</string>
+    <string name="workbench_shop_rate_fmt">$%1$d/時</string>
+    <string name="workbench_supplies_pct_fmt">消耗品 %1$.1f%% ($%2$.0f)</string>
+    <string name="workbench_supplies_label" formatted="false">ショップ消耗品 %</string>
+    <string name="workbench_hazmat_label">環境対策費＆コア代 ($)</string>
+    <string name="workbench_part_tier_label">部品グレード</string>
+    <string name="part_type_oem">OEM (純正)</string>
+    <string name="part_type_aftermarket">アフターマーケット</string>
+    <string name="part_type_reman">リビルト</string>
+    <string name="workbench_oem_savings_fmt">アフターマーケットへの変更で約$%1$.0f節約</string>
+    <string name="workbench_lines_header">見積もり明細 (%1$d)</string>
+    <string name="workbench_add_custom_line">項目を追加</string>
+    <string name="workbench_browse_flat_rate">120+の作業</string>
+    <string name="workbench_scan_ai_cta">AI見積もりスキャン</string>
+    <string name="workbench_empty_title">修理項目がまだありません</string>
+    <string name="workbench_empty_body">120以上のオフライン定額ガイドからジョブを追加するか、紙の整備士見積もりをスキャンしてください。</string>
+    <string name="workbench_line_hrs_fmt">請求 %1$.1fh (標準 %2$.1f～%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">部品 $%1$.0f (%2$.2fx)</string>
+    <string name="workbench_overlap_header">重複する分解整備工賃</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: 約%3$.1fh重複 (約$%4$.0f)</string>
+    <string name="workbench_advisor_header">サービスアドバイザーへの質問</string>
+    <string name="workbench_advisor_empty">請求された作業時間および部品上乗せ率はすべて標準的な定額範囲内です。</string>
+    <string name="question_overlap_fmt">%1$s は分解工数を共有します—重複工賃 (約$%2$.0f) をまとめられますか？</string>
+    <string name="question_hours_fmt">%1$s の工賃は標準上限の %2$.1fh を超えています—追加時間を要する車両の状態とは何ですか (約$%3$.0f)？</string>
+    <string name="question_markup_fmt">%1$s の部品上乗せ率は %2$.2fx です—標準小売価格 (約$%3$.0f安) に合わせられますか？</string>
+    <string name="question_oem_fmt">CAPAまたはOEM同等品を使用することで、約$%1$.0f節約できませんか？</string>
+    <string name="question_supplies_fmt">ショップ消耗品費が通常の額面上限を約$%1$.0f超えています—この料金の上限を設定できますか？</string>
+    <string name="question_rate_fmt">時給 $%1$.0f は地域平均を超えています—複数作業による割引 (約$%2$.0f) はありますか？</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">修理項目の追加</string>
+    <string name="dialog_edit_line_title">修理項目の編集</string>
+    <string name="field_job_description">作業内容</string>
+    <string name="field_labor_hours">請求工賃 (時間)</string>
+    <string name="field_part_cost">部品費用 ($)</string>
+    <string name="field_vehicle_label">車両 (年式 メーカー 車種)</string>
+    <string name="field_shop_name">ショップ名</string>
+    <string name="dialog_new_quote_title">新規見積もりを作成</string>
+    <string name="action_save">保存</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_delete">削除</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">比較＆セカンドオピニオン</string>
+    <string name="compare_matrix_title">地域別ショップ時給マトリクス</string>
+    <string name="compare_matrix_subtitle">独立系、大手チェーン、ディーラーの間でこの修理範囲の費用を比較します。</string>
+    <string name="profile_independent">独立系ショップ</string>
+    <string name="profile_dealer">フランチャイズディーラー</string>
+    <string name="profile_national_chain">大手チェーン</string>
+    <string name="profile_rural_custom">地方 / カスタム</string>
+    <string name="compare_save_delta_fmt">$%1$.0f 節約</string>
+    <string name="compare_more_delta_fmt">+$%1$.0f</string>
+    <string name="compare_exports_title">共有＆エクスポート</string>
+    <string name="compare_share_checklist">アドバイザーチェックリストを共有</string>
+    <string name="compare_export_csv">CSV内訳をエクスポート</string>
+    <string name="compare_export_pdf">セカンドオピニオンPDFをエクスポート (Pro)</string>
+    <string name="compare_ai_scanner_card_title">マルチモーダルAI見積もりスキャナー</string>
+    <string name="compare_ai_scanner_card_body">紙の見積もりを撮影するか、PDFを選択するか、明細を貼り付けてGemini 2.5 Flashで時間と上乗せ率を抽出します。</string>
+    <string name="compare_open_scanner">AI見積もりスキャナーを開く</string>
+    <string name="compare_saved_quotes_title">保存された見積もり (%1$d)</string>
+    <string name="export_success_msg">共有の準備ができました</string>
+    <string name="export_error_msg">ファイルをエクスポートできませんでした</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">AI見積もりスキャナー</string>
+    <string name="scanner_paste_hint">整備士の見積もりテキストを貼り付け (例: フロントブレーキパッド 1.8h $180)…</string>
+    <string name="scanner_pick_file">写真 / PDFを選択</string>
+    <string name="scanner_take_photo">カメラで撮影</string>
+    <string name="scanner_run_text">見積もりテキストを分析</string>
+    <string name="scanner_run_sample">サンプルスキャンを実行</string>
+    <string name="scanner_loading">工賃と部品上乗せ率を抽出中…</string>
+    <string name="scanner_preview_badge">オフラインプレビュー解析</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flashライブ</string>
+    <string name="scanner_apply_quote">ワークベンチに読み込む</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">定額工賃ガイド</string>
+    <string name="catalog_subtitle">120以上の自動車標準定額作業</string>
+    <string name="catalog_search_hint">ブレーキ、タイミングベルト、オルタネーターを検索…</string>
+    <string name="catalog_all_categories">すべて</string>
+    <string name="catalog_hours_fmt">%1$.1f～%2$.1f 時間</string>
+    <string name="catalog_oem_parts_fmt">OEM $%1$.0f～$%2$.0f</string>
+    <string name="catalog_add_to_quote">追加</string>
+    <string name="catalog_added_toast">%1$s をアクティブな見積もりに追加しました</string>
+    <string name="cat_brakes">ブレーキ</string>
+    <string name="cat_engine_timing">エンジン＆タイミング</string>
+    <string name="cat_electrical">電装系</string>
+    <string name="cat_suspension">サスペンション</string>
+    <string name="cat_cooling_ac">冷却系＆エアコン</string>
+    <string name="cat_drivetrain">駆動系</string>
+    <string name="cat_exhaust_fuel">排気系＆燃料</string>
+    <string name="cat_maintenance">メンテナンス</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">ShopFair 設定</string>
+    <string name="settings_defaults_section">基準＆外観</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_sub">ガレージスペックのアンバー/コバルトパレットを維持するためデフォルトでオフ</string>
+    <string name="settings_region_preset">地域別工賃プリセット</string>
+    <string name="settings_cloud_section">オプショナルクラウド同期 (Pro)</string>
+    <string name="settings_cloud_signed_out">オフラインファーストモード有効。複数端末での同期が必要な場合のみGoogleでサインインしてください。</string>
+    <string name="settings_cloud_signed_in_fmt">%1$s として同期中</string>
+    <string name="settings_google_signin">Googleでサインイン</string>
+    <string name="settings_sync_now">今すぐ見積もりを同期</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro 有効</string>
+    <string name="settings_upgrade_cta">ShopFair Proにアップグレード</string>
+    <string name="settings_restore_purchases">購入を復元</string>
+    <string name="settings_debug_pro_preview">デバッグ用Proプレビュー (オフライン)</string>
+    <string name="settings_debug_pro_sub">オフラインでのPro機能E2Eテスト用開発者確認スイッチ</string>
+    <string name="settings_privacy_section">プライバシー＆法的情報</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_disclaimer">工賃ベンチマークは消費者向けの定額参考値です。車両固有のサビ、トリム、診断状態については技術者にご確認ください。</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">ShopFair Proのロック解除</string>
+    <string name="paywall_subtitle">紙やPDFのすべての修理見積もりに隠されたショップの上乗せを検出します。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash クシャクシャの見積もり＆PDFスキャナー</string>
+    <string name="paywall_feat_pdf">競合見積もり用のセカンドオピニオンPDF比較シート</string>
+    <string name="paywall_feat_sync">複数車両のクラウド履歴＆地域別料金マトリクス</string>
+    <string name="paywall_plan_yearly">年間Pro (おすすめ)</string>
+    <string name="paywall_plan_monthly">月間Pro</string>
+    <string name="paywall_plan_lifetime">買い切り</string>
+    <string name="paywall_pending_msg">Google Playでの購入確認待ちです。</string>
+    <string name="paywall_billing_unavailable">オフラインのためGoogle Play課金を利用できません。Play対応端末でお試しください。</string>
+</resources>

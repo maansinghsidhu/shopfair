@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Gauge Bezel -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M26,70 A32,32 0 1,1 82,70"
+        android:strokeWidth="7"
+        android:strokeColor="#D97706"
+        android:strokeLineCap="round" />
+    <!-- Inner Parts Markup Arc -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M34,66 A22,22 0 1,1 74,66"
+        android:strokeWidth="4.5"
+        android:strokeColor="#2563EB"
+        android:strokeLineCap="round" />
+    <!-- Precision Caliper Needle -->
+    <path
+        android:fillColor="#F5F4F0"
+        android:pathData="M54,56 L72,36 L57,59 Z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M54,56m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <!-- Spec Base Bar -->
+    <path
+        android:fillColor="#F5F4F0"
+        android:pathData="M36,75 L72,75 L72,79 L36,79 Z" />
+</vector>

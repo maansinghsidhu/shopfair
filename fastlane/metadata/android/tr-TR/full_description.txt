@@ -1,0 +1,11 @@
+Servis bankosunda tahmin yürütmeye son. ShopFair, araç sahiplerinin tamirci işçilik saatlerini doğrulamasına, örtüşen sökme-takma faturalarını tespit etmesine ve OEM ile yan sanayi parça marjlarını karşılaştırmasına yardımcı olmak için tasarlanmış hızlı, tamamen çevrimdışı çalışan bir oto onarım teklif denetleyicisidir.
+
+TEMEL ÖZELLİKLER (%100 ÇEVRİMDIŞI VE REKLAMSIZ)
+• Çift Yaylı İşçilik & Marj Takometresi: Atölye saat ücretlerini ayarlarken veya OEM, Yan Sanayi ve Yenilenmiş parçalar arasında geçiş yaparken işçilik saati yükünün ve parça kar oranlarının canlı tepki verdiğini izleyin.
+• 120+ Sabit Fiyat İşçilik Kılavuzu: Frenler, Motor & Triger, Elektrik, Süspansiyon, Soğutma & Klima, Aktarma Organları, Egzoz & Yakıt ve Bakım kategorilerinde anında çevrimdışı başvuru aralığı.
+• Örtüşen Söküm Dedektörü: Bir teklif ortak montaj gruplarında (ön fren balataları + diskler veya triger kayışı + su pompası gibi) tam bağımsız işçiliği iki kez faturalandırdığında uyarır.
+• Servis Danışmanı Soru Kontrol Listesi: Dolar/TL etkisine göre önceliklendirilmiş, kibar sorular üretir ve temiz CSV dökümleri dışa aktarır.
+• Yerel Android Süper Güçleri: Etkileşimli Glance Widget\'ı, Uygulama Kısayolları ve Paylaşım Hedefi.
+• İsteğe Bağlı Yapay Zeka Tarayıcı (Pro): Buruşuk kağıt tahminlerini veya PDF\'leri yapılandırılmış onarım kalemlerine dönüştürmek için Gemini 2.5 Flash gücünü kullanın.
+
+ShopFair ile servis masasında her zaman haklı çıkın!

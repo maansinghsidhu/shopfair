@@ -1,0 +1,16 @@
+Berhenti menebak-nebak di konter perbaikan. ShopFair adalah pemeriksa perkiraan perbaikan otomotif offline-first yang cepat, dibangun untuk membantu pemilik mobil memverifikasi jam kerja mekanik, mendeteksi penagihan pembongkaran yang tumpang tindih, dan membandingkan markup suku cadang OEM vs. aftermarket.
+
+FITUR UTAMA (100% OFFLINE & BEBAS IKLAN)
+• Takometer Tenaga Kerja & Markup Dual-Arc: Saksikan rasio beban jam kerja dan markup suku cadang bereaksi secara langsung saat Anda menyesuaikan tarif per jam bengkel atau beralih antara suku cadang OEM, Aftermarket, dan Remanufaktur.
+• 120+ Tolok Ukur Tenaga Kerja Tarif Tetap: Pencarian offline instan di Rem, Mesin & Timing, Kelistrikan, Suspensi, Pendingin & A/C, Drivetrain, Knalpot & Bahan Bakar, dan Pemeliharaan.
+• Detektor Pembongkaran yang Tumpang Tindih: Secara otomatis menandai saat kutipan mengenakan biaya tenaga kerja mandiri penuh dua kali pada perakitan bersama (seperti kampas rem depan + rotor, atau timing belt + pompa air).
+• Daftar Periksa Pertanyaan Penasihat Layanan: Menghasilkan pertanyaan prioritas, sopan, dan siap konter yang diberi peringkat berdasarkan dampak dolar dan mengekspor rincian CSV yang bersih.
+• Superpower Android Asli: Widget layar beranda Glance, Pintasan Aplikasi instan untuk Cek Rem & Pindai Kutipan, dan dukungan Lembar Berbagi langsung untuk PDF dan foto.
+
+SHOPFAIR PRO (OPSIONAL)
+• Pemindai Kutipan Gemini 2.5 Flash Multimodal: Potret perkiraan kertas atau bagikan PDF untuk mengekstrak setiap baris suku cadang dan tenaga kerja secara otomatis.
+• PDF Perbandingan Pendapat Kedua: Hasilkan lembar ringkasan bersih untuk meminta penawaran bersaing dari bengkel independen.
+• Matriks Tarif Regional & Sinkronisasi Cloud Opsional: Bandingkan total dealer vs. bengkel independen dan sinkronkan perkiraan antar perangkat melalui Google Sign-In.
+
+UTamakan PRIVASI
+Tanpa iklan, tanpa login wajib, dan fungsionalitas offline penuh di konter servis.

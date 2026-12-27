@@ -1,0 +1,6 @@
+Erstveröffentlichung von ShopFair:
+- Interaktives Dual-Arc Arbeitsstunden- & Teileaufschlag-Tachometer
+- 120+ Offline-Festpreis-Richtwerte für Kfz-Reparaturen
+- Detektor für überschneidende Demontagearbeiten & OEM-vs-Zubehör Schieberegler
+- Multimodaler Gemini 2.5 Flash Papier-/PDF-Angebots-Scanner & PDF-Zweitmeinungs-Export (Pro)
+- Glance-Widget, App-Verknüpfungen und 13-sprachige Unterstützung

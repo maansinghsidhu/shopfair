@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">Revisor de Orçamentos de Oficina</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">Bancada</string>
+    <string name="nav_compare">Comparar</string>
+    <string name="nav_catalog">Tabela Fixa</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="tier_free_badge">GRÁTIS</string>
+    <string name="tier_pro_badge">PRO</string>
+    <string name="cd_scan_estimate">Escanear orçamento em papel ou PDF</string>
+    <string name="cd_open_paywall">Atualizar para o ShopFair Pro</string>
+    <string name="cd_add_line_item">Adicionar item de reparo</string>
+    <string name="cd_delete_line_item">Remover item de reparo</string>
+    <string name="cd_edit_line_item">Editar item de reparo</string>
+    <string name="cd_gauge_semantics">Tacômetro de justiça de horas de mão de obra e margem de peças</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">Verif. Freios</string>
+    <string name="shortcut_brake_long">Verificar orçamento de freios</string>
+    <string name="shortcut_scan_short">Escanear</string>
+    <string name="shortcut_scan_long">Escanear novo orçamento</string>
+    <string name="shortcut_catalog_short">Tabela Fixa</string>
+    <string name="shortcut_catalog_long">Abrir guia de tabela fixa</string>
+    <string name="widget_description">Total do orçamento ativo, índice de justiça e escaneo rápido.</string>
+    <string name="widget_score_fmt">Pontuação %1$d/100</string>
+    <string name="widget_scan_cta">Escanear</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">Orçamento ativo</string>
+    <string name="workbench_new_quote">Novo orçamento</string>
+    <string name="workbench_load_brake_sample">Verif. Freios</string>
+    <string name="workbench_gauge_title">Tacômetro de mão de obra e margem</string>
+    <string name="workbench_score_label">Índice de justiça</string>
+    <string name="workbench_quoted_total">Total orçado</string>
+    <string name="workbench_fair_range">Faixa justa</string>
+    <string name="workbench_potential_savings">Economia est.</string>
+    <string name="workbench_verdict_fair">Orçamento justo</string>
+    <string name="workbench_verdict_slightly_high">Levemente alto</string>
+    <string name="workbench_verdict_overpriced">Abusivo</string>
+    <string name="workbench_labor_arc_label">Mão de obra %1$.1fh / %2$.1fh guia</string>
+    <string name="workbench_markup_arc_label">Peças %1$.2fx margem</string>
+    <string name="workbench_shop_rate_label">Taxa horária da oficina</string>
+    <string name="workbench_shop_rate_fmt">$%1$d/h</string>
+    <string name="workbench_supplies_pct_fmt">Suprimentos %1$.1f%% ($%2$.0f)</string>
+    <string name="workbench_supplies_label" formatted="false">% Suprimentos de oficina</string>
+    <string name="workbench_hazmat_label">Resíduos e núcleo ($)</string>
+    <string name="workbench_part_tier_label">Nível de peças</string>
+    <string name="part_type_oem">OEM</string>
+    <string name="part_type_aftermarket">Paralela / Similar</string>
+    <string name="part_type_reman">Recondicionada</string>
+    <string name="workbench_oem_savings_fmt">Mudar para peças similares economiza ~$%1$.0f</string>
+    <string name="workbench_lines_header">Itens do orçamento (%1$d)</string>
+    <string name="workbench_add_custom_line">Adicionar linha</string>
+    <string name="workbench_browse_flat_rate">120+ trabalhos</string>
+    <string name="workbench_scan_ai_cta">Escanear orçamento com IA</string>
+    <string name="workbench_empty_title">Nenhum reparo adicionado</string>
+    <string name="workbench_empty_body">Adicione um trabalho do guia de tabela fixa (120+) ou escaneie um orçamento em papel.</string>
+    <string name="workbench_line_hrs_fmt">Cobrado %1$.1fh (Guia %2$.1f–%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">Peças $%1$.0f (%2$.2fx)</string>
+    <string name="workbench_overlap_header">Sobreposição de mão de obra de desmontagem</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: ~%3$.1fh sobreposição (~$%4$.0f)</string>
+    <string name="workbench_advisor_header">Perguntas para o consultor de serviços</string>
+    <string name="workbench_advisor_empty">Todas as horas cobradas e margens de peças estão dentro dos limites padrão de tabela fixa.</string>
+    <string name="question_overlap_fmt">As tarefas %1$s compartilham acesso de desmontagem; a sobreposição de mão de obra (~$%2$.0f) pode ser combinada?</string>
+    <string name="question_hours_fmt">%1$s cobra acima do máximo da guia de %2$.1fh; qual condição do veículo adiciona tempo extra (~$%3$.0f)?</string>
+    <string name="question_markup_fmt">%1$s possui margem de peças de %2$.2fx; é possível igualar o preço de varejo padrão (~$%3$.0f a menos)?</string>
+    <string name="question_oem_fmt">Podemos cotar peças de qualidade OEM ou paralelas para economizar ~$%1$.0f?</string>
+    <string name="question_supplies_fmt">Os suprimentos da oficina excedem o limite típico em ~$%1$.0f; você pode limitar esta taxa?</string>
+    <string name="question_rate_fmt">Sua taxa de $%1$.0f/h excede a média local; há desconto para múltiplos serviços (~$%2$.0f)?</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">Adicionar item de reparo</string>
+    <string name="dialog_edit_line_title">Editar item de reparo</string>
+    <string name="field_job_description">Descrição do serviço</string>
+    <string name="field_labor_hours">Horas de mão de obra cobradas</string>
+    <string name="field_part_cost">Custo das peças ($)</string>
+    <string name="field_vehicle_label">Veículo (Ano Marca Modelo)</string>
+    <string name="field_shop_name">Nome da oficina</string>
+    <string name="dialog_new_quote_title">Criar novo orçamento</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_retry">Tentar novamente</string>
+    <string name="action_delete">Excluir</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">Comparar e Segunda Opinião</string>
+    <string name="compare_matrix_title">Matriz de taxas regionais</string>
+    <string name="compare_matrix_subtitle">Compare este escopo de reparo entre oficinas independentes, redes nacionais e concessionárias.</string>
+    <string name="profile_independent">Oficina independente</string>
+    <string name="profile_dealer">Concessionária autorizada</string>
+    <string name="profile_national_chain">Rede nacional</string>
+    <string name="profile_rural_custom">Rural / Personalizado</string>
+    <string name="compare_save_delta_fmt">Economia $%1$.0f</string>
+    <string name="compare_more_delta_fmt">+$%1$.0f</string>
+    <string name="compare_exports_title">Compartilhar e exportar</string>
+    <string name="compare_share_checklist">Compartilhar lista de perguntas</string>
+    <string name="compare_export_csv">Exportar planilha CSV</string>
+    <string name="compare_export_pdf">Exportar PDF de segunda opinião (Pro)</string>
+    <string name="compare_ai_scanner_card_title">Scanner de orçamento com IA</string>
+    <string name="compare_ai_scanner_card_body">Fotografe um orçamento, escolha um PDF ou cole o texto para extrair horas e margens com Gemini 2.5 Flash.</string>
+    <string name="compare_open_scanner">Abrir scanner de IA</string>
+    <string name="compare_saved_quotes_title">Orçamentos salvos (%1$d)</string>
+    <string name="export_success_msg">Exportação pronta para compartilhar</string>
+    <string name="export_error_msg">Não foi possível exportar o arquivo</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">Scanner de orçamento com IA</string>
+    <string name="scanner_paste_hint">Cole o texto do orçamento (ex. Pastilhas de freio dianteiras 1.8h $180)…</string>
+    <string name="scanner_pick_file">Escolher foto / PDF</string>
+    <string name="scanner_take_photo">Tirar foto</string>
+    <string name="scanner_run_text">Analisar texto do orçamento</string>
+    <string name="scanner_run_sample">Executar escaneamento de teste</string>
+    <string name="scanner_loading">Extraindo horas de trabalho e margem de peças…</string>
+    <string name="scanner_preview_badge">Análise offline preliminar</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash Ativo</string>
+    <string name="scanner_apply_quote">Carregar na bancada</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">Guia de Tabela Fixa</string>
+    <string name="catalog_subtitle">120+ trabalhos de referência automotiva</string>
+    <string name="catalog_search_hint">Buscar freios, correia dentada, alternador…</string>
+    <string name="catalog_all_categories">Todos</string>
+    <string name="catalog_hours_fmt">%1$.1f–%2$.1f h</string>
+    <string name="catalog_oem_parts_fmt">OEM $%1$.0f–$%2$.0f</string>
+    <string name="catalog_add_to_quote">Adicionar</string>
+    <string name="catalog_added_toast">%1$s adicionado ao orçamento ativo</string>
+    <string name="cat_brakes">Freios</string>
+    <string name="cat_engine_timing">Motor e distribuição</string>
+    <string name="cat_electrical">Elétrica</string>
+    <string name="cat_suspension">Suspensão</string>
+    <string name="cat_cooling_ac">Arrefecimento e A/C</string>
+    <string name="cat_drivetrain">Transmissão</string>
+    <string name="cat_exhaust_fuel">Escapamento e combustível</string>
+    <string name="cat_maintenance">Manutenção</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">Ajustes do ShopFair</string>
+    <string name="settings_defaults_section">Parâmetros e aparência</string>
+    <string name="settings_dynamic_color">Cor dinâmica Material You</string>
+    <string name="settings_dynamic_color_sub">Desativado por padrão para manter a paleta âmbar e cobalto</string>
+    <string name="settings_region_preset">Predefinição de taxa regional</string>
+    <string name="settings_cloud_section">Sincronização na nuvem (Pro)</string>
+    <string name="settings_cloud_signed_out">Modo offline ativo. Entre com o Google apenas se desejar sincronizar vários dispositivos.</string>
+    <string name="settings_cloud_signed_in_fmt">Sincronizado como %1$s</string>
+    <string name="settings_google_signin">Entrar com o Google</string>
+    <string name="settings_sync_now">Sincronizar orçamentos agora</string>
+    <string name="settings_sign_out">Sair</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro Ativo</string>
+    <string name="settings_upgrade_cta">Atualizar para o ShopFair Pro</string>
+    <string name="settings_restore_purchases">Restaurar compras</string>
+    <string name="settings_debug_pro_preview">Depurar visualização Pro (Offline)</string>
+    <string name="settings_debug_pro_sub">Chave de verificação para testes E2E do Pro</string>
+    <string name="settings_privacy_section">Privacidad e legal</string>
+    <string name="settings_privacy_policy">Política de privacidade</string>
+    <string name="settings_disclaimer">As taxas de referência são estimativas de tabela fixa; verifique condições específicas de ferrugem ou diagnóstico com seu técnico.</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">Desbloquear ShopFair Pro</string>
+    <string name="paywall_subtitle">Detecte sobrepreços ocultos em qualquer orçamento de reparo automotivo.</string>
+    <string name="paywall_feat_ai">Scanner de orçamentos e PDF com Gemini 2.5 Flash</string>
+    <string name="paywall_feat_pdf">Planilha de comparação de segunda opinião para orçamentos concorrentes</string>
+    <string name="paywall_feat_sync">Histórico na nuvem e matriz de taxas regionais</string>
+    <string name="paywall_plan_yearly">Pro Anual (Melhor valor)</string>
+    <string name="paywall_plan_monthly">Pro Mensal</string>
+    <string name="paywall_plan_lifetime">Acesso Vitalício</string>
+    <string name="paywall_pending_msg">Compra pendente de confirmação no Google Play.</string>
+    <string name="paywall_billing_unavailable">Faturamento do Google Play indisponível offline. Tente novamente em um dispositivo compatível.</string>
+</resources>

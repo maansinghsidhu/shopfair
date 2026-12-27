@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">गैराज स्पेक कोट समीक्षक</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">कार्यपुस्तिका</string>
+    <string name="nav_compare">तुलना करें</string>
+    <string name="nav_catalog">फ्लैट-रेट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="tier_free_badge">निःशुल्क</string>
+    <string name="tier_pro_badge">प्रो</string>
+    <string name="cd_scan_estimate">पेपर या पीडीएफ एस्टीमेट स्कैन करें</string>
+    <string name="cd_open_paywall">ShopFair Pro में अपग्रेड करें</string>
+    <string name="cd_add_line_item">मरम्मत लाइन आइटम जोड़ें</string>
+    <string name="cd_delete_line_item">मरम्मत लाइन आइटम हटाएं</string>
+    <string name="cd_edit_line_item">मरम्मत लाइन आइटम संपादित करें</string>
+    <string name="cd_gauge_semantics">श्रम घंटे और पार्ट्स मार्कअप निष्पक्षता टैकोमीटर गेज</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">ब्रेक जांच</string>
+    <string name="shortcut_brake_long">ब्रेक कोट की जांच करें</string>
+    <string name="shortcut_scan_short">एस्टीमेट स्कैन</string>
+    <string name="shortcut_scan_long">नया एस्टीमेट स्कैन करें</string>
+    <string name="shortcut_catalog_short">फ्लैट-रेट</string>
+    <string name="shortcut_catalog_long">फ्लैट-रेट गाइड खोलें</string>
+    <string name="widget_description">सक्रिय मैकेनिक कोट कुल, निष्पक्षता स्कोर, और त्वरित एस्टीमेट स्कैन।</string>
+    <string name="widget_score_fmt">स्कोर %1$d/100</string>
+    <string name="widget_scan_cta">स्कैन</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">सक्रिय एस्टीमेट</string>
+    <string name="workbench_new_quote">नया कोट</string>
+    <string name="workbench_load_brake_sample">ब्रेक जांच</string>
+    <string name="workbench_gauge_title">श्रम &amp; मार्कअप टैकोमीटर</string>
+    <string name="workbench_score_label">निष्पक्षता स्कोर</string>
+    <string name="workbench_quoted_total">उद्धृत कुल</string>
+    <string name="workbench_fair_range">उचित सीमा</string>
+    <string name="workbench_potential_savings">अनुमानित बचत</string>
+    <string name="workbench_verdict_fair">उचित कोट</string>
+    <string name="workbench_verdict_slightly_high">थोड़ा अधिक</string>
+    <string name="workbench_verdict_overpriced">अधिक कीमत</string>
+    <string name="workbench_labor_arc_label">श्रम %1$.1fh / %2$.1fh बुक</string>
+    <string name="workbench_markup_arc_label">पार्ट्स %1$.2fx मार्कअप</string>
+    <string name="workbench_shop_rate_label">शॉप प्रति घंटा दर</string>
+    <string name="workbench_shop_rate_fmt">$%1$d/घंटा</string>
+    <string name="workbench_supplies_pct_fmt">आपूर्ति %1$.1f%% ($%2$.0f)</string>
+    <string name="workbench_supplies_label" formatted="false">शॉप आपूर्ति %</string>
+    <string name="workbench_hazmat_label">हैज़मैट &amp; कोर ($)</string>
+    <string name="workbench_part_tier_label">पार्ट्स टियर</string>
+    <string name="part_type_oem">OEM</string>
+    <string name="part_type_aftermarket">आफ्टरमार्केट</string>
+    <string name="part_type_reman">रीमैन</string>
+    <string name="workbench_oem_savings_fmt">आफ्टरमार्केट में बदलने से ~$%1$.0f की बचत होती है</string>
+    <string name="workbench_lines_header">एस्टीमेट लाइन आइटम (%1$d)</string>
+    <string name="workbench_add_custom_line">लाइन जोड़ें</string>
+    <string name="workbench_browse_flat_rate">120+ नौकरियां</string>
+    <string name="workbench_scan_ai_cta">AI कोट स्कैन</string>
+    <string name="workbench_empty_title">अभी तक कोई मरम्मत लाइन नहीं</string>
+    <string name="workbench_empty_body">120+ ऑफ़लाइन फ्लैट-रेट गाइड से नौकरी जोड़ें या पेपर मैकेनिक कोट स्कैन करें।</string>
+    <string name="workbench_line_hrs_fmt">चार्ज किया गया %1$.1fh (बुक %2$.1f–%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">पार्ट्स $%1$.0f (%2$.2fx)</string>
+    <string name="workbench_overlap_header">ओवरलैपिंग टियर-डाउन श्रम</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: ~%3$.1fh ओवरलैप (~$%4$.0f)</string>
+    <string name="workbench_advisor_header">सेवा सलाहकार प्रश्न</string>
+    <string name="workbench_advisor_empty">सभी बिल किए गए श्रम घंटे और पार्ट्स मार्कअप मानक फ्लैट-रेट सीमाओं के भीतर हैं।</string>
+    <string name="question_overlap_fmt">दोनों %1$s टियर-डाउन एक्सेस साझा करते हैं—क्या श्रम ओवरलैप (~$%2$.0f) को संयोजित किया जा सकता है?</string>
+    <string name="question_hours_fmt">%1$s %2$.1fh बुक मैक्स से ऊपर बिल करता है—कौन सी वाहन स्थिति अतिरिक्त समय जोड़ती है (~$%3$.0f)?</string>
+    <string name="question_markup_fmt">%1$s पर %2$.2fx पार्ट्स मार्कअप है—क्या आप मानक खुदरा मूल्य से मेल खा सकते हैं (~$%3$.0f कम)?</string>
+    <string name="question_oem_fmt">क्या हम ~$%1$.0f बचाने के लिए CAPA या OEM-ग्रेड आफ्टरमार्केट पार्ट्स की कीमत तय कर सकते हैं?</string>
+    <string name="question_supplies_fmt">शॉप आपूर्ति विशिष्ट डॉलर सीमा से ~$%1$.0f अधिक है—क्या आप इस शुल्क को सीमित कर सकते हैं?</string>
+    <string name="question_rate_fmt">आपकी $%1$.0f/घंटा दर स्थानीय बेंचमार्क से अधिक है—क्या कोई बहु-नौकरी छूट है (~$%2$.0f)?</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">मरम्मत लाइन जोड़ें</string>
+    <string name="dialog_edit_line_title">मरम्मत लाइन संपादित करें</string>
+    <string name="field_job_description">नौकरी का विवरण</string>
+    <string name="field_labor_hours">चार्ज किए गए श्रम घंटे</string>
+    <string name="field_part_cost">पार्ट्स लागत ($)</string>
+    <string name="field_vehicle_label">वाहन (वर्ष मेक मॉडल)</string>
+    <string name="field_shop_name">शॉप का नाम</string>
+    <string name="dialog_new_quote_title">नया एस्टीमेट बनाएं</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+    <string name="action_delete">हटाएं</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">तुलना &amp; दूसरी राय</string>
+    <string name="compare_matrix_title">क्षेत्रीय शॉप दर मैट्रिक्स</string>
+    <string name="compare_matrix_subtitle">स्वतंत्र, राष्ट्रीय और डीलर प्रति घंटा दरों पर इस सटीक मरम्मत दायरे की तुलना करें।</string>
+    <string name="profile_independent">स्वतंत्र शॉप</string>
+    <string name="profile_dealer">फ्रैंचाइज़ी डीलर</string>
+    <string name="profile_national_chain">राष्ट्रीय श्रृंखला</string>
+    <string name="profile_rural_custom">ग्रामीण / कस्टम</string>
+    <string name="compare_save_delta_fmt">$%1$.0f बचाएं</string>
+    <string name="compare_more_delta_fmt">+$%1$.0f</string>
+    <string name="compare_exports_title">शेयर &amp; निर्यात</string>
+    <string name="compare_share_checklist">सलाहकार चेकलिस्ट शेयर करें</string>
+    <string name="compare_export_csv">CSV ब्रेकडाउन निर्यात करें</string>
+    <string name="compare_export_pdf">दूसरी राय PDF निर्यात करें (प्रो)</string>
+    <string name="compare_ai_scanner_card_title">मल्टीमॉडल AI एस्टीमेट स्कैनर</string>
+    <string name="compare_ai_scanner_card_body">Gemini 2.5 Flash के साथ घंटे और मार्कअप निकालने के लिए पेपर कोट स्नैप करें, PDF चुनें, या एस्टीमेट लाइनें पेस्ट करें।</string>
+    <string name="compare_open_scanner">AI कोट स्कैनर खोलें</string>
+    <string name="compare_saved_quotes_title">सहेजे गए एस्टीमेट (%1$d)</string>
+    <string name="export_success_msg">निर्यात शेयर करने के लिए तैयार</string>
+    <string name="export_error_msg">फ़ाइल निर्यात नहीं की जा सकी</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">AI एस्टीमेट स्कैनर</string>
+    <string name="scanner_paste_hint">मैकेनिक एस्टीमेट टेक्स्ट पेस्ट करें (उदा. फ्रंट ब्रेक पैड्स 1.8 घंटे $180)…</string>
+    <string name="scanner_pick_file">फ़ोटो / PDF चुनें</string>
+    <string name="scanner_take_photo">कैमरा स्नैप</string>
+    <string name="scanner_run_text">कोट टेक्स्ट का विश्लेषण करें</string>
+    <string name="scanner_run_sample">नमूना स्कैन चलाएं</string>
+    <string name="scanner_loading">श्रम घंटे और पार्ट्स मार्कअप निकाले जा रहे हैं…</string>
+    <string name="scanner_preview_badge">ऑफ़लाइन पूर्वावलोकन पार्स</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash लाइव</string>
+    <string name="scanner_apply_quote">कार्यपुस्तिका में लोड करें</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">फ्लैट-रेट श्रम गाइड</string>
+    <string name="catalog_subtitle">120+ ऑफ़लाइन ऑटोमोटिव बेंचमार्क नौकरियां</string>
+    <string name="catalog_search_hint">ब्रेक, टाइमिंग बेल्ट, अल्टरनेटर खोजें…</string>
+    <string name="catalog_all_categories">सभी</string>
+    <string name="catalog_hours_fmt">%1$.1f–%2$.1f घंटे</string>
+    <string name="catalog_oem_parts_fmt">OEM $%1$.0f–$%2$.0f</string>
+    <string name="catalog_add_to_quote">जोड़ें</string>
+    <string name="catalog_added_toast">सक्रिय एस्टीमेट में %1$s जोड़ा गया</string>
+    <string name="cat_brakes">ब्रेक</string>
+    <string name="cat_engine_timing">इंजन &amp; टाइमिंग</string>
+    <string name="cat_electrical">इलेक्ट्रिकल</string>
+    <string name="cat_suspension">सस्पेंशन</string>
+    <string name="cat_cooling_ac">कूलिंग &amp; ए/सी</string>
+    <string name="cat_drivetrain">ड्राइवट्रेन</string>
+    <string name="cat_exhaust_fuel">निकास &amp; ईंधन</string>
+    <string name="cat_maintenance">रखरखाव</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">ShopFair सेटिंग्स</string>
+    <string name="settings_defaults_section">बेंचमार्क &amp; उपस्थिति</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_dynamic_color_sub">गैराज स्पेक शीट एम्बर/कोबाल्ट पैलेट रखने के लिए डिफ़ॉल्ट रूप से बंद</string>
+    <string name="settings_region_preset">क्षेत्रीय श्रम दर प्रीसेट</string>
+    <string name="settings_cloud_section">वैकल्पिक क्लाउड सिंक (प्रो)</string>
+    <string name="settings_cloud_signed_out">ऑफ़लाइन-प्रथम मोड सक्रिय। यदि आप बहु-डिवाइस सिंक चाहते हैं तो केवल Google से साइन इन करें।</string>
+    <string name="settings_cloud_signed_in_fmt">%1$s के रूप में सिंक किया गया</string>
+    <string name="settings_google_signin">Google से साइन इन करें</string>
+    <string name="settings_sync_now">कोट अभी सिंक करें</string>
+    <string name="settings_sign_out">साइन आउट</string>
+    <string name="settings_billing_section">ShopFair प्रो</string>
+    <string name="settings_pro_active">ShopFair प्रो सक्रिय</string>
+    <string name="settings_upgrade_cta">ShopFair Pro में अपग्रेड करें</string>
+    <string name="settings_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="settings_debug_pro_preview">डिबग टेस्ट प्रो पूर्वावलोकन (ऑफ़लाइन)</string>
+    <string name="settings_debug_pro_sub">ऑफ़लाइन प्रो E2E परीक्षण के लिए डेवलपर सत्यापन स्विच</string>
+    <string name="settings_privacy_section">गोपनीयता &amp; कानूनी</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_disclaimer">श्रम बेंचमार्क फ्लैट-रेट उपभोक्ता संदर्भ अनुमान हैं; अपने तकनीशियन के साथ वाहन-विशिष्ट जंग, ट्रिम, या नैदानिक स्थितियों को सत्यापित करें।</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">ShopFair प्रो अनलॉक करें</string>
+    <string name="paywall_subtitle">प्रत्येक पेपर या PDF मरम्मत एस्टीमेट पर छिपे हुए शॉप मार्कअप को पकड़ें।</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash मुड़े हुए एस्टीमेट &amp; PDF स्कैनर</string>
+    <string name="paywall_feat_pdf">प्रतिस्पर्धी बोलियों के लिए दूसरी राय PDF तुलना शीट</string>
+    <string name="paywall_feat_sync">बहु-वाहन क्लाउड इतिहास &amp; क्षेत्रीय दर मैट्रिक्स</string>
+    <string name="paywall_plan_yearly">वार्षिक प्रो (सर्वोत्तम मूल्य)</string>
+    <string name="paywall_plan_monthly">मासिक प्रो</string>
+    <string name="paywall_plan_lifetime">आजीवन अनलॉक</string>
+    <string name="paywall_pending_msg">Google Play में खरीद पुष्टिकरण लंबित है।</string>
+    <string name="paywall_billing_unavailable">Google Play बिलिंग ऑफ़लाइन अनुपलब्ध है। Play-सक्षम डिवाइस पर पुनः प्रयास करें।</string>
+</resources>

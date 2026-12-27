@@ -1,0 +1,71 @@
+package com.northfield.shopfair
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp-xxhdpi")
+class ShopFairUiTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun `cold start displays workbench gauge and updates on rate and part tier changes`() {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("dual_arc_gauge_canvas").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("dual_arc_gauge_canvas").assertIsDisplayed()
+        composeRule.onNodeWithTag("top_tier_badge").assertTextContains("FREE")
+
+        composeRule.onNodeWithTag("rate_chip_105").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("active_shop_rate_text").assertTextContains("$105/hr")
+
+        composeRule.onNodeWithTag("part_tier_aftermarket").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("kpi_quoted_total").assertIsDisplayed()
+    }
+
+    @Test
+    fun `catalog search adds flat rate job and settings debug toggle unlocks pro scanner`() {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("nav_catalog").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        composeRule.onNodeWithTag("nav_catalog").performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("input_catalog_search").performTextInput("Alternator")
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_add_job_elc_alternator").assertIsDisplayed().performClick()
+        composeRule.waitForIdle()
+
+        composeRule.onNodeWithTag("nav_settings").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("switch_debug_pro_preview").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("top_tier_badge").assertTextContains("PRO")
+
+        composeRule.onNodeWithTag("top_scan_button").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_scan_sample").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_scan_apply_quote").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("btn_scan_apply_quote").performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("dual_arc_gauge_canvas").assertIsDisplayed()
+    }
+}

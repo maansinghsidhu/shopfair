@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">Oto Servis Teklif İnceleyicisi</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">Çalışma Tezgahı</string>
+    <string name="nav_compare">Karşılaştır</string>
+    <string name="nav_catalog">Sabit Fiyat</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="tier_free_badge">ÜCRETSİZ</string>
+    <string name="tier_pro_badge">PRO</string>
+    <string name="cd_scan_estimate">Kağıt veya PDF teklif tara</string>
+    <string name="cd_open_paywall">ShopFair Pro\'ya Yükselt</string>
+    <string name="cd_add_line_item">Onarım kalemi ekle</string>
+    <string name="cd_delete_line_item">Onarım kalemini kaldır</string>
+    <string name="cd_edit_line_item">Onarım kalemini düzenle</string>
+    <string name="cd_gauge_semantics">İşçilik saatleri ve parça kar marjı adalet takometre göstergesi</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">Fren Kontrolü</string>
+    <string name="shortcut_brake_long">Fren Teklifini Kontrol Et</string>
+    <string name="shortcut_scan_short">Teklif Tara</string>
+    <string name="shortcut_scan_long">Yeni Tahmin Tara</string>
+    <string name="shortcut_catalog_short">Sabit Fiyat</string>
+    <string name="shortcut_catalog_long">Sabit Fiyat Kılavuzunu Aç</string>
+    <string name="widget_description">Aktif servis teklif toplamı, adalet puanı ve hızlı teklif taraması.</string>
+    <string name="widget_score_fmt">Puan %1$d/100</string>
+    <string name="widget_scan_cta">Tara</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">Aktif Teklif</string>
+    <string name="workbench_new_quote">Yeni Teklif</string>
+    <string name="workbench_load_brake_sample">Fren Kontrolü</string>
+    <string name="workbench_gauge_title">İşçilik &amp; Kar Marjı Takometresi</string>
+    <string name="workbench_score_label">Adalet Puanı</string>
+    <string name="workbench_quoted_total">Teklif Edilen Toplam</string>
+    <string name="workbench_fair_range">Adil Aralık</string>
+    <string name="workbench_potential_savings">Tahmini Tasarruf</string>
+    <string name="workbench_verdict_fair">Adil Teklif</string>
+    <string name="workbench_verdict_slightly_high">Biraz Yüksek</string>
+    <string name="workbench_verdict_overpriced">Pahalı</string>
+    <string name="workbench_labor_arc_label">İşçilik %1$.1fh / %2$.1fh kılavuz</string>
+    <string name="workbench_markup_arc_label">Parça %1$.2fx marj</string>
+    <string name="workbench_shop_rate_label">Servis Saat Ücreti</string>
+    <string name="workbench_shop_rate_fmt">%1$d ₺/saat</string>
+    <string name="workbench_supplies_pct_fmt">Malzeme %1$.1f%% (%2$.0f ₺)</string>
+    <string name="workbench_supplies_label" formatted="false">Servis Sarf Malzemesi %</string>
+    <string name="workbench_hazmat_label">Atık &amp; Çekirdek ($)</string>
+    <string name="workbench_part_tier_label">Parça Kategorisi</string>
+    <string name="part_type_oem">OEM</string>
+    <string name="part_type_aftermarket">Yan Sanayi</string>
+    <string name="part_type_reman">Yenilenmiş</string>
+    <string name="workbench_oem_savings_fmt">Yan sanayiye geçmek ~%1$.0f ₺ tasarruf sağlar</string>
+    <string name="workbench_lines_header">Onarım Kalemleri (%1$d)</string>
+    <string name="workbench_add_custom_line">Kalem Ekle</string>
+    <string name="workbench_browse_flat_rate">120+ İş</string>
+    <string name="workbench_scan_ai_cta">Yapay Zeka ile Tara</string>
+    <string name="workbench_empty_title">Henüz onarım kalemi yok</string>
+    <string name="workbench_empty_body">120+ sabit fiyat kılavuzundan bir iş ekleyin veya kağıt servis teklifini tarayın.</string>
+    <string name="workbench_line_hrs_fmt">Faturalanan %1$.1fh (Kılavuz %2$.1f–%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">Parça %1$.0f ₺ (%2$.2fx)</string>
+    <string name="workbench_overlap_header">Örtüşen Sökme-Takma İşçiliği</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: ~%3$.1fh örtüşme (~%4$.0f ₺)</string>
+    <string name="workbench_advisor_header">Servis Danışmanı Soruları</string>
+    <string name="workbench_advisor_empty">Faturalandırılan tüm işçilik saatleri ve parça marjları standart sabit fiyat sınırları içindedir.</string>
+    <string name="question_overlap_fmt">Her ikisi (%1$s) ortak söküm adımlarını paylaşıyor – örtüşen işçilik (~%2$.0f ₺) birleştirilebilir mi?</string>
+    <string name="question_hours_fmt">%1$s kılavuz üst sınırı olan %2$.1fh üzerinde faturalandırıyor – hangi araç durumu ek süre gerektiriyor (~%3$.0f ₺)?</string>
+    <string name="question_markup_fmt">%1$s %2$.2fx parça kar marjı içeriyor – standart perakende fiyatına uyulabilir mi (~%3$.0f ₺ daha az)?</string>
+    <string name="question_oem_fmt">~%1$.0f ₺ tasarruf için CAPA veya eşdeğer yan sanayi parçalar kullanılabilir mi?</string>
+    <string name="question_supplies_fmt">Servis sarf malzemeleri tipik üst sınırı ~%1$.0f ₺ aşıyor – bu ücreti sınırlandırabilir misiniz?</string>
+    <string name="question_rate_fmt">%1$.0f ₺/saat ücretiniz yerel ortalamayı aşıyor – çoklu işlerde indirim var mı (~%2$.0f ₺)?</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">Onarım Kalemi Ekle</string>
+    <string name="dialog_edit_line_title">Onarım Kalemini Düzenle</string>
+    <string name="field_job_description">İş Açıklaması</string>
+    <string name="field_labor_hours">Faturalanan İşçilik Saati</string>
+    <string name="field_part_cost">Parça Maliyeti (₺)</string>
+    <string name="field_vehicle_label">Araç (Yıl Marka Model)</string>
+    <string name="field_shop_name">Servis Adı</string>
+    <string name="dialog_new_quote_title">Yeni Teklif Oluştur</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="action_delete">Sil</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">Karşılaştır &amp; İkinci Görüş</string>
+    <string name="compare_matrix_title">Bölgesel Servis Saat Ücreti Matrisi</string>
+    <string name="compare_matrix_subtitle">Bu tam onarım kapsamını özel servisler, ulusal zincirler ve yetkili bayiler arası saat ücretleriyle karşılaştırın.</string>
+    <string name="profile_independent">Özel Servis</string>
+    <string name="profile_dealer">Yetkili Bayi</string>
+    <string name="profile_national_chain">Ulusal Zincir</string>
+    <string name="profile_rural_custom">Kırsal / Özel</string>
+    <string name="compare_save_delta_fmt">%1$.0f ₺ Tasarruf</string>
+    <string name="compare_more_delta_fmt">+%1$.0f ₺</string>
+    <string name="compare_exports_title">Paylaş &amp; Dışa Aktar</string>
+    <string name="compare_share_checklist">Danışman Kontrol Listesini Paylaş</string>
+    <string name="compare_export_csv">CSV Dökümünü Dışa Aktar</string>
+    <string name="compare_export_pdf">İkinci Görüş PDF Dışa Aktar (Pro)</string>
+    <string name="compare_ai_scanner_card_title">Çok Modlu Yapay Zeka Teklif Tarayıcı</string>
+    <string name="compare_ai_scanner_card_body">Gemini 2.5 Flash ile saatleri ve marjları çıkarmak için kağıt teklif fotoğrafı çekin, PDF seçin veya metin yapıştırın.</string>
+    <string name="compare_open_scanner">Yapay Zeka Teklif Tarayıcısını Aç</string>
+    <string name="compare_saved_quotes_title">Kaydedilen Teklifler (%1$d)</string>
+    <string name="export_success_msg">Dışa aktarılan dosya paylaşılmaya hazır</string>
+    <string name="export_error_msg">Dosya dışa aktarılamadı</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">Yapay Zeka Teklif Tarayıcı</string>
+    <string name="scanner_paste_hint">Servis teklif metnini yapıştırın (örn. Ön Fren Balatası 1.8 sa 1800 ₺)…</string>
+    <string name="scanner_pick_file">Fotoğraf / PDF Seç</string>
+    <string name="scanner_take_photo">Kamera Çekimi</string>
+    <string name="scanner_run_text">Teklif Metnini Analiz Et</string>
+    <string name="scanner_run_sample">Örnek Taramayı Çalıştır</string>
+    <string name="scanner_loading">İşçilik saatleri ve parça marjı çıkarılıyor…</string>
+    <string name="scanner_preview_badge">Çevrimdışı Önizleme Analizi</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash Canlı</string>
+    <string name="scanner_apply_quote">Çalışma Tezgahına Yükle</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">Sabit Fiyat İşçilik Kılavuzu</string>
+    <string name="catalog_subtitle">120+ çevrimdışı referans otomotiv işi</string>
+    <string name="catalog_search_hint">Fren, triger kayışı, alternatör ara…</string>
+    <string name="catalog_all_categories">Tümü</string>
+    <string name="catalog_hours_fmt">%1$.1f–%2$.1f saat</string>
+    <string name="catalog_oem_parts_fmt">OEM %1$.0f–%2$.0f ₺</string>
+    <string name="catalog_add_to_quote">Ekle</string>
+    <string name="catalog_added_toast">%1$s aktif teklife eklendi</string>
+    <string name="cat_brakes">Frenler</string>
+    <string name="cat_engine_timing">Motor &amp; Triger</string>
+    <string name="cat_electrical">Elektrik</string>
+    <string name="cat_suspension">Süspansiyon</string>
+    <string name="cat_cooling_ac">Soğutma &amp; Klima</string>
+    <string name="cat_drivetrain">Aktarma Organları</string>
+    <string name="cat_exhaust_fuel">Egzoz &amp; Yakıt</string>
+    <string name="cat_maintenance">Bakım</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">ShopFair Ayarları</string>
+    <string name="settings_defaults_section">Referanslar &amp; Görünüm</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_sub">Kehribar/kobalt paletini korumak için varsayılan olarak kapalı</string>
+    <string name="settings_region_preset">Bölgesel Saat Ücreti Ön Ayarı</string>
+    <string name="settings_cloud_section">İsteğe Bağlı Bulut Senkronizasyonu (Pro)</string>
+    <string name="settings_cloud_signed_out">Çevrimdışı mod aktif. Yalnızca cihazlar arası senkronizasyon istiyorsanız Google ile oturum açın.</string>
+    <string name="settings_cloud_signed_in_fmt">%1$s olarak oturum açıldı</string>
+    <string name="settings_google_signin">Google ile Oturum Aç</string>
+    <string name="settings_sync_now">Teklifleri Şimdi Senkronize Et</string>
+    <string name="settings_sign_out">Oturumu Kapat</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro Aktif</string>
+    <string name="settings_upgrade_cta">ShopFair Pro\'ya Yükselt</string>
+    <string name="settings_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="settings_debug_pro_preview">Pro Önizleme Hata Ayıklama Testi (Çevrimdışı)</string>
+    <string name="settings_debug_pro_sub">Çevrimdışı Pro E2E testleri için geliştirici anahtarı</string>
+    <string name="settings_privacy_section">Gizlilik &amp; Yasal</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_disclaimer">İşçilik referansları tüketici kılavuz tahminleridir; pas, trim veya arıza tespiti gibi araç koşullarını teknisyeninizle doğrulayın.</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">ShopFair Pro\'nun Kilidini Aç</string>
+    <string name="paywall_subtitle">Her kağıt veya PDF onarım teklifinde gizli servis kar marklarını yakalayın.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash buruşuk teklif &amp; PDF tarayıcı</string>
+    <string name="paywall_feat_pdf">Rakip teklifler için İkinci Görüş PDF karşılaştırma sayfası</string>
+    <string name="paywall_feat_sync">Çoklu araç bulut geçmişi &amp; bölgesel ücret matrisi</string>
+    <string name="paywall_plan_yearly">Yıllık Pro (En İyi Değer)</string>
+    <string name="paywall_plan_monthly">Aylık Pro</string>
+    <string name="paywall_plan_lifetime">Ömür Boyu Kilit Açma</string>
+    <string name="paywall_pending_msg">Satın alma Google Play\'de onay bekliyor.</string>
+    <string name="paywall_billing_unavailable">Google Play Faturalandırma çevrimdışı kullanılamıyor. Play destekli bir cihazda tekrar deneyin.</string>
+</resources>

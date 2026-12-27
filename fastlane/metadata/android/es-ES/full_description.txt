@@ -1,0 +1,13 @@
+Evita sorpresas en el taller. ShopFair es una aplicación de revisión de presupuestos de reparación de automóviles diseñada para verificar horas de mano de obra, detectar cobros duplicados en desmontajes y comparar márgenes de piezas OEM frente a alternativas.
+
+CARACTERÍSTICAS PRINCIPALES (100% SIN CONEXIÓN Y SIN ANUNCIOS)
+• Tacómetro dual de mano de obra y margen: Visualiza la carga de horas y el multiplicador de piezas en tiempo real al ajustar tarifas o cambiar de marca.
+• 120+ Trabajos de referencia: Rangos de tarifa plana en frenos, motor, distribución, electricidad, suspensión, aire acondicionado y mantenimiento.
+• Detector de solapamiento: Identifica cuando un presupuesto cobra dos veces mano de obra en conjuntos compartidos (pastillas + discos, correa + bomba de agua).
+• Lista de preguntas al asesor: Preguntas ordenadas por impacto económico para negociar con confianza y exportación de informes CSV.
+• Superpotencias de Android: Widget de pantalla de inicio, accesos directos y compatibilidad con hojas de compartir para PDF y fotos.
+
+SHOPFAIR PRO (OPCIONAL)
+• Escáner de presupuestos con Gemini 2.5 Flash: Fotografía un presupuesto o comparte un PDF para extraer líneas automáticamente.
+• PDF de segunda opinión: Genera hojas de comparación limpias para solicitar presupuestos competidores.
+• Matriz de tarifas regionales y sincronización en la nube opcional mediante Google Sign-In.

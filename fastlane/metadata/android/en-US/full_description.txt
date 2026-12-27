@@ -1,0 +1,16 @@
+Stop guessing at the repair counter. ShopFair is a fast, offline-first auto repair estimate checker built to help car owners verify mechanic labor hours, detect overlapping tear-down billing, and compare OEM vs. aftermarket parts markups.
+
+KEY FEATURES (100% OFFLINE & AD-FREE)
+• Dual-Arc Labor & Markup Tachometer: Watch labor-hour load and parts markup ratios react live as you adjust shop hourly rates or switch between OEM, Aftermarket, and Remanufactured parts.
+• 120+ Flat-Rate Labor Benchmarks: Instant offline reference ranges across Brakes, Engine & Timing, Electrical, Suspension, Cooling & A/C, Drivetrain, Exhaust & Fuel, and Maintenance.
+• Overlapping Tear-Down Detector: Flags when a quote charges full standalone labor twice on shared assemblies (like front brake pads + rotors, or timing belt + water pump).
+• Service Advisor Question Checklist: Generates prioritized, polite counter-ready questions ranked by dollar impact and exports clean CSV breakdowns.
+• Native Android Superpowers: Glance home-screen counter widget, instant App Shortcuts for Brake Check & Quote Scan, and direct Share Sheet support for PDFs and photos.
+
+SHOPFAIR PRO (OPTIONAL)
+• Multimodal Gemini 2.5 Flash Quote Scanner: Snap a paper estimate or share a PDF to extract every part and labor line automatically.
+• Second-Opinion Comparison PDF: Generate a clean summary sheet to request competing bids from independent shops.
+• Regional Rate Matrix & Optional Cloud Sync: Compare dealer vs. independent shop totals and sync estimates across devices via Google Sign-In.
+
+PRIVACY FIRST
+Zero ads, zero forced login, and full offline functionality at the service counter.
