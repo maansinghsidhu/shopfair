@@ -16,10 +16,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.CompareArrows
 import androidx.compose.material.icons.filled.DocumentScanner
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -368,7 +368,7 @@ private fun ShopFairTopBar(
 private fun destIcon(dest: AppDestination) = when (dest) {
     AppDestination.WORKBENCH -> Icons.Default.Build
     AppDestination.COMPARE -> Icons.Default.CompareArrows
-    AppDestination.CATALOG -> Icons.Default.MenuBook
+    AppDestination.CATALOG -> Icons.AutoMirrored.Filled.MenuBook
     AppDestination.SETTINGS -> Icons.Default.Settings
 }
 

@@ -400,20 +400,20 @@ object QuoteFairnessEngine {
         lineAudits
             .filter { it.partsFairness != FairnessRating.FAIR && it.partQuoted > 0.0 }
             .forEachIndexed { idx, line ->
-            val fairPartMax = (line.estimatedWholesale * 1.55).roundToCents()
-            val delta = (line.partQuoted - fairPartMax).coerceAtLeast(0.0).roundToCents()
-            if (delta >= 15.0) {
-                questions.add(
-                    AdvisorQuestion(
-                        id = "q_markup_$idx",
-                        reason = QuestionReason.HIGH_PARTS_MARKUP,
-                        subject = line.description,
-                        impactDollars = delta,
-                        secondaryValue = line.markupRatio,
-                    ),
-                )
+                val fairPartMax = (line.estimatedWholesale * 1.55).roundToCents()
+                val delta = (line.partQuoted - fairPartMax).coerceAtLeast(0.0).roundToCents()
+                if (delta >= 15.0) {
+                    questions.add(
+                        AdvisorQuestion(
+                            id = "q_markup_$idx",
+                            reason = QuestionReason.HIGH_PARTS_MARKUP,
+                            subject = line.description,
+                            impactDollars = delta,
+                            secondaryValue = line.markupRatio,
+                        ),
+                    )
+                }
             }
-        }
 
         if (oemSavings >= 35.0) {
             questions.add(

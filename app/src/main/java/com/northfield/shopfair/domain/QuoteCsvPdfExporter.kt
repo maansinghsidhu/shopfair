@@ -16,10 +16,9 @@ object QuoteCsvPdfExporter {
 
     fun sanitizeCsvCell(value: String): String {
         val trimmed = value.trimStart()
-        val needsPrefix = value.isNotEmpty() && (
-            value[0] in charArrayOf('=', '+', '-', '@', '\t', '\r') ||
-                (trimmed.isNotEmpty() && trimmed[0] in charArrayOf('=', '+', '-', '@'))
-            )
+        val prefixes = charArrayOf('=', '+', '-', '@', '\t', '\r')
+        val needsPrefix = value.isNotEmpty() &&
+            (value[0] in prefixes || (trimmed.isNotEmpty() && trimmed[0] in prefixes))
         val safe = if (needsPrefix) "'$value" else value
         val escaped = safe.replace("\"", "\"\"")
         return "\"$escaped\""
