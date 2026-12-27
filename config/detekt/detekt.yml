@@ -1,4 +1,7 @@
 complexity:
+  LargeClass:
+    active: true
+    threshold: 1600
   ComplexCondition:
     active: true
     threshold: 6

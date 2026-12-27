@@ -25,67 +25,11 @@ object QuoteFairnessEngine {
             val matchedJob = FlatRateCatalog.findById(line.flatRateJobId)
                 ?: FlatRateCatalog.matchLineDescription(line.description, line.category)
             matchedJobs.add(line to matchedJob)
-
-            val chargedHours = line.laborHoursCharged.coerceAtLeast(0.0)
-            val benchLow = matchedJob?.standardHoursLow ?: (chargedHours * 0.85).coerceAtLeast(0.2)
-            val benchHigh = matchedJob?.standardHoursHigh ?: (chargedHours * 1.10).coerceAtLeast(benchLow)
-            val varianceHours = (chargedHours - benchHigh).coerceAtLeast(0.0)
-
-            val laborFairness = when {
-                chargedHours <= benchHigh * 1.10 + 0.15 -> FairnessRating.FAIR
-                chargedHours <= benchHigh * 1.35 + 0.25 -> FairnessRating.ELEVATED
-                else -> FairnessRating.HIGH
-            }
-
-            val partQuoted = line.partCostQuoted.coerceAtLeast(0.0)
-            val estWholesale = resolveWholesaleReference(line, matchedJob, partQuoted)
-            val markupRatio = if (estWholesale > 0.5 && partQuoted > 0.0) {
-                (partQuoted / estWholesale).coerceIn(0.8, 5.0)
-            } else {
-                1.0
-            }
-
-            val partsFairness = when {
-                partQuoted <= 0.0 -> FairnessRating.FAIR
-                markupRatio <= ELEVATED_MARKUP_THRESHOLD -> FairnessRating.FAIR
-                markupRatio <= HIGH_MARKUP_THRESHOLD -> FairnessRating.ELEVATED
-                else -> FairnessRating.HIGH
-            }
-
-            val aftermarketCost = if (partQuoted > 0.0) {
-                val ratio = matchedJob?.aftermarketPartRatio ?: 0.58
-                when (line.partType) {
-                    PartType.OEM -> (partQuoted * ratio).roundToCents()
-                    PartType.REMAN -> (partQuoted * 0.90).roundToCents()
-                    PartType.AFTERMARKET -> partQuoted
-                }
-            } else {
-                0.0
-            }
-
-            val lineTotal = (chargedHours * safeRate) + partQuoted
-            LineAuditResult(
-                lineId = line.id,
-                description = line.description,
-                matchedJobName = matchedJob?.name,
-                category = matchedJob?.category ?: line.category,
-                chargedHours = chargedHours,
-                benchmarkHoursLow = benchLow,
-                benchmarkHoursHigh = benchHigh,
-                laborVarianceHours = varianceHours,
-                laborFairness = laborFairness,
-                partQuoted = partQuoted,
-                estimatedWholesale = estWholesale,
-                markupRatio = markupRatio,
-                partsFairness = partsFairness,
-                suggestedAftermarketPartCost = aftermarketCost,
-                effectiveLineTotal = lineTotal.roundToCents(),
-            )
+            auditSingleLine(line, matchedJob, safeRate)
         }
 
         val overlapFindings = detectOverlappingLabor(matchedJobs, safeRate)
         val overlapHoursTotal = overlapFindings.sumOf { it.redundantHours }
-        val overlapSavingsTotal = overlapFindings.sumOf { it.estimatedSavings }
 
         val totalHoursCharged = lineAudits.sumOf { it.chargedHours }
         val totalBenchLow = (lineAudits.sumOf { it.benchmarkHoursLow } - overlapHoursTotal * 0.7)
@@ -243,6 +187,67 @@ object QuoteFairnessEngine {
                 potentialSavingsVsQuoted = (currentSummary.grandTotal - profileSummary.grandTotal).roundToCents(),
             )
         }
+    }
+
+    private fun auditSingleLine(
+        line: EstimateLineItem,
+        matchedJob: FlatRateJob?,
+        safeRate: Double,
+    ): LineAuditResult {
+        val chargedHours = line.laborHoursCharged.coerceAtLeast(0.0)
+        val benchLow = matchedJob?.standardHoursLow ?: (chargedHours * 0.85).coerceAtLeast(0.2)
+        val benchHigh = matchedJob?.standardHoursHigh ?: (chargedHours * 1.10).coerceAtLeast(benchLow)
+        val varianceHours = (chargedHours - benchHigh).coerceAtLeast(0.0)
+
+        val laborFairness = when {
+            chargedHours <= benchHigh * 1.10 + 0.15 -> FairnessRating.FAIR
+            chargedHours <= benchHigh * 1.35 + 0.25 -> FairnessRating.ELEVATED
+            else -> FairnessRating.HIGH
+        }
+
+        val partQuoted = line.partCostQuoted.coerceAtLeast(0.0)
+        val estWholesale = resolveWholesaleReference(line, matchedJob, partQuoted)
+        val markupRatio = if (estWholesale > 0.5 && partQuoted > 0.0) {
+            (partQuoted / estWholesale).coerceIn(0.8, 5.0)
+        } else {
+            1.0
+        }
+
+        val partsFairness = when {
+            partQuoted <= 0.0 -> FairnessRating.FAIR
+            markupRatio <= ELEVATED_MARKUP_THRESHOLD -> FairnessRating.FAIR
+            markupRatio <= HIGH_MARKUP_THRESHOLD -> FairnessRating.ELEVATED
+            else -> FairnessRating.HIGH
+        }
+
+        val aftermarketCost = if (partQuoted > 0.0) {
+            val ratio = matchedJob?.aftermarketPartRatio ?: 0.58
+            when (line.partType) {
+                PartType.OEM -> (partQuoted * ratio).roundToCents()
+                PartType.REMAN -> (partQuoted * 0.90).roundToCents()
+                PartType.AFTERMARKET -> partQuoted
+            }
+        } else {
+            0.0
+        }
+
+        return LineAuditResult(
+            lineId = line.id,
+            description = line.description,
+            matchedJobName = matchedJob?.name,
+            category = matchedJob?.category ?: line.category,
+            chargedHours = chargedHours,
+            benchmarkHoursLow = benchLow,
+            benchmarkHoursHigh = benchHigh,
+            laborVarianceHours = varianceHours,
+            laborFairness = laborFairness,
+            partQuoted = partQuoted,
+            estimatedWholesale = estWholesale,
+            markupRatio = markupRatio,
+            partsFairness = partsFairness,
+            suggestedAftermarketPartCost = aftermarketCost,
+            effectiveLineTotal = ((chargedHours * safeRate) + partQuoted).roundToCents(),
+        )
     }
 
     private fun resolveWholesaleReference(
