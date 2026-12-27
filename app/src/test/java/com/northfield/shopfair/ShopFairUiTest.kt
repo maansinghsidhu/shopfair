@@ -30,9 +30,11 @@ class ShopFairUiTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Before
-    fun resetTierToFree() = runBlocking {
-        val ctx = ApplicationProvider.getApplicationContext<Context>()
-        UserPreferencesRepository(ctx).setTestProPreview(false)
+    fun resetTierToFree() {
+        runBlocking {
+            val ctx = ApplicationProvider.getApplicationContext<Context>()
+            UserPreferencesRepository(ctx).setTestProPreview(false)
+        }
     }
 
     @Test
