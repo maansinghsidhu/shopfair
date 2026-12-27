@@ -1,0 +1,1 @@
+Verifica horas de taller, solapamientos y márgenes de piezas sin conexión.

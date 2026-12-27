@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="check_brake_quote"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_gauge"
+        android:shortcutShortLabel="@string/shortcut_brake_short"
+        android:shortcutLongLabel="@string/shortcut_brake_long">
+        <intent
+            android:action="com.northfield.shopfair.ACTION_CHECK_BRAKE_QUOTE"
+            android:targetPackage="com.northfield.shopfair"
+            android:targetClass="com.northfield.shopfair.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="scan_estimate"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_scan"
+        android:shortcutShortLabel="@string/shortcut_scan_short"
+        android:shortcutLongLabel="@string/shortcut_scan_long">
+        <intent
+            android:action="com.northfield.shopfair.ACTION_SCAN_ESTIMATE"
+            android:targetPackage="com.northfield.shopfair"
+            android:targetClass="com.northfield.shopfair.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="flat_rate_lookup"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_catalog"
+        android:shortcutShortLabel="@string/shortcut_catalog_short"
+        android:shortcutLongLabel="@string/shortcut_catalog_long">
+        <intent
+            android:action="com.northfield.shopfair.ACTION_FLAT_RATE_LOOKUP"
+            android:targetPackage="com.northfield.shopfair"
+            android:targetClass="com.northfield.shopfair.MainActivity" />
+    </shortcut>
+</shortcuts>

@@ -1,0 +1,46 @@
+complexity:
+  LargeClass:
+    active: true
+    threshold: 1600
+  ComplexCondition:
+    active: true
+    threshold: 6
+  CyclomaticComplexMethod:
+    active: true
+    threshold: 22
+  LongMethod:
+    active: true
+    threshold: 160
+  LongParameterList:
+    active: true
+    functionThreshold: 12
+    constructorThreshold: 12
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 30
+    thresholdInClasses: 45
+    thresholdInObjects: 25
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated:
+      - 'Composable'
+  TopLevelPropertyNaming:
+    active: true
+    constantPattern: '[A-Z][_A-Za-z0-9]*'
+
+style:
+  MagicNumber:
+    active: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+    excludeCommentStatements: true
+  ReturnCount:
+    active: true
+    max: 6
+  UnusedPrivateMember:
+    active: true
+    ignoreAnnotated:
+      - 'Preview'

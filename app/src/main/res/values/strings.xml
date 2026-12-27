@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">Garage Spec Quote Reviewer</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">Workbench</string>
+    <string name="nav_compare">Compare</string>
+    <string name="nav_catalog">Flat-Rate</string>
+    <string name="nav_settings">Settings</string>
+    <string name="tier_free_badge">FREE</string>
+    <string name="tier_pro_badge">PRO</string>
+    <string name="cd_scan_estimate">Scan paper or PDF estimate</string>
+    <string name="cd_open_paywall">Upgrade to ShopFair Pro</string>
+    <string name="cd_add_line_item">Add repair line item</string>
+    <string name="cd_delete_line_item">Remove repair line item</string>
+    <string name="cd_edit_line_item">Edit repair line item</string>
+    <string name="cd_gauge_semantics">Labor hours and parts markup fairness tachometer gauge</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">Brake Check</string>
+    <string name="shortcut_brake_long">Check Brake Quote</string>
+    <string name="shortcut_scan_short">Scan Quote</string>
+    <string name="shortcut_scan_long">Scan New Estimate</string>
+    <string name="shortcut_catalog_short">Flat-Rate</string>
+    <string name="shortcut_catalog_long">Open Flat-Rate Guide</string>
+    <string name="widget_description">Active mechanic quote total, fairness score, and quick estimate scan.</string>
+    <string name="widget_score_fmt">Score %1$d/100</string>
+    <string name="widget_scan_cta">Scan</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">Active Estimate</string>
+    <string name="workbench_new_quote">New Quote</string>
+    <string name="workbench_load_brake_sample">Brake Check</string>
+    <string name="workbench_gauge_title">Labor &amp; Markup Tachometer</string>
+    <string name="workbench_score_label">Fairness Score</string>
+    <string name="workbench_quoted_total">Quoted Total</string>
+    <string name="workbench_fair_range">Fair Range</string>
+    <string name="workbench_potential_savings">Est. Savings</string>
+    <string name="workbench_verdict_fair">Fair Quote</string>
+    <string name="workbench_verdict_slightly_high">Slightly High</string>
+    <string name="workbench_verdict_overpriced">Overpriced</string>
+    <string name="workbench_labor_arc_label">Labor %1$.1fh / %2$.1fh book</string>
+    <string name="workbench_markup_arc_label">Parts %1$.2fx markup</string>
+    <string name="workbench_shop_rate_label">Shop Hourly Rate</string>
+    <string name="workbench_shop_rate_fmt">$%1$d/hr</string>
+    <string name="workbench_supplies_pct_fmt">Supplies %1$.1f%% ($%2$.0f)</string>
+    <string name="workbench_supplies_label" formatted="false">Shop Supplies %</string>
+    <string name="workbench_hazmat_label">Hazmat &amp; Core ($)</string>
+    <string name="workbench_part_tier_label">Parts Tier</string>
+    <string name="part_type_oem">OEM</string>
+    <string name="part_type_aftermarket">Aftermarket</string>
+    <string name="part_type_reman">Reman</string>
+    <string name="workbench_oem_savings_fmt">Switching to Aftermarket saves ~$%1$.0f</string>
+    <string name="workbench_lines_header">Estimate Line Items (%1$d)</string>
+    <string name="workbench_add_custom_line">Add Line</string>
+    <string name="workbench_browse_flat_rate">120+ Jobs</string>
+    <string name="workbench_scan_ai_cta">AI Scan Quote</string>
+    <string name="workbench_empty_title">No repair lines yet</string>
+    <string name="workbench_empty_body">Add a job from the 120+ offline flat-rate guide or scan a paper mechanic quote.</string>
+    <string name="workbench_line_hrs_fmt">Charged %1$.1fh (Book %2$.1f–%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">Parts $%1$.0f (%2$.2fx)</string>
+    <string name="workbench_overlap_header">Overlapping Tear-Down Labor</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: ~%3$.1fh overlap (~$%4$.0f)</string>
+    <string name="workbench_advisor_header">Service Advisor Questions</string>
+    <string name="workbench_advisor_empty">All billed labor hours and parts markups fall within standard flat-rate bounds.</string>
+    <string name="question_overlap_fmt">Both %1$s share tear-down access—can overlap labor (~$%2$.0f) be combined?</string>
+    <string name="question_hours_fmt">%1$s bills above the %2$.1fh book max—what vehicle condition adds extra time (~$%3$.0f)?</string>
+    <string name="question_markup_fmt">%1$s carries a %2$.2fx parts markup—can you match standard retail (~$%3$.0f less)?</string>
+    <string name="question_oem_fmt">Can we price CAPA or OEM-grade aftermarket parts to save ~$%1$.0f?</string>
+    <string name="question_supplies_fmt">Shop supplies exceed the typical dollar cap by ~$%1$.0f—can you cap this fee?</string>
+    <string name="question_rate_fmt">Your $%1$.0f/hr rate exceeds the local benchmark—is there a multi-job discount (~$%2$.0f)?</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">Add Repair Line</string>
+    <string name="dialog_edit_line_title">Edit Repair Line</string>
+    <string name="field_job_description">Job Description</string>
+    <string name="field_labor_hours">Labor Hours Charged</string>
+    <string name="field_part_cost">Parts Cost ($)</string>
+    <string name="field_vehicle_label">Vehicle (Year Make Model)</string>
+    <string name="field_shop_name">Shop Name</string>
+    <string name="dialog_new_quote_title">Create New Estimate</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_delete">Delete</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">Compare &amp; Second Opinion</string>
+    <string name="compare_matrix_title">Regional Shop Rate Matrix</string>
+    <string name="compare_matrix_subtitle">Compare this exact repair scope across independent, national, and dealer hourly rates.</string>
+    <string name="profile_independent">Independent Shop</string>
+    <string name="profile_dealer">Franchise Dealer</string>
+    <string name="profile_national_chain">National Chain</string>
+    <string name="profile_rural_custom">Rural / Custom</string>
+    <string name="compare_save_delta_fmt">Save $%1$.0f</string>
+    <string name="compare_more_delta_fmt">+$%1$.0f</string>
+    <string name="compare_exports_title">Share &amp; Export</string>
+    <string name="compare_share_checklist">Share Advisor Checklist</string>
+    <string name="compare_export_csv">Export CSV Breakdown</string>
+    <string name="compare_export_pdf">Export Second-Opinion PDF (Pro)</string>
+    <string name="compare_ai_scanner_card_title">Multimodal AI Estimate Scanner</string>
+    <string name="compare_ai_scanner_card_body">Snap a paper quote, pick a PDF, or paste estimate lines to extract hours and markups with Gemini 2.5 Flash.</string>
+    <string name="compare_open_scanner">Open AI Quote Scanner</string>
+    <string name="compare_saved_quotes_title">Saved Estimates (%1$d)</string>
+    <string name="export_success_msg">Export ready to share</string>
+    <string name="export_error_msg">Could not export file</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">AI Estimate Scanner</string>
+    <string name="scanner_paste_hint">Paste mechanic estimate text (e.g. Front Brake Pads 1.8 hrs $180)…</string>
+    <string name="scanner_pick_file">Pick Photo / PDF</string>
+    <string name="scanner_take_photo">Camera Snap</string>
+    <string name="scanner_run_text">Analyze Quote Text</string>
+    <string name="scanner_run_sample">Run Sample Scan</string>
+    <string name="scanner_loading">Extracting labor hours and parts markup…</string>
+    <string name="scanner_preview_badge">Offline Preview Parse</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="scanner_apply_quote">Load Into Workbench</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">Flat-Rate Labor Guide</string>
+    <string name="catalog_subtitle">120+ offline automotive benchmark jobs</string>
+    <string name="catalog_search_hint">Search brakes, timing belt, alternator…</string>
+    <string name="catalog_all_categories">All</string>
+    <string name="catalog_hours_fmt">%1$.1f–%2$.1f hrs</string>
+    <string name="catalog_oem_parts_fmt">OEM $%1$.0f–$%2$.0f</string>
+    <string name="catalog_add_to_quote">Add</string>
+    <string name="catalog_added_toast">Added %1$s to active estimate</string>
+    <string name="cat_brakes">Brakes</string>
+    <string name="cat_engine_timing">Engine &amp; Timing</string>
+    <string name="cat_electrical">Electrical</string>
+    <string name="cat_suspension">Suspension</string>
+    <string name="cat_cooling_ac">Cooling &amp; A/C</string>
+    <string name="cat_drivetrain">Drivetrain</string>
+    <string name="cat_exhaust_fuel">Exhaust &amp; Fuel</string>
+    <string name="cat_maintenance">Maintenance</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">ShopFair Settings</string>
+    <string name="settings_defaults_section">Benchmarks &amp; Appearance</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_sub">Off by default to keep Garage Spec Sheet amber/cobalt palette</string>
+    <string name="settings_region_preset">Regional Labor Rate Preset</string>
+    <string name="settings_cloud_section">Optional Cloud Sync (Pro)</string>
+    <string name="settings_cloud_signed_out">Offline-first mode active. Sign in with Google only if you want multi-device sync.</string>
+    <string name="settings_cloud_signed_in_fmt">Synced as %1$s</string>
+    <string name="settings_google_signin">Sign In with Google</string>
+    <string name="settings_sync_now">Sync Quotes Now</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro Active</string>
+    <string name="settings_upgrade_cta">Upgrade to ShopFair Pro</string>
+    <string name="settings_restore_purchases">Restore Purchases</string>
+    <string name="settings_debug_pro_preview">Debug Test Pro Preview (Offline)</string>
+    <string name="settings_debug_pro_sub">Developer verification switch for offline Pro E2E testing</string>
+    <string name="settings_privacy_section">Privacy &amp; Legal</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_disclaimer">Labor benchmarks are flat-rate consumer reference estimates; verify vehicle-specific rust, trim, or diagnostic conditions with your technician.</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">Unlock ShopFair Pro</string>
+    <string name="paywall_subtitle">Catch hidden shop markups on every paper or PDF repair estimate.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash crumpled-estimate &amp; PDF scanner</string>
+    <string name="paywall_feat_pdf">Second-Opinion PDF comparison sheet for competing bids</string>
+    <string name="paywall_feat_sync">Multi-vehicle cloud history &amp; regional rate matrix</string>
+    <string name="paywall_plan_yearly">Annual Pro (Best Value)</string>
+    <string name="paywall_plan_monthly">Monthly Pro</string>
+    <string name="paywall_plan_lifetime">Lifetime Unlock</string>
+    <string name="paywall_pending_msg">Purchase pending confirmation in Google Play.</string>
+    <string name="paywall_billing_unavailable">Google Play Billing unavailable offline. Try again on a Play-enabled device.</string>
+</resources>

@@ -1,0 +1,6 @@
+ShopFair ilk ticari sürümü:
+- Etkileşimli Çift Yaylı İşçilik Saati & Parça Kar Marjı Takometre Göstergesi
+- 120+ çevrimdışı sabit fiyatlı otomotiv onarım işçilik kılavuzu
+- Ortak montaj örtüşen işçilik dedektörü ve OEM vs. Yan Sanayi kaydırıcısı
+- Çok modlu Gemini 2.5 Flash kağıt/PDF teklif tarayıcı & İkinci Görüş PDF dışa aktarma (Pro)
+- Glance sayaç widget\'ı, Uygulama Kısayolları ve 13 dil desteği

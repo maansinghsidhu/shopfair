@@ -1,0 +1,13 @@
+Ne vous faites plus surprendre au comptoir du garage. ShopFair est une application de vérification de devis de réparation automobile conçue pour contrôler les heures de main-d'œuvre, détecter les doubles facturations sur les démontages et comparer les marges de pièces constructeur (OEM) et équipementier.
+
+CARACTÉRISTIQUES PRINCIPALES (100% HORS-LIGNE & SANS PUBLICITÉ)
+• Tachymètre double main-d'œuvre & marge : Visualisez en temps réel le ratio d'heures et le coefficient des pièces lors du réglage des taux horaires.
+• 120+ Références de temps barémés : Plages horaires pour les freins, moteur, courroie de distribution, électricité, suspension, climatisation et entretien.
+• Détecteur de chevauchement : Repère la double facturation d'interventions partagées (disques + plaquettes, kit distribution + pompe à eau).
+• Liste de questions pour le conseiller : Questions priorisées par impact financier pour négocier sereinement et export CSV.
+• Superpouvoirs Android : Widget d'écran d'accueil, raccourcis d'application et réception de fichiers PDF/photos via le menu Partager.
+
+SHOPFAIR PRO (OPTIONNEL)
+• Scanner de devis par Gemini 2.5 Flash : Photographiez un devis papier ou partagez un PDF pour extraire automatiquement les lignes.
+• PDF de second avis comparatif : Générez une synthèse claire pour faire jouer la concurrence.
+• Matrice des taux régionaux et synchronisation cloud optionnelle via Google Sign-In.

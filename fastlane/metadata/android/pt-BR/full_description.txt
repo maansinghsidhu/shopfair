@@ -1,0 +1,13 @@
+Evite surpresas na oficina mecânica. O ShopFair é um aplicativo de verificação de orçamentos automotivos projetado para conferir horas de mão de obra, detectar cobranças duplicadas em desmontagens e comparar margens de peças OEM versus similares.
+
+PRINCIPAIS RECURSOS (100% OFFLINE E SEM ANÚNCIOS)
+• Tacômetro dual de mão de obra e margem: Visualiza a carga de horas e o multiplicador de peças em tempo real ao ajustar taxas horárias.
+• 120+ Trabalhos de referência: Faixas de tabela fixa em freios, motor, correia dentada, elétrica, suspensão, ar-condicionado e manutenção.
+• Detector de sobreposição: Identifica quando um orçamento cobra duas vezes a mão de obra em conjuntos compartilhados (pastilhas + discos, correia + bomba).
+• Lista de perguntas ao consultor: Perguntas organizadas por impacto financeiro e exportação de relatórios em CSV.
+• Superpoderes do Android: Widget de tela inicial, atalhos de aplicativo e suporte a compartilhamento para PDFs e fotos.
+
+SHOPFAIR PRO (OPCIONAL)
+• Scanner de orçamento com Gemini 2.5 Flash: Fotografe um orçamento em papel ou compartilhe um PDF para extrair itens automaticamente.
+• PDF de segunda opinião: Gere planilhas comparativas limpas para solicitar orçamentos concorrentes.
+• Matriz de taxas regionais e sincronização opcional na nuvem via Google Sign-In.

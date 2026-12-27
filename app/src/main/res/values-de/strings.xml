@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">KFZ-Angebot-Prüfer</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">Werkbank</string>
+    <string name="nav_compare">Vergleich</string>
+    <string name="nav_catalog">Festpreis</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="tier_free_badge">KOSTENLOS</string>
+    <string name="tier_pro_badge">PRO</string>
+    <string name="cd_scan_estimate">Papier- oder PDF-Kostenvoranschlag scannen</string>
+    <string name="cd_open_paywall">Auf ShopFair Pro upgraden</string>
+    <string name="cd_add_line_item">Reparaturposition hinzufügen</string>
+    <string name="cd_delete_line_item">Reparaturposition entfernen</string>
+    <string name="cd_edit_line_item">Reparaturposition bearbeiten</string>
+    <string name="cd_gauge_semantics">Tachometer-Anzeige für Arbeitsstunden und Fairness der Teileaufschläge</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">Bremsen-Check</string>
+    <string name="shortcut_brake_long">Bremsenangebot prüfen</string>
+    <string name="shortcut_scan_short">Angebot scannen</string>
+    <string name="shortcut_scan_long">Neuen Kostenvoranschlag scannen</string>
+    <string name="shortcut_catalog_short">Festpreis</string>
+    <string name="shortcut_catalog_long">Festpreis-Leitfaden öffnen</string>
+    <string name="widget_description">Aktuelle Gesamtsumme des Mechanikers, Fairness-Score und schneller Angebots-Scan.</string>
+    <string name="widget_score_fmt">Score %1$d/100</string>
+    <string name="widget_scan_cta">Scannen</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">Aktiver Kostenvoranschlag</string>
+    <string name="workbench_new_quote">Neues Angebot</string>
+    <string name="workbench_load_brake_sample">Bremsen-Check</string>
+    <string name="workbench_gauge_title">Arbeits- &amp; Aufschlag-Tachometer</string>
+    <string name="workbench_score_label">Fairness-Score</string>
+    <string name="workbench_quoted_total">Angebotene Summe</string>
+    <string name="workbench_fair_range">Faire Spanne</string>
+    <string name="workbench_potential_savings">Geschätzte Ersparnis</string>
+    <string name="workbench_verdict_fair">Faires Angebot</string>
+    <string name="workbench_verdict_slightly_high">Etwas hoch</string>
+    <string name="workbench_verdict_overpriced">Überteuert</string>
+    <string name="workbench_labor_arc_label">Arbeit %1$.1fh / %2$.1fh Buch</string>
+    <string name="workbench_markup_arc_label">Teile %1$.2fx Aufschlag</string>
+    <string name="workbench_shop_rate_label">Stundensatz der Werkstatt</string>
+    <string name="workbench_shop_rate_fmt">%1$d €/Std.</string>
+    <string name="workbench_supplies_pct_fmt">Material %1$.1f%% (%2$.0f €)</string>
+    <string name="workbench_supplies_label" formatted="false">Werkstattmaterial %</string>
+    <string name="workbench_hazmat_label">Sondermüll &amp; Altteile ($)</string>
+    <string name="workbench_part_tier_label">Teilekategorie</string>
+    <string name="part_type_oem">OEM</string>
+    <string name="part_type_aftermarket">Zubehör</string>
+    <string name="part_type_reman">Aufbereitet</string>
+    <string name="workbench_oem_savings_fmt">Wechsel zu Zubehör spart ~%1$.0f €</string>
+    <string name="workbench_lines_header">Reparaturpositionen (%1$d)</string>
+    <string name="workbench_add_custom_line">Position hinzufügen</string>
+    <string name="workbench_browse_flat_rate">120+ Jobs</string>
+    <string name="workbench_scan_ai_cta">Angebot per KI scannen</string>
+    <string name="workbench_empty_title">Noch keine Reparaturpositionen</string>
+    <string name="workbench_empty_body">Fügen Sie einen Job aus dem Leitfaden für 120+ Festpreise hinzu oder scannen Sie ein Papierangebot.</string>
+    <string name="workbench_line_hrs_fmt">Berechnet %1$.1fh (Buch %2$.1f–%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">Teile %1$.0f € (%2$.2fx)</string>
+    <string name="workbench_overlap_header">Überschneidende Demontagearbeiten</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: ~%3$.1fh Überschneidung (~%4$.0f €)</string>
+    <string name="workbench_advisor_header">Fragen für den Serviceberater</string>
+    <string name="workbench_advisor_empty">Alle berechneten Arbeitsstunden und Teileaufschläge liegen im üblichen Festpreisrahmen.</string>
+    <string name="question_overlap_fmt">Beide (%1$s) teilen sich Demontageschritte – können überschneidende Arbeitszeiten (~%2$.0f €) kombiniert werden?</string>
+    <string name="question_hours_fmt">%1$s liegt über dem Buch-Maximum von %2$.1fh – welcher Fahrzeugzustand rechtfertigt Extrazeit (~%3$.0f €)?</string>
+    <string name="question_markup_fmt">%1$s hat einen Teileaufschlag von %2$.2fx – können wir uns dem regulären Handel annähern (~%3$.0f € weniger)?</string>
+    <string name="question_oem_fmt">Können wir CAPA- oder gleichwertige Zubehörteile verwenden, um ~%1$.0f € zu sparen?</string>
+    <string name="question_supplies_fmt">Werkstattmaterialien übersteigen die übliche Obergrenze um ~%1$.0f € – können Sie diese Gebühr deckeln?</string>
+    <string name="question_rate_fmt">Ihr Stundensatz von %1$.0f € übersteigt den lokalen Richtwert – gibt es einen Rabatt bei mehreren Arbeiten (~%2$.0f €)?</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">Reparaturposition hinzufügen</string>
+    <string name="dialog_edit_line_title">Reparaturposition bearbeiten</string>
+    <string name="field_job_description">Arbeitsbeschreibung</string>
+    <string name="field_labor_hours">Berechnete Arbeitsstunden</string>
+    <string name="field_part_cost">Teilekosten (€)</string>
+    <string name="field_vehicle_label">Fahrzeug (Jahr Marke Modell)</string>
+    <string name="field_shop_name">Werkstattname</string>
+    <string name="dialog_new_quote_title">Neuen Kostenvoranschlag erstellen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_retry">Wiederholen</string>
+    <string name="action_delete">Löschen</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">Vergleich &amp; Zweitmeinung</string>
+    <string name="compare_matrix_title">Regionale Werkstattsatz-Matrix</string>
+    <string name="compare_matrix_subtitle">Vergleichen Sie diesen genauen Reparaturumfang mit Stundensätzen freier, Ketten- und Vertragswerkstätten.</string>
+    <string name="profile_independent">Freie Werkstatt</string>
+    <string name="profile_dealer">Vertragswerkstatt</string>
+    <string name="profile_national_chain">Werkstattkette</string>
+    <string name="profile_rural_custom">Ländlich / Individuell</string>
+    <string name="compare_save_delta_fmt">%1$.0f € sparen</string>
+    <string name="compare_more_delta_fmt">+%1$.0f €</string>
+    <string name="compare_exports_title">Teilen &amp; Exportieren</string>
+    <string name="compare_share_checklist">Berater-Checkliste teilen</string>
+    <string name="compare_export_csv">CSV-Aufschlüsselung exportieren</string>
+    <string name="compare_export_pdf">PDF-Zweitmeinung exportieren (Pro)</string>
+    <string name="compare_ai_scanner_card_title">Multimodaler KI-Angebotsscanner</string>
+    <string name="compare_ai_scanner_card_body">Fotografieren Sie ein Papierangebot, wählen Sie ein PDF oder fügen Sie Text ein, um Stunden und Aufschläge mit Gemini 2.5 Flash zu extrahieren.</string>
+    <string name="compare_open_scanner">KI-Angebotsscanner öffnen</string>
+    <string name="compare_saved_quotes_title">Gespeicherte Kostenvoranschläge (%1$d)</string>
+    <string name="export_success_msg">Export bereit zum Teilen</string>
+    <string name="export_error_msg">Datei konnte nicht exportiert werden</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">KI-Angebots-Scanner</string>
+    <string name="scanner_paste_hint">Text des Werkstattangebots einfügen (z. B. Vordere Bremsbeläge 1.8 Std. 180 €)…</string>
+    <string name="scanner_pick_file">Foto / PDF auswählen</string>
+    <string name="scanner_take_photo">Kamera-Schnappschuss</string>
+    <string name="scanner_run_text">Angebotstext analysieren</string>
+    <string name="scanner_run_sample">Beispiel-Scan ausführen</string>
+    <string name="scanner_loading">Extrahiere Arbeitsstunden und Teileaufschlag…</string>
+    <string name="scanner_preview_badge">Offline-Vorschau-Analyse</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash Live</string>
+    <string name="scanner_apply_quote">In Werkbank laden</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">Festpreis-Leitfaden</string>
+    <string name="catalog_subtitle">120+ Offline-Richtwerte für Kfz-Arbeiten</string>
+    <string name="catalog_search_hint">Suche nach Bremsen, Zahnriemen, Lichtmaschine…</string>
+    <string name="catalog_all_categories">Alle</string>
+    <string name="catalog_hours_fmt">%1$.1f–%2$.1f Std.</string>
+    <string name="catalog_oem_parts_fmt">OEM %1$.0f–%2$.0f €</string>
+    <string name="catalog_add_to_quote">Hinzufügen</string>
+    <string name="catalog_added_toast">%1$s zum aktiven Angebot hinzugefügt</string>
+    <string name="cat_brakes">Bremsen</string>
+    <string name="cat_engine_timing">Motor &amp; Steuerung</string>
+    <string name="cat_electrical">Elektrik</string>
+    <string name="cat_suspension">Aufhängung</string>
+    <string name="cat_cooling_ac">Kühlung &amp; Klima</string>
+    <string name="cat_drivetrain">Antrieb</string>
+    <string name="cat_exhaust_fuel">Auspuff &amp; Kraftstoff</string>
+    <string name="cat_maintenance">Wartung</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">ShopFair-Einstellungen</string>
+    <string name="settings_defaults_section">Richtwerte &amp; Darstellung</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_sub">Standardmäßig aus, um die Bernstein/Kobalt-Farbpalette beizubehalten</string>
+    <string name="settings_region_preset">Regionale Stundensatz-Voreinstellung</string>
+    <string name="settings_cloud_section">Optionale Cloud-Synchronisierung (Pro)</string>
+    <string name="settings_cloud_signed_out">Offline-Modus aktiv. Nur bei Wunsch nach geräteübergreifender Synchronisierung mit Google anmelden.</string>
+    <string name="settings_cloud_signed_in_fmt">Angemeldet als %1$s</string>
+    <string name="settings_google_signin">Mit Google anmelden</string>
+    <string name="settings_sync_now">Angebote jetzt synchronisieren</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro Aktiv</string>
+    <string name="settings_upgrade_cta">Auf ShopFair Pro upgraden</string>
+    <string name="settings_restore_purchases">Käufe wiederherstellen</string>
+    <string name="settings_debug_pro_preview">Debug Pro-Vorschau testen (Offline)</string>
+    <string name="settings_debug_pro_sub">Entwickler-Umschalter für Offline-Pro-E2E-Tests</string>
+    <string name="settings_privacy_section">Datenschutz &amp; Rechtliches</string>
+    <string name="settings_privacy_policy">Datenschutzrichtlinie</string>
+    <string name="settings_disclaimer">Arbeitsrichtwerte sind unverbindliche Verbraucher-Orientierungswerte; fahrzeugspezifische Rost-, Verkleidungs- oder Diagnosebedingungen mit Ihrem Techniker abklären.</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">ShopFair Pro freischalten</string>
+    <string name="paywall_subtitle">Versteckte Werkstattaufschläge auf jedem Papier- oder PDF-Kostenvoranschlag aufdecken.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash Scanner für knittrige Angebote &amp; PDFs</string>
+    <string name="paywall_feat_pdf">PDF-Zweitmeinungsblatt für konkurrierende Angebote</string>
+    <string name="paywall_feat_sync">Fahrzeugübergreifender Cloud-Verlauf &amp; regionale Stundensätze</string>
+    <string name="paywall_plan_yearly">Jahres-Pro (Bestes Angebot)</string>
+    <string name="paywall_plan_monthly">Monats-Pro</string>
+    <string name="paywall_plan_lifetime">Unbegrenzte Lebenszeit-Freischaltung</string>
+    <string name="paywall_pending_msg">Kauf wartet auf Bestätigung in Google Play.</string>
+    <string name="paywall_billing_unavailable">Google Play Billing offline nicht verfügbar. Versuchen Sie es auf einem Play-fähigen Gerät erneut.</string>
+</resources>

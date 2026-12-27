@@ -1,0 +1,11 @@
+Schluss mit dem Rätselraten an der Werkstatttheke. ShopFair ist ein schneller, rein offline funktionsfähiger Kfz-Kostenvoranschlag-Prüfer, der Autobesitzern hilft, Mechaniker-Arbeitsstunden zu überprüfen, doppelte Demontagekosten zu erkennen und OEM- mit Zubehör-Teileaufschlägen zu vergleichen.
+
+HAUPTMERKMALE (100 % OFFLINE & WERBEFREI)
+• Dual-Arc Arbeits- & Aufschlag-Tachometer: Beobachten Sie, wie sich Arbeitsstunden und Teileaufschläge live anpassen, während Sie Werkstattsätze ändern oder zwischen OEM-, Zubehör- und aufbereiteten Teilen wechseln.
+• 120+ Festpreis-Arbeitsrichtwerte: Sofortige Offline-Referenzspannen über Bremsen, Motor & Steuerung, Elektrik, Aufhängung, Kühlung & Klima, Antrieb, Auspuff & Kraftstoff sowie Wartung.
+• Detektor für überschneidende Demontage: Warnt, wenn ein Angebot für gemeinsame Baugruppen (wie vordere Bremsbeläge + Bremsscheiben oder Zahnriemen + Wasserpumpe) doppelt Arbeitszeit berechnet.
+• Checkliste für Serviceberater: Generiert priorisierte, höfliche Fragen sortiert nach finanziellem Impact und exportiert saubere CSV-Abrechnungen.
+• Native Android-Funktionen: Interaktives Glance-Widget, App-Verknüpfungen und Share-Target zum sofortigen Teilen von Rechnungen.
+• Optionaler KI-Scanner (Pro): Nutzen Sie Gemini 2.5 Flash, um geknitterte Papier-Kostenvoranschläge oder PDFs in strukturierte Reparaturpositionen zu verwandeln.
+
+Bleiben Sie beim Mechaniker auf Augenhöhe mit ShopFair!

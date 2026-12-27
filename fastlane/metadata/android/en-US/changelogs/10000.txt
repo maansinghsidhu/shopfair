@@ -1,0 +1,6 @@
+Initial commercial release of ShopFair:
+- Interactive Dual-Arc Labor-Hour & Parts-Markup Tachometer Gauge
+- 120+ offline flat-rate automotive repair labor benchmarks
+- Shared-assembly overlapping labor detector and OEM vs. Aftermarket slider
+- Multimodal Gemini 2.5 Flash paper/PDF quote scanner & Second-Opinion PDF export (Pro)
+- Glance counter widget, App Shortcuts, and 13-language support

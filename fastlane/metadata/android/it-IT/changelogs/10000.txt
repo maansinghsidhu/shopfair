@@ -1,0 +1,6 @@
+Rilascio iniziale di ShopFair:
+- Tachimetro interattivo a doppio arco per ore di lavoro e ricarico ricambi
+- 120+ benchmark di riparazione auto offline a prezzo fisso
+- Rilevatore di manodopera sovrapposta per gruppi condivisi e cursore OEM vs Commerciali
+- Scanner multimodale Gemini 2.5 Flash per preventivi cartacei/PDF ed esportazione PDF parere tecnico (Pro)
+- Widget Glance, scorciatoie app e supporto in 13 lingue

@@ -1,0 +1,6 @@
+Rilis komersial awal ShopFair:
+- Pengukur Takometer Jam Kerja & Markup Suku Cadang Dual-Arc Interaktif
+- 120+ tolok ukur tenaga kerja perbaikan otomotif tarif tetap offline
+- Detektor tenaga kerja tumpang tindih perakitan bersama dan penggeser OEM vs. Aftermarket
+- Pemindai kutipan kertas/PDF Gemini 2.5 Flash multimodal & ekspor PDF Pendapat Kedua (Pro)
+- Widget penghitung Glance, Pintasan Aplikasi, dan dukungan 13 bahasa

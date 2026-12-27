@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ShopFair</string>
+    <string name="app_tagline">정비소 견적 공정성 검토기</string>
+
+    <!-- Navigation & Top Bar -->
+    <string name="nav_workbench">워크벤치</string>
+    <string name="nav_compare">비교</string>
+    <string name="nav_catalog">정액 공임</string>
+    <string name="nav_settings">설정</string>
+    <string name="tier_free_badge">무료</string>
+    <string name="tier_pro_badge">프로</string>
+    <string name="cd_scan_estimate">종이 또는 PDF 견적서 스캔</string>
+    <string name="cd_open_paywall">ShopFair Pro로 업그레이드</string>
+    <string name="cd_add_line_item">정비 항목 추가</string>
+    <string name="cd_delete_line_item">정비 항목 삭제</string>
+    <string name="cd_edit_line_item">정비 항목 편집</string>
+    <string name="cd_gauge_semantics">공임 시간 및 부품 마진 공정성 타코미터 게이지</string>
+
+    <!-- App Shortcuts & Glance Widget -->
+    <string name="shortcut_brake_short">브레이크 점검</string>
+    <string name="shortcut_brake_long">브레이크 견적 확인</string>
+    <string name="shortcut_scan_short">견적 스캔</string>
+    <string name="shortcut_scan_long">새 견적서 스캔</string>
+    <string name="shortcut_catalog_short">정액 공임</string>
+    <string name="shortcut_catalog_long">정액 공임 가이드 열기</string>
+    <string name="widget_description">현재 정비소 견적 총액, 공정성 점수 및 빠른 견적 스캔.</string>
+    <string name="widget_score_fmt">점수 %1$d/100</string>
+    <string name="widget_scan_cta">스캔</string>
+
+    <!-- Workbench Screen & Dual-Arc Gauge -->
+    <string name="workbench_quote_selector">현재 견적</string>
+    <string name="workbench_new_quote">새 견적</string>
+    <string name="workbench_load_brake_sample">브레이크 점검</string>
+    <string name="workbench_gauge_title">공임 &amp; 마진 타코미터</string>
+    <string name="workbench_score_label">공정성 점수</string>
+    <string name="workbench_quoted_total">견적 총액</string>
+    <string name="workbench_fair_range">적정 범위</string>
+    <string name="workbench_potential_savings">예상 절감액</string>
+    <string name="workbench_verdict_fair">적정 견적</string>
+    <string name="workbench_verdict_slightly_high">약간 높음</string>
+    <string name="workbench_verdict_overpriced">바가지 경향</string>
+    <string name="workbench_labor_arc_label">공임 %1$.1fh / %2$.1fh 표준</string>
+    <string name="workbench_markup_arc_label">부품 %1$.2fx 마진</string>
+    <string name="workbench_shop_rate_label">정비소 시간당 공임</string>
+    <string name="workbench_shop_rate_fmt">$%1$d/시간</string>
+    <string name="workbench_supplies_pct_fmt">소모품 %1$.1f%% ($%2$.0f)</string>
+    <string name="workbench_supplies_label" formatted="false">정비소 소모품 %</string>
+    <string name="workbench_hazmat_label">폐기물 및 코어비 ($)</string>
+    <string name="workbench_part_tier_label">부품 등급</string>
+    <string name="part_type_oem">OEM (순정)</string>
+    <string name="part_type_aftermarket">애프터마켓</string>
+    <string name="part_type_reman">재생품</string>
+    <string name="workbench_oem_savings_fmt">애프터마켓으로 변경 시 약 $%1$.0f 절감</string>
+    <string name="workbench_lines_header">견적 항목 (%1$d)</string>
+    <string name="workbench_add_custom_line">항목 추가</string>
+    <string name="workbench_browse_flat_rate">120+ 정비 항목</string>
+    <string name="workbench_scan_ai_cta">AI 견적 스캔</string>
+    <string name="workbench_empty_title">정비 항목이 없습니다</string>
+    <string name="workbench_empty_body">120개 이상의 오프라인 정액 가이드에서 항목을 추가하거나 종이 정비소 견적서를 스캔하세요.</string>
+    <string name="workbench_line_hrs_fmt">청구 %1$.1fh (표준 %2$.1f~%3$.1fh)</string>
+    <string name="workbench_line_parts_fmt">부품 $%1$.0f (%2$.2fx)</string>
+    <string name="workbench_overlap_header">중복 탈거 공임</string>
+    <string name="workbench_overlap_item_fmt">%1$s + %2$s: 약 %3$.1fh 중복 (약 $%4$.0f)</string>
+    <string name="workbench_advisor_header">어드바이저 질문 리스트</string>
+    <string name="workbench_advisor_empty">청구된 모든 공임 시간과 부품 마진이 표준 정액 범위 내에 있습니다.</string>
+    <string name="question_overlap_fmt">%1$s 작업은 탈거를 공유합니다—중복 공임 (약 $%2$.0f)을 합산할 수 있나요?</string>
+    <string name="question_hours_fmt">%1$s 의 공임이 표준 상한 %2$.1fh 를 초과합니다—어떤 차량 상태 때문에 시간이 추가되나요 (약 $%3$.0f)?</string>
+    <string name="question_markup_fmt">%1$s 의 부품 마진이 %2$.2fx 입니다—표준 소매가 (약 $%3$.0f 절감)로 맞출 수 있나요?</string>
+    <string name="question_oem_fmt">CAPA 또는 OEM급 애프터마켓 부품을 사용하여 약 $%1$.0f 절감할 수 있나요?</string>
+    <string name="question_supplies_fmt">정비소 소모품비가 일반적인 상한액을 약 $%1$.0f 초과합니다—이 비용을 상한으로 제한할 수 있나요?</string>
+    <string name="question_rate_fmt">시간당 $%1$.0f 요금은 지역 평균을 초과합니다—복수 작업 할인 (약 $%2$.0f)이 있나요?</string>
+
+    <!-- Line Editor & Quote Dialog -->
+    <string name="dialog_add_line_title">정비 항목 추가</string>
+    <string name="dialog_edit_line_title">정비 항목 편집</string>
+    <string name="field_job_description">작업 내용</string>
+    <string name="field_labor_hours">청구 공임 시간</string>
+    <string name="field_part_cost">부품 비용 ($)</string>
+    <string name="field_vehicle_label">차량 (연식 제조사 모델)</string>
+    <string name="field_shop_name">정비소 이름</string>
+    <string name="dialog_new_quote_title">새 견적 생성</string>
+    <string name="action_save">저장</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_retry">재시도</string>
+    <string name="action_delete">삭제</string>
+
+    <!-- Compare, AI Scanner & Export Screen -->
+    <string name="compare_title">비교 및 세컨드 오피니언</string>
+    <string name="compare_matrix_title">지역별 정비소 시간당 요금표</string>
+    <string name="compare_matrix_subtitle">독립 정비소, 대형 체인, 공식 딜러 간의 이 정비 범용 비용을 비교합니다.</string>
+    <string name="profile_independent">독립 정비소</string>
+    <string name="profile_dealer">공식 딜러</string>
+    <string name="profile_national_chain">대형 체인</string>
+    <string name="profile_rural_custom">지방 / 커스텀</string>
+    <string name="compare_save_delta_fmt">$%1$.0f 절감</string>
+    <string name="compare_more_delta_fmt">+$%1$.0f</string>
+    <string name="compare_exports_title">공유 및 내보내기</string>
+    <string name="compare_share_checklist">어드바이저 체크리스트 공유</string>
+    <string name="compare_export_csv">CSV 내역 내보내기</string>
+    <string name="compare_export_pdf">세컨드 오피니언 PDF 내보내기 (Pro)</string>
+    <string name="compare_ai_scanner_card_title">멀티모달 AI 견적 스캐너</string>
+    <string name="compare_ai_scanner_card_body">종이 견적을 촬영하거나, PDF를 선택하거나, 견적 항목을 붙여넣어 Gemini 2.5 Flash로 시간과 마진을 추출하세요.</string>
+    <string name="compare_open_scanner">AI 견적 스캐너 열기</string>
+    <string name="compare_saved_quotes_title">저장된 견적 (%1$d)</string>
+    <string name="export_success_msg">공유할 준비가 되었습니다</string>
+    <string name="export_error_msg">파일을 내보내지 못했습니다</string>
+
+    <!-- AI Scanner Modal Sheet -->
+    <string name="scanner_sheet_title">AI 견적 스캐너</string>
+    <string name="scanner_paste_hint">정비소 견적 텍스트 붙여넣기 (예: 앞 브레이크 패드 1.8h $180)…</string>
+    <string name="scanner_pick_file">사진 / PDF 선택</string>
+    <string name="scanner_take_photo">카메라 촬영</string>
+    <string name="scanner_run_text">견적 텍스트 분석</string>
+    <string name="scanner_run_sample">샘플 스캔 실행</string>
+    <string name="scanner_loading">공임 시간 및 부품 마진 추출 중…</string>
+    <string name="scanner_preview_badge">오프라인 미리보기 분석</string>
+    <string name="scanner_live_badge">Gemini 2.5 Flash 라이브</string>
+    <string name="scanner_apply_quote">워크벤치로 불러오기</string>
+
+    <!-- Flat-Rate Catalog Screen -->
+    <string name="catalog_title">정액 공임 가이드</string>
+    <string name="catalog_subtitle">120개 이상의 자동차 표준 정액 작업</string>
+    <string name="catalog_search_hint">브레이크, 타이밍 벨트, 제네레이터 검색…</string>
+    <string name="catalog_all_categories">전체</string>
+    <string name="catalog_hours_fmt">%1$.1f~%2$.1f 시간</string>
+    <string name="catalog_oem_parts_fmt">OEM $%1$.0f~$%2$.0f</string>
+    <string name="catalog_add_to_quote">추가</string>
+    <string name="catalog_added_toast">%1$s 을(를) 활성 견적에 추가했습니다</string>
+    <string name="cat_brakes">브레이크</string>
+    <string name="cat_engine_timing">엔진 &amp; 타이밍</string>
+    <string name="cat_electrical">전장</string>
+    <string name="cat_suspension">서스펜션</string>
+    <string name="cat_cooling_ac">냉각 &amp; 에어컨</string>
+    <string name="cat_drivetrain">구동계</string>
+    <string name="cat_exhaust_fuel">배기 &amp; 연료</string>
+    <string name="cat_maintenance">소모품 교환</string>
+
+    <!-- Settings, Cloud Sync & Pro Paywall -->
+    <string name="settings_title">ShopFair 설정</string>
+    <string name="settings_defaults_section">기본값 및 외관</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_sub">가레지 스펙 앰버/코발트 팔레트 유지를 위해 기본적으로 꺼짐</string>
+    <string name="settings_region_preset">지역별 공임 요금 프리셋</string>
+    <string name="settings_cloud_section">선택적 클라우드 동기화 (Pro)</string>
+    <string name="settings_cloud_signed_out">오프라인 우선 모드 활성화. 여러 기기 간 동기화가 필요한 경우에만 Google로 로그인하세요.</string>
+    <string name="settings_cloud_signed_in_fmt">%1$s(으)로 동기화됨</string>
+    <string name="settings_google_signin">Google로 로그인</string>
+    <string name="settings_sync_now">지금 견적 동기화</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_billing_section">ShopFair Pro</string>
+    <string name="settings_pro_active">ShopFair Pro 활성화됨</string>
+    <string name="settings_upgrade_cta">ShopFair Pro로 업그레이드</string>
+    <string name="settings_restore_purchases">구매 복원</string>
+    <string name="settings_debug_pro_preview">디버그 테스트 Pro 미리보기 (오프라인)</string>
+    <string name="settings_debug_pro_sub">오프라인 Pro 기능 E2E 테스트를 위한 개발자 확인 스위치</string>
+    <string name="settings_privacy_section">개인정보 보호 및 법적 고지</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_disclaimer">공임 벤치마크는 소비자 참고용 정액 추정치입니다. 차량 고유의 부식, 트림, 진단 상태는 기술자와 직접 확인하십시오.</string>
+
+    <!-- Paywall Sheet -->
+    <string name="paywall_title">ShopFair Pro 잠금 해제</string>
+    <string name="paywall_subtitle">종이 또는 PDF 정비 견적서에 숨겨진 정비소 마진을 모두 찾아내세요.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 구겨진 견적서 &amp; PDF 스캐너</string>
+    <string name="paywall_feat_pdf">경쟁 견적 비교를 위한 세컨드 오피니언 PDF 비교 시트</string>
+    <string name="paywall_feat_sync">다차량 클라우드 기록 및 지역별 요금표</string>
+    <string name="paywall_plan_yearly">연간 Pro (가장 경제적)</string>
+    <string name="paywall_plan_monthly">월간 Pro</string>
+    <string name="paywall_plan_lifetime">평생 소장</string>
+    <string name="paywall_pending_msg">Google Play 승인 대기 중입니다.</string>
+    <string name="paywall_billing_unavailable">오프라인 상태여서 Google Play 결제를 사용할 수 없습니다. Play가 지원되는 기기에서 다시 시도하세요.</string>
+</resources>

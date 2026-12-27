@@ -1,0 +1,11 @@
+Basta tirare ad indovinare al banco dell'officina. ShopFair è un veloce strumento di controllo preventivi auto completamente offline, progettato per aiutare i proprietari di auto a verificare le ore di lavoro del meccanico, rilevare fatturazioni di smontaggio sovrapposte e confrontare i ricarichi dei ricambi OEM rispetto a quelli commerciali.
+
+CARATTERISTICHE PRINCIPALI (100% OFFLINE E SENZA PUBBLICITÀ)
+• Tachimetro a Doppio Arco per Lavoro e Ricarico: Guarda le proporzioni delle ore di lavoro e dei ricarichi dei ricambi reagire in tempo reale mentre modifichi le tariffe orarie o passi da ricambi OEM, Commerciali e Rigenerati.
+• 120+ Riferimenti di Lavoro a Prezzo Fisso: Consultazione istantanea offline su Freni, Motore e Distribuzione, Impianto Elettrico, Sospensioni, Raffreddamento e Climatizzatore, Trasmissione, Scarico e Manutenzione.
+• Rilevatore di Lavori Sovrapposti: Segnala quando un preventivo addebita due volte la manodopera completa su gruppi condivisi (come pastiglie + dischi freno anteriori, o cinghia di distribuzione + pompa acqua).
+• Checklist di Domande per il Consulente: Genera domande educate e prioritarie ordinate per impatto economico ed esporta dettagliati file CSV.
+• Superpoteri Android Nativi: Widget Glance interattivo, scorciatoie app e condivisione rapida per importare preventivi.
+• Scanner IA Facoltativo (Pro): Sfrutta Gemini 2.5 Flash per trasformare preventivi cartacei stropicciati o PDF in voci di riparazione strutturate.
+
+Prendi il controllo della manutenzione della tua auto con ShopFair!
