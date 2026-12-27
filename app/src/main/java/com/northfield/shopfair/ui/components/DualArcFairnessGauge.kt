@@ -105,12 +105,12 @@ fun DualArcFairnessGauge(
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier
-                    .size(212.dp)
+                    .size(188.dp)
                     .semantics { contentDescription = gaugeDesc },
             ) {
                 Canvas(
                     modifier = Modifier
-                        .size(204.dp)
+                        .size(180.dp)
                         .testTag("dual_arc_gauge_canvas")
                         .pointerInput(shopHourlyRate) {
                             detectTapGestures { offset ->
@@ -131,7 +131,7 @@ fun DualArcFairnessGauge(
                 }
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
-                    modifier = Modifier.padding(top = 68.dp),
+                    modifier = Modifier.padding(top = 56.dp),
                 ) {
                     Text(
                         text = "${summary.fairnessScore}",

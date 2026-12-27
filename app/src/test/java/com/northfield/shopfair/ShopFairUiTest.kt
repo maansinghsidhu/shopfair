@@ -2,12 +2,13 @@ package com.northfield.shopfair
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import org.junit.Rule
 import org.junit.Test
@@ -31,14 +32,16 @@ class ShopFairUiTest {
         composeRule.onNodeWithTag("dual_arc_gauge_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("top_tier_badge").assertTextContains("FREE")
 
-        composeRule.onNodeWithTag("rate_chip_105").performScrollTo().performClick()
+        composeRule.onNodeWithTag("workbench_list").performScrollToNode(hasTestTag("controls_panel"))
+        composeRule.onNodeWithTag("rate_chip_105").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("$105/hr").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("active_shop_rate_text").assertTextContains("$105/hr")
 
-        composeRule.onNodeWithTag("part_tier_aftermarket").performScrollTo().performClick()
+        composeRule.onNodeWithTag("part_tier_aftermarket").performClick()
         composeRule.waitForIdle()
+        composeRule.onNodeWithTag("workbench_list").performScrollToNode(hasTestTag("kpi_quoted_total"))
         composeRule.onNodeWithTag("kpi_quoted_total").assertIsDisplayed()
     }
 
@@ -58,7 +61,8 @@ class ShopFairUiTest {
 
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("billing_card"))
+        composeRule.onNodeWithTag("switch_debug_pro_preview").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
         }
@@ -72,7 +76,7 @@ class ShopFairUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_scan_apply_quote").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_scan_apply_quote").performClick()
+        composeRule.onNodeWithTag("btn_scan_apply_quote").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("dual_arc_gauge_canvas").fetchSemanticsNodes().isNotEmpty()
         }

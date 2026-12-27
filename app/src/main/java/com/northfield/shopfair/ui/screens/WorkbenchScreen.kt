@@ -247,7 +247,9 @@ private fun WorkbenchCompactPane(
     onOpenScanner: () -> Unit,
 ) {
     LazyColumn(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier
+            .fillMaxSize()
+            .testTag("workbench_list"),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -446,6 +448,7 @@ private fun ControlsPanel(
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = Modifier.testTag("controls_panel"),
     ) {
         Column(
             modifier = Modifier

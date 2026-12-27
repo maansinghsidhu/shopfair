@@ -45,7 +45,9 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("settings_list"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -93,7 +95,9 @@ private fun SettingsDefaultsCard(
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("billing_card"),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -159,7 +163,9 @@ private fun SettingsBillingCard(
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("billing_card"),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -233,7 +239,9 @@ private fun SettingsCloudSyncCard(
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("billing_card"),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -291,7 +299,9 @@ private fun SettingsPrivacyCard(onOpenPrivacyPolicy: () -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.medium,
         color = MaterialTheme.colorScheme.surfaceContainerLow,
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("billing_card"),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),

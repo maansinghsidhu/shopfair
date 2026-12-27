@@ -393,13 +393,14 @@ class ShopFairViewModel(application: Application) : AndroidViewModel(application
 
     fun applyScannedEstimateToWorkbench() {
         val payload = scannerFlow.value.lastPayload ?: return
+        val estimate = aiScanner.toRepairEstimate(payload)
+        selectedEstimateIdFlow.value = estimate.id
+        scannerFlow.update { it.copy(isOpen = false) }
+        destinationFlow.value = AppDestination.WORKBENCH
         viewModelScope.launch {
-            val estimate = aiScanner.toRepairEstimate(payload)
             estimateRepo.saveEstimate(estimate)
-            selectedEstimateIdFlow.value = estimate.id
             preferencesRepo.setLastSelectedEstimateId(estimate.id)
-            scannerFlow.update { it.copy(isOpen = false) }
-            destinationFlow.value = AppDestination.WORKBENCH
+            publishDynamicShortcuts(estimateRepo.getAllEstimates())
         }
     }
 
