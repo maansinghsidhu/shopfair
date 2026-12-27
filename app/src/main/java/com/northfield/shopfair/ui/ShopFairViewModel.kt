@@ -376,11 +376,8 @@ class ShopFairViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun runSampleScan() {
-        viewModelScope.launch {
-            scannerFlow.update { it.copy(isLoading = true, errorMessage = null) }
-            val payload = aiScanner.offlineSampleFallback("Demo repair counter quote parsed.")
-            scannerFlow.update { it.copy(isLoading = false, lastPayload = payload) }
-        }
+        val payload = aiScanner.offlineSampleFallback("Demo repair counter quote parsed.")
+        scannerFlow.update { it.copy(isLoading = false, errorMessage = null, lastPayload = payload) }
     }
 
     fun scanSharedOrPickedUri(uri: Uri) {
