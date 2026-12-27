@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">ShopFair</string>
     <string name="app_tagline">Revisor de Orçamentos de Oficina</string>
 
-    <!-- Navigation & Top Bar -->
+    
     <string name="nav_workbench">Bancada</string>
     <string name="nav_compare">Comparar</string>
     <string name="nav_catalog">Tabela Fixa</string>
@@ -17,7 +17,7 @@
     <string name="cd_edit_line_item">Editar item de reparo</string>
     <string name="cd_gauge_semantics">Tacômetro de justiça de horas de mão de obra e margem de peças</string>
 
-    <!-- App Shortcuts & Glance Widget -->
+    
     <string name="shortcut_brake_short">Verif. Freios</string>
     <string name="shortcut_brake_long">Verificar orçamento de freios</string>
     <string name="shortcut_scan_short">Escanear</string>
@@ -28,7 +28,7 @@
     <string name="widget_score_fmt">Pontuação %1$d/100</string>
     <string name="widget_scan_cta">Escanear</string>
 
-    <!-- Workbench Screen & Dual-Arc Gauge -->
+    
     <string name="workbench_quote_selector">Orçamento ativo</string>
     <string name="workbench_new_quote">Novo orçamento</string>
     <string name="workbench_load_brake_sample">Verif. Freios</string>
@@ -71,7 +71,7 @@
     <string name="question_supplies_fmt">Os suprimentos da oficina excedem o limite típico em ~$%1$.0f; você pode limitar esta taxa?</string>
     <string name="question_rate_fmt">Sua taxa de $%1$.0f/h excede a média local; há desconto para múltiplos serviços (~$%2$.0f)?</string>
 
-    <!-- Line Editor & Quote Dialog -->
+    
     <string name="dialog_add_line_title">Adicionar item de reparo</string>
     <string name="dialog_edit_line_title">Editar item de reparo</string>
     <string name="field_job_description">Descrição do serviço</string>
@@ -86,7 +86,7 @@
     <string name="action_retry">Tentar novamente</string>
     <string name="action_delete">Excluir</string>
 
-    <!-- Compare, AI Scanner & Export Screen -->
+    
     <string name="compare_title">Comparar e Segunda Opinião</string>
     <string name="compare_matrix_title">Matriz de taxas regionais</string>
     <string name="compare_matrix_subtitle">Compare este escopo de reparo entre oficinas independentes, redes nacionais e concessionárias.</string>
@@ -107,19 +107,19 @@
     <string name="export_success_msg">Exportação pronta para compartilhar</string>
     <string name="export_error_msg">Não foi possível exportar o arquivo</string>
 
-    <!-- AI Scanner Modal Sheet -->
+    
     <string name="scanner_sheet_title">Scanner de orçamento com IA</string>
     <string name="scanner_paste_hint">Cole o texto do orçamento (ex. Pastilhas de freio dianteiras 1.8h $180)…</string>
     <string name="scanner_pick_file">Escolher foto / PDF</string>
     <string name="scanner_take_photo">Tirar foto</string>
-    <string name="scanner_run_text">Analisar texto do orçamento</string>
+    <string name="scanner_camera_denied">Permissao de camera negada. Use Escolher foto ou PDF.</string><string name="scanner_run_text">Analisar texto do orçamento</string>
     <string name="scanner_run_sample">Executar escaneamento de teste</string>
     <string name="scanner_loading">Extraindo horas de trabalho e margem de peças…</string>
     <string name="scanner_preview_badge">Análise offline preliminar</string>
     <string name="scanner_live_badge">Gemini 2.5 Flash Ativo</string>
     <string name="scanner_apply_quote">Carregar na bancada</string>
 
-    <!-- Flat-Rate Catalog Screen -->
+    
     <string name="catalog_title">Guia de Tabela Fixa</string>
     <string name="catalog_subtitle">120+ trabalhos de referência automotiva</string>
     <string name="catalog_search_hint">Buscar freios, correia dentada, alternador…</string>
@@ -137,7 +137,7 @@
     <string name="cat_exhaust_fuel">Escapamento e combustível</string>
     <string name="cat_maintenance">Manutenção</string>
 
-    <!-- Settings, Cloud Sync & Pro Paywall -->
+    
     <string name="settings_title">Ajustes do ShopFair</string>
     <string name="settings_defaults_section">Parâmetros e aparência</string>
     <string name="settings_dynamic_color">Cor dinâmica Material You</string>
@@ -159,7 +159,7 @@
     <string name="settings_privacy_policy">Política de privacidade</string>
     <string name="settings_disclaimer">As taxas de referência são estimativas de tabela fixa; verifique condições específicas de ferrugem ou diagnóstico com seu técnico.</string>
 
-    <!-- Paywall Sheet -->
+    
     <string name="paywall_title">Desbloquear ShopFair Pro</string>
     <string name="paywall_subtitle">Detecte sobrepreços ocultos em qualquer orçamento de reparo automotivo.</string>
     <string name="paywall_feat_ai">Scanner de orçamentos e PDF com Gemini 2.5 Flash</string>

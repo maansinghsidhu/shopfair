@@ -41,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -81,9 +82,10 @@ fun WorkbenchScreen(
     onOpenScanner: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var editingLine by remember { mutableStateOf<EstimateLineItem?>(null) }
-    var showAddLineDialog by remember { mutableStateOf(false) }
-    var showNewQuoteDialog by remember { mutableStateOf(false) }
+    var editingLineId by rememberSaveable { mutableStateOf<String?>(null) }
+    val editingLine = uiState.activeEstimate.lines.firstOrNull { it.id == editingLineId }
+    var showAddLineDialog by rememberSaveable { mutableStateOf(false) }
+    var showNewQuoteDialog by rememberSaveable { mutableStateOf(false) }
 
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val isSplitPane = maxWidth >= 600.dp
@@ -96,7 +98,7 @@ fun WorkbenchScreen(
                 onNewQuote = { showNewQuoteDialog = true },
                 onLoadBrakeSample = onLoadBrakeSample,
                 onAddLine = { showAddLineDialog = true },
-                onEditLine = { editingLine = it },
+                onEditLine = { editingLineId = it.id },
                 onDeleteLine = onDeleteLine,
                 onOpenCatalog = onOpenCatalog,
                 onOpenScanner = onOpenScanner,
@@ -110,7 +112,7 @@ fun WorkbenchScreen(
                 onNewQuote = { showNewQuoteDialog = true },
                 onLoadBrakeSample = onLoadBrakeSample,
                 onAddLine = { showAddLineDialog = true },
-                onEditLine = { editingLine = it },
+                onEditLine = { editingLineId = it.id },
                 onDeleteLine = onDeleteLine,
                 onOpenCatalog = onOpenCatalog,
                 onOpenScanner = onOpenScanner,
@@ -124,11 +126,11 @@ fun WorkbenchScreen(
             onSave = { desc, hrs, part, partType ->
                 onSaveLine(editingLine?.id, desc, hrs, part, partType)
                 showAddLineDialog = false
-                editingLine = null
+                editingLineId = null
             },
             onDismiss = {
                 showAddLineDialog = false
-                editingLine = null
+                editingLineId = null
             },
         )
     }
@@ -430,6 +432,7 @@ private fun KpiTile(
                     MaterialTheme.colorScheme.onSurface
                 },
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -566,7 +569,11 @@ private fun LineHeaderActions(
                     .testTag("btn_add_line"),
             ) {
                 Icon(Icons.Default.Add, contentDescription = null)
-                Text(stringResource(R.string.workbench_add_custom_line))
+                Text(
+                    text = stringResource(R.string.workbench_add_custom_line),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             OutlinedButton(
                 onClick = onBrowseCatalog,
@@ -576,7 +583,11 @@ private fun LineHeaderActions(
                     .testTag("btn_browse_catalog"),
             ) {
                 Icon(Icons.Default.Build, contentDescription = null)
-                Text(stringResource(R.string.workbench_browse_flat_rate))
+                Text(
+                    text = stringResource(R.string.workbench_browse_flat_rate),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             OutlinedButton(
                 onClick = onOpenScanner,
@@ -731,7 +742,8 @@ private fun OverlapAndQuestionsCard(uiState: ShopFairUiState) {
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }
-                summary.overlapFindings.forEach { ov ->
+                summary.overlapFindings.forEachIndexed { index, ov ->
+                    val tag = if (index == 0) "overlap_finding_text" else "overlap_finding_text_$index"
                     Text(
                         text = stringResource(
                             R.string.workbench_overlap_item_fmt,
@@ -740,7 +752,7 @@ private fun OverlapAndQuestionsCard(uiState: ShopFairUiState) {
                             ov.redundantHours,
                             ov.estimatedSavings,
                         ),
-                        modifier = Modifier.testTag("overlap_finding_text"),
+                        modifier = Modifier.testTag(tag),
                         style = MaterialTheme.typography.bodySmall,
                     )
                 }
@@ -811,11 +823,11 @@ private fun LineEditorDialog(
     onSave: (desc: String, hours: Double, partCost: Double, partType: PartType) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var desc by remember(initial) { mutableStateOf(initial?.description.orEmpty()) }
-    var hoursText by remember(initial) {
+    var desc by rememberSaveable(initial?.id) { mutableStateOf(initial?.description.orEmpty()) }
+    var hoursText by rememberSaveable(initial?.id) {
         mutableStateOf(initial?.laborHoursCharged?.toString() ?: "1.2")
     }
-    var partText by remember(initial) {
+    var partText by rememberSaveable(initial?.id) {
         mutableStateOf(initial?.partCostQuoted?.toString() ?: "150.0")
     }
     val partType = initial?.partType ?: PartType.OEM
@@ -899,8 +911,8 @@ private fun NewQuoteDialog(
     onCreate: (vehicle: String, shop: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var vehicle by remember { mutableStateOf("") }
-    var shop by remember { mutableStateOf("") }
+    var vehicle by rememberSaveable { mutableStateOf("") }
+    var shop by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

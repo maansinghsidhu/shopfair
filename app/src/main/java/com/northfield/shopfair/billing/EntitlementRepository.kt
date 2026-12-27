@@ -1,6 +1,7 @@
 package com.northfield.shopfair.billing
 
 import android.app.Activity
+import com.northfield.shopfair.BuildConfig
 import com.northfield.shopfair.data.local.UserPreferencesRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,11 +34,12 @@ class EntitlementRepository(
         billingManager.state,
         preferences.preferencesFlow,
     ) { billing, prefs ->
-        val isPro = billing.hasActivePurchase || prefs.testProPreview
+        val debugPreview = if (BuildConfig.DEBUG) prefs.testProPreview else false
+        val isPro = billing.hasActivePurchase || debugPreview
         EntitlementState(
             tier = if (isPro) AppTier.PRO else AppTier.FREE,
             isLiveBillingPro = billing.hasActivePurchase,
-            isTestProPreview = prefs.testProPreview,
+            isTestProPreview = debugPreview,
             hasPendingPurchase = billing.hasPendingPurchase,
             productPrices = billing.productPrices,
             statusMessage = billing.statusMessage,

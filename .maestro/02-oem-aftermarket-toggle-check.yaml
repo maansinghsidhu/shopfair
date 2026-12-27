@@ -1,0 +1,28 @@
+appId: com.northfield.shopfair
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "dual_arc_gauge_canvas"
+    timeout: 15000
+- scrollUntilVisible:
+    element:
+      id: "part_tier_aftermarket"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "part_tier_aftermarket"
+- takeScreenshot: "02-aftermarket-toggled"
+- tapOn:
+    id: "part_tier_reman"
+- tapOn:
+    id: "part_tier_oem"
+- scrollUntilVisible:
+    element:
+      id: "overlap_finding_text"
+    direction: DOWN
+    timeout: 10000
+- assertVisible:
+    id: "overlap_finding_text"
+- takeScreenshot: "02-overlap-and-oem-audit"

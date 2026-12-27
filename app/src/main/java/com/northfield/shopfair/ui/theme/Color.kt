@@ -18,11 +18,11 @@ val CaliperAmberAccent = Color(0xFFD97706) // Signature gauge arc / border accen
 val CaliperAmberContainer = Color(0xFFFDE68A)
 val CaliperAmberOnContainer = Color(0xFF3B1D00)
 
-val CobaltDiagnosticLight = Color(0xFF2563EB) // 5.17:1 on white, 4.70:1 on #F5F4F0
+val CobaltDiagnosticLight = Color(0xFF1D4ED8) // > 5.5:1 on #F5F4F0 & #ECEAE3
 val CobaltContainerLight = Color(0xFFDBEAFE)
 val CobaltOnContainerLight = Color(0xFF0F295C)
 
-val FairGreenLight = Color(0xFF15803D) // 5.27:1 on white
+val FairGreenLight = Color(0xFF166534) // > 5.6:1 on #F5F4F0 & #ECEAE3
 val FairGreenContainerLight = Color(0xFFDCFCE7)
 val FairGreenOnContainerLight = Color(0xFF052E16)
 

@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">ShopFair</string>
     <string name="app_tagline">修理工时与报价公平性审查工具</string>
 
-    <!-- Navigation & Top Bar -->
+    
     <string name="nav_workbench">工作台</string>
     <string name="nav_compare">对比</string>
     <string name="nav_catalog">标准工时</string>
@@ -17,7 +17,7 @@
     <string name="cd_edit_line_item">编辑维修明细项</string>
     <string name="cd_gauge_semantics">工时与配件加价公平性转速表指针</string>
 
-    <!-- App Shortcuts & Glance Widget -->
+    
     <string name="shortcut_brake_short">刹车检查</string>
     <string name="shortcut_brake_long">检查刹车报价</string>
     <string name="shortcut_scan_short">扫描报价</string>
@@ -28,7 +28,7 @@
     <string name="widget_score_fmt">评分 %1$d/100</string>
     <string name="widget_scan_cta">扫描</string>
 
-    <!-- Workbench Screen & Dual-Arc Gauge -->
+    
     <string name="workbench_quote_selector">当前报价单</string>
     <string name="workbench_new_quote">新建报价</string>
     <string name="workbench_load_brake_sample">刹车检查</string>
@@ -71,7 +71,7 @@
     <string name="question_supplies_fmt">修理厂辅料费超出了典型上限约 $%1$.0f——能否设定上限？</string>
     <string name="question_rate_fmt">每小时 $%1$.0f 的费率超过了地区基准——是否有多个项目组合优惠 (约节省 $%2$.0f)？</string>
 
-    <!-- Line Editor & Quote Dialog -->
+    
     <string name="dialog_add_line_title">添加维修明细</string>
     <string name="dialog_edit_line_title">编辑维修明细</string>
     <string name="field_job_description">维修项目说明</string>
@@ -86,7 +86,7 @@
     <string name="action_retry">重试</string>
     <string name="action_delete">删除</string>
 
-    <!-- Compare, AI Scanner & Export Screen -->
+    
     <string name="compare_title">对比与第二意见</string>
     <string name="compare_matrix_title">地区修理厂工时费矩阵</string>
     <string name="compare_matrix_subtitle">独立修理厂、全国连锁和品牌授权店之间对比此项维修的精确费用。</string>
@@ -107,19 +107,19 @@
     <string name="export_success_msg">文件已准备好分享</string>
     <string name="export_error_msg">无法导出文件</string>
 
-    <!-- AI Scanner Modal Sheet -->
+    
     <string name="scanner_sheet_title">AI 报价单扫描仪</string>
     <string name="scanner_paste_hint">粘贴修理厂报价文本 (例如：前刹车片 1.8h $180)…</string>
     <string name="scanner_pick_file">选择照片 / PDF</string>
     <string name="scanner_take_photo">相机拍照</string>
-    <string name="scanner_run_text">分析报价文本</string>
+    <string name="scanner_camera_denied">相机权限被拒绝。请改用选择照片或 PDF。</string><string name="scanner_run_text">分析报价文本</string>
     <string name="scanner_run_sample">运行示例扫描</string>
     <string name="scanner_loading">正在提取工时与配件加价率…</string>
     <string name="scanner_preview_badge">离线预览解析</string>
     <string name="scanner_live_badge">Gemini 2.5 Flash 实时</string>
     <string name="scanner_apply_quote">载入到工作台</string>
 
-    <!-- Flat-Rate Catalog Screen -->
+    
     <string name="catalog_title">标准工时指南</string>
     <string name="catalog_subtitle">120+ 项汽车标准维修工时基准</string>
     <string name="catalog_search_hint">搜索刹车、正时皮带、发电机…</string>
@@ -137,7 +137,7 @@
     <string name="cat_exhaust_fuel">排气与燃油</string>
     <string name="cat_maintenance">常规保养</string>
 
-    <!-- Settings, Cloud Sync & Pro Paywall -->
+    
     <string name="settings_title">ShopFair 设置</string>
     <string name="settings_defaults_section">基准与外观</string>
     <string name="settings_dynamic_color">Material You 动态色彩</string>
@@ -159,7 +159,7 @@
     <string name="settings_privacy_policy">隐私政策</string>
     <string name="settings_disclaimer">工时基准为面向消费者的定额参考估算值；车辆特有的锈蚀、配置或故障诊断状况请与技师现场确认。</string>
 
-    <!-- Paywall Sheet -->
+    
     <string name="paywall_title">解锁 ShopFair Pro</string>
     <string name="paywall_subtitle">识破纸质或 PDF 修理报价单中隐藏的修理厂加价陷阱。</string>
     <string name="paywall_feat_ai">Gemini 2.5 Flash 褶皱报价单与 PDF 智能扫描仪</string>

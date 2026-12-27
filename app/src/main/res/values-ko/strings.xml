@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">ShopFair</string>
     <string name="app_tagline">정비소 견적 공정성 검토기</string>
 
-    <!-- Navigation & Top Bar -->
+    
     <string name="nav_workbench">워크벤치</string>
     <string name="nav_compare">비교</string>
     <string name="nav_catalog">정액 공임</string>
@@ -17,7 +17,7 @@
     <string name="cd_edit_line_item">정비 항목 편집</string>
     <string name="cd_gauge_semantics">공임 시간 및 부품 마진 공정성 타코미터 게이지</string>
 
-    <!-- App Shortcuts & Glance Widget -->
+    
     <string name="shortcut_brake_short">브레이크 점검</string>
     <string name="shortcut_brake_long">브레이크 견적 확인</string>
     <string name="shortcut_scan_short">견적 스캔</string>
@@ -28,7 +28,7 @@
     <string name="widget_score_fmt">점수 %1$d/100</string>
     <string name="widget_scan_cta">스캔</string>
 
-    <!-- Workbench Screen & Dual-Arc Gauge -->
+    
     <string name="workbench_quote_selector">현재 견적</string>
     <string name="workbench_new_quote">새 견적</string>
     <string name="workbench_load_brake_sample">브레이크 점검</string>
@@ -71,7 +71,7 @@
     <string name="question_supplies_fmt">정비소 소모품비가 일반적인 상한액을 약 $%1$.0f 초과합니다—이 비용을 상한으로 제한할 수 있나요?</string>
     <string name="question_rate_fmt">시간당 $%1$.0f 요금은 지역 평균을 초과합니다—복수 작업 할인 (약 $%2$.0f)이 있나요?</string>
 
-    <!-- Line Editor & Quote Dialog -->
+    
     <string name="dialog_add_line_title">정비 항목 추가</string>
     <string name="dialog_edit_line_title">정비 항목 편집</string>
     <string name="field_job_description">작업 내용</string>
@@ -86,7 +86,7 @@
     <string name="action_retry">재시도</string>
     <string name="action_delete">삭제</string>
 
-    <!-- Compare, AI Scanner & Export Screen -->
+    
     <string name="compare_title">비교 및 세컨드 오피니언</string>
     <string name="compare_matrix_title">지역별 정비소 시간당 요금표</string>
     <string name="compare_matrix_subtitle">독립 정비소, 대형 체인, 공식 딜러 간의 이 정비 범용 비용을 비교합니다.</string>
@@ -107,19 +107,19 @@
     <string name="export_success_msg">공유할 준비가 되었습니다</string>
     <string name="export_error_msg">파일을 내보내지 못했습니다</string>
 
-    <!-- AI Scanner Modal Sheet -->
+    
     <string name="scanner_sheet_title">AI 견적 스캐너</string>
     <string name="scanner_paste_hint">정비소 견적 텍스트 붙여넣기 (예: 앞 브레이크 패드 1.8h $180)…</string>
     <string name="scanner_pick_file">사진 / PDF 선택</string>
     <string name="scanner_take_photo">카메라 촬영</string>
-    <string name="scanner_run_text">견적 텍스트 분석</string>
+    <string name="scanner_camera_denied">카메라 권한이 거부되었습니다. 대신 사진 또는 PDF 선택을 사용하세요.</string><string name="scanner_run_text">견적 텍스트 분석</string>
     <string name="scanner_run_sample">샘플 스캔 실행</string>
     <string name="scanner_loading">공임 시간 및 부품 마진 추출 중…</string>
     <string name="scanner_preview_badge">오프라인 미리보기 분석</string>
     <string name="scanner_live_badge">Gemini 2.5 Flash 라이브</string>
     <string name="scanner_apply_quote">워크벤치로 불러오기</string>
 
-    <!-- Flat-Rate Catalog Screen -->
+    
     <string name="catalog_title">정액 공임 가이드</string>
     <string name="catalog_subtitle">120개 이상의 자동차 표준 정액 작업</string>
     <string name="catalog_search_hint">브레이크, 타이밍 벨트, 제네레이터 검색…</string>
@@ -137,7 +137,7 @@
     <string name="cat_exhaust_fuel">배기 &amp; 연료</string>
     <string name="cat_maintenance">소모품 교환</string>
 
-    <!-- Settings, Cloud Sync & Pro Paywall -->
+    
     <string name="settings_title">ShopFair 설정</string>
     <string name="settings_defaults_section">기본값 및 외관</string>
     <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
@@ -159,7 +159,7 @@
     <string name="settings_privacy_policy">개인정보 처리방침</string>
     <string name="settings_disclaimer">공임 벤치마크는 소비자 참고용 정액 추정치입니다. 차량 고유의 부식, 트림, 진단 상태는 기술자와 직접 확인하십시오.</string>
 
-    <!-- Paywall Sheet -->
+    
     <string name="paywall_title">ShopFair Pro 잠금 해제</string>
     <string name="paywall_subtitle">종이 또는 PDF 정비 견적서에 숨겨진 정비소 마진을 모두 찾아내세요.</string>
     <string name="paywall_feat_ai">Gemini 2.5 Flash 구겨진 견적서 &amp; PDF 스캐너</string>

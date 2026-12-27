@@ -100,7 +100,10 @@ class PlayBillingManager(context: Context) : PurchasesUpdatedListener {
     }
 
     fun refreshCatalogAndPurchases() {
-        if (!billingClient.isReady) return
+        if (!billingClient.isReady) {
+            startConnection()
+            return
+        }
         queryProducts(BillingClient.ProductType.SUBS)
         queryProducts(BillingClient.ProductType.INAPP)
         queryActivePurchases()

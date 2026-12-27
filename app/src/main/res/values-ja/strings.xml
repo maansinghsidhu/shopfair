@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">ShopFair</string>
     <string name="app_tagline">ガレージスペックの見積もりチェッカー</string>
 
-    <!-- Navigation & Top Bar -->
+    
     <string name="nav_workbench">ワークベンチ</string>
     <string name="nav_compare">比較</string>
     <string name="nav_catalog">定額ガイド</string>
@@ -17,7 +17,7 @@
     <string name="cd_edit_line_item">修理項目を編集</string>
     <string name="cd_gauge_semantics">作業時間と部品代上乗せ率の公平性タコメーターゲージ</string>
 
-    <!-- App Shortcuts & Glance Widget -->
+    
     <string name="shortcut_brake_short">ブレーキ点検</string>
     <string name="shortcut_brake_long">ブレーキ見積もりを確認</string>
     <string name="shortcut_scan_short">見積もりスキャン</string>
@@ -28,7 +28,7 @@
     <string name="widget_score_fmt">スコア %1$d/100</string>
     <string name="widget_scan_cta">スキャン</string>
 
-    <!-- Workbench Screen & Dual-Arc Gauge -->
+    
     <string name="workbench_quote_selector">現在の見積もり</string>
     <string name="workbench_new_quote">新しい見積もり</string>
     <string name="workbench_load_brake_sample">ブレーキ点検</string>
@@ -71,7 +71,7 @@
     <string name="question_supplies_fmt">ショップ消耗品費が通常の額面上限を約$%1$.0f超えています—この料金の上限を設定できますか？</string>
     <string name="question_rate_fmt">時給 $%1$.0f は地域平均を超えています—複数作業による割引 (約$%2$.0f) はありますか？</string>
 
-    <!-- Line Editor & Quote Dialog -->
+    
     <string name="dialog_add_line_title">修理項目の追加</string>
     <string name="dialog_edit_line_title">修理項目の編集</string>
     <string name="field_job_description">作業内容</string>
@@ -86,7 +86,7 @@
     <string name="action_retry">再試行</string>
     <string name="action_delete">削除</string>
 
-    <!-- Compare, AI Scanner & Export Screen -->
+    
     <string name="compare_title">比較＆セカンドオピニオン</string>
     <string name="compare_matrix_title">地域別ショップ時給マトリクス</string>
     <string name="compare_matrix_subtitle">独立系、大手チェーン、ディーラーの間でこの修理範囲の費用を比較します。</string>
@@ -107,19 +107,19 @@
     <string name="export_success_msg">共有の準備ができました</string>
     <string name="export_error_msg">ファイルをエクスポートできませんでした</string>
 
-    <!-- AI Scanner Modal Sheet -->
+    
     <string name="scanner_sheet_title">AI見積もりスキャナー</string>
     <string name="scanner_paste_hint">整備士の見積もりテキストを貼り付け (例: フロントブレーキパッド 1.8h $180)…</string>
     <string name="scanner_pick_file">写真 / PDFを選択</string>
     <string name="scanner_take_photo">カメラで撮影</string>
-    <string name="scanner_run_text">見積もりテキストを分析</string>
+    <string name="scanner_camera_denied">カメラの権限が拒否されました。代わりに写真またはPDFを選択してください。</string><string name="scanner_run_text">見積もりテキストを分析</string>
     <string name="scanner_run_sample">サンプルスキャンを実行</string>
     <string name="scanner_loading">工賃と部品上乗せ率を抽出中…</string>
     <string name="scanner_preview_badge">オフラインプレビュー解析</string>
     <string name="scanner_live_badge">Gemini 2.5 Flashライブ</string>
     <string name="scanner_apply_quote">ワークベンチに読み込む</string>
 
-    <!-- Flat-Rate Catalog Screen -->
+    
     <string name="catalog_title">定額工賃ガイド</string>
     <string name="catalog_subtitle">120以上の自動車標準定額作業</string>
     <string name="catalog_search_hint">ブレーキ、タイミングベルト、オルタネーターを検索…</string>
@@ -137,7 +137,7 @@
     <string name="cat_exhaust_fuel">排気系＆燃料</string>
     <string name="cat_maintenance">メンテナンス</string>
 
-    <!-- Settings, Cloud Sync & Pro Paywall -->
+    
     <string name="settings_title">ShopFair 設定</string>
     <string name="settings_defaults_section">基準＆外観</string>
     <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
@@ -159,7 +159,7 @@
     <string name="settings_privacy_policy">プライバシーポリシー</string>
     <string name="settings_disclaimer">工賃ベンチマークは消費者向けの定額参考値です。車両固有のサビ、トリム、診断状態については技術者にご確認ください。</string>
 
-    <!-- Paywall Sheet -->
+    
     <string name="paywall_title">ShopFair Proのロック解除</string>
     <string name="paywall_subtitle">紙やPDFのすべての修理見積もりに隠されたショップの上乗せを検出します。</string>
     <string name="paywall_feat_ai">Gemini 2.5 Flash クシャクシャの見積もり＆PDFスキャナー</string>

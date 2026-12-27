@@ -84,6 +84,11 @@ fun DualArcFairnessGauge(
         QuoteVerdict.SLIGHTLY_HIGH -> CaliperAmberAccent
         QuoteVerdict.OVERPRICED -> MaterialTheme.colorScheme.error
     }
+    val outerTextColor = when (summary.verdict) {
+        QuoteVerdict.FAIR -> MaterialTheme.colorScheme.tertiary
+        QuoteVerdict.SLIGHTLY_HIGH -> MaterialTheme.colorScheme.primary
+        QuoteVerdict.OVERPRICED -> MaterialTheme.colorScheme.error
+    }
     val verdictLabel = when (summary.verdict) {
         QuoteVerdict.FAIR -> stringResource(R.string.workbench_verdict_fair)
         QuoteVerdict.SLIGHTLY_HIGH -> stringResource(R.string.workbench_verdict_slightly_high)
@@ -100,7 +105,7 @@ fun DualArcFairnessGauge(
             modifier = Modifier.padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            GaugeHeaderRow(verdictLabel = verdictLabel, verdictColor = outerActiveColor)
+            GaugeHeaderRow(verdictLabel = verdictLabel, verdictColor = outerTextColor)
             Spacer(modifier = Modifier.height(8.dp))
             Box(
                 contentAlignment = Alignment.Center,
@@ -149,7 +154,7 @@ fun DualArcFairnessGauge(
             Spacer(modifier = Modifier.height(4.dp))
             GaugeFooterRow(
                 summary = summary,
-                outerActiveColor = outerActiveColor,
+                outerTextColor = outerTextColor,
                 secondaryBlue = secondaryBlue,
             )
         }
@@ -187,12 +192,12 @@ private fun GaugeHeaderRow(verdictLabel: String, verdictColor: Color) {
 @Composable
 private fun GaugeFooterRow(
     summary: QuoteAuditSummary,
-    outerActiveColor: Color,
+    outerTextColor: Color,
     secondaryBlue: Color,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text(
             text = stringResource(
@@ -200,8 +205,9 @@ private fun GaugeFooterRow(
                 summary.totalLaborHoursCharged,
                 summary.totalLaborHoursBenchmarkHigh,
             ),
+            modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.labelMedium,
-            color = outerActiveColor,
+            color = outerTextColor,
         )
         Text(
             text = stringResource(R.string.workbench_markup_arc_label, summary.partsMarkupMultiplier),

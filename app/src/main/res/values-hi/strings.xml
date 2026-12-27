@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">ShopFair</string>
     <string name="app_tagline">गैराज स्पेक कोट समीक्षक</string>
 
-    <!-- Navigation & Top Bar -->
+    
     <string name="nav_workbench">कार्यपुस्तिका</string>
     <string name="nav_compare">तुलना करें</string>
     <string name="nav_catalog">फ्लैट-रेट</string>
@@ -17,7 +17,7 @@
     <string name="cd_edit_line_item">मरम्मत लाइन आइटम संपादित करें</string>
     <string name="cd_gauge_semantics">श्रम घंटे और पार्ट्स मार्कअप निष्पक्षता टैकोमीटर गेज</string>
 
-    <!-- App Shortcuts & Glance Widget -->
+    
     <string name="shortcut_brake_short">ब्रेक जांच</string>
     <string name="shortcut_brake_long">ब्रेक कोट की जांच करें</string>
     <string name="shortcut_scan_short">एस्टीमेट स्कैन</string>
@@ -28,7 +28,7 @@
     <string name="widget_score_fmt">स्कोर %1$d/100</string>
     <string name="widget_scan_cta">स्कैन</string>
 
-    <!-- Workbench Screen & Dual-Arc Gauge -->
+    
     <string name="workbench_quote_selector">सक्रिय एस्टीमेट</string>
     <string name="workbench_new_quote">नया कोट</string>
     <string name="workbench_load_brake_sample">ब्रेक जांच</string>
@@ -71,7 +71,7 @@
     <string name="question_supplies_fmt">शॉप आपूर्ति विशिष्ट डॉलर सीमा से ~$%1$.0f अधिक है—क्या आप इस शुल्क को सीमित कर सकते हैं?</string>
     <string name="question_rate_fmt">आपकी $%1$.0f/घंटा दर स्थानीय बेंचमार्क से अधिक है—क्या कोई बहु-नौकरी छूट है (~$%2$.0f)?</string>
 
-    <!-- Line Editor & Quote Dialog -->
+    
     <string name="dialog_add_line_title">मरम्मत लाइन जोड़ें</string>
     <string name="dialog_edit_line_title">मरम्मत लाइन संपादित करें</string>
     <string name="field_job_description">नौकरी का विवरण</string>
@@ -86,7 +86,7 @@
     <string name="action_retry">पुनः प्रयास करें</string>
     <string name="action_delete">हटाएं</string>
 
-    <!-- Compare, AI Scanner & Export Screen -->
+    
     <string name="compare_title">तुलना &amp; दूसरी राय</string>
     <string name="compare_matrix_title">क्षेत्रीय शॉप दर मैट्रिक्स</string>
     <string name="compare_matrix_subtitle">स्वतंत्र, राष्ट्रीय और डीलर प्रति घंटा दरों पर इस सटीक मरम्मत दायरे की तुलना करें।</string>
@@ -107,19 +107,19 @@
     <string name="export_success_msg">निर्यात शेयर करने के लिए तैयार</string>
     <string name="export_error_msg">फ़ाइल निर्यात नहीं की जा सकी</string>
 
-    <!-- AI Scanner Modal Sheet -->
+    
     <string name="scanner_sheet_title">AI एस्टीमेट स्कैनर</string>
     <string name="scanner_paste_hint">मैकेनिक एस्टीमेट टेक्स्ट पेस्ट करें (उदा. फ्रंट ब्रेक पैड्स 1.8 घंटे $180)…</string>
     <string name="scanner_pick_file">फ़ोटो / PDF चुनें</string>
     <string name="scanner_take_photo">कैमरा स्नैप</string>
-    <string name="scanner_run_text">कोट टेक्स्ट का विश्लेषण करें</string>
+    <string name="scanner_camera_denied">कॅमरा अनुमति अस्वीकृत। इसके बजाय फ़ोटो / PDF चुनें का उपयोग करें।</string><string name="scanner_run_text">कोट टेक्स्ट का विश्लेषण करें</string>
     <string name="scanner_run_sample">नमूना स्कैन चलाएं</string>
     <string name="scanner_loading">श्रम घंटे और पार्ट्स मार्कअप निकाले जा रहे हैं…</string>
     <string name="scanner_preview_badge">ऑफ़लाइन पूर्वावलोकन पार्स</string>
     <string name="scanner_live_badge">Gemini 2.5 Flash लाइव</string>
     <string name="scanner_apply_quote">कार्यपुस्तिका में लोड करें</string>
 
-    <!-- Flat-Rate Catalog Screen -->
+    
     <string name="catalog_title">फ्लैट-रेट श्रम गाइड</string>
     <string name="catalog_subtitle">120+ ऑफ़लाइन ऑटोमोटिव बेंचमार्क नौकरियां</string>
     <string name="catalog_search_hint">ब्रेक, टाइमिंग बेल्ट, अल्टरनेटर खोजें…</string>
@@ -137,7 +137,7 @@
     <string name="cat_exhaust_fuel">निकास &amp; ईंधन</string>
     <string name="cat_maintenance">रखरखाव</string>
 
-    <!-- Settings, Cloud Sync & Pro Paywall -->
+    
     <string name="settings_title">ShopFair सेटिंग्स</string>
     <string name="settings_defaults_section">बेंचमार्क &amp; उपस्थिति</string>
     <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
@@ -159,7 +159,7 @@
     <string name="settings_privacy_policy">गोपनीयता नीति</string>
     <string name="settings_disclaimer">श्रम बेंचमार्क फ्लैट-रेट उपभोक्ता संदर्भ अनुमान हैं; अपने तकनीशियन के साथ वाहन-विशिष्ट जंग, ट्रिम, या नैदानिक स्थितियों को सत्यापित करें।</string>
 
-    <!-- Paywall Sheet -->
+    
     <string name="paywall_title">ShopFair प्रो अनलॉक करें</string>
     <string name="paywall_subtitle">प्रत्येक पेपर या PDF मरम्मत एस्टीमेट पर छिपे हुए शॉप मार्कअप को पकड़ें।</string>
     <string name="paywall_feat_ai">Gemini 2.5 Flash मुड़े हुए एस्टीमेट &amp; PDF स्कैनर</string>

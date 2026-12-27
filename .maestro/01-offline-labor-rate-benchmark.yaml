@@ -1,0 +1,46 @@
+appId: com.northfield.shopfair
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "dual_arc_gauge_canvas"
+    timeout: 15000
+- assertVisible:
+    id: "top_tier_badge"
+- assertVisible: "FREE"
+- takeScreenshot: "01-workbench-launch"
+- scrollUntilVisible:
+    element:
+      id: "controls_panel"
+    direction: DOWN
+    timeout: 10000
+- scrollUntilVisible:
+    element:
+      id: "rate_chip_105"
+    direction: DOWN
+    timeout: 10000
+- tapOn:
+    id: "rate_chip_105"
+- extendedWaitUntil:
+    visible:
+      id: "active_shop_rate_text"
+    timeout: 5000
+- takeScreenshot: "01-labor-rate-benchmarked"
+- tapOn:
+    id: "nav_catalog"
+- extendedWaitUntil:
+    visible:
+      id: "input_catalog_search"
+    timeout: 5000
+- tapOn:
+    id: "input_catalog_search"
+- inputText: "Alternator"
+- hideKeyboard
+- extendedWaitUntil:
+    visible:
+      id: "btn_add_job_elc_alternator"
+    timeout: 5000
+- tapOn:
+    id: "btn_add_job_elc_alternator"
+- takeScreenshot: "01-flat-rate-catalog"
