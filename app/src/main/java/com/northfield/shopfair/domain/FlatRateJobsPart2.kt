@@ -1,6 +1,6 @@
 package com.northfield.shopfair.domain
 
-internal fun flatRateJobsPart2(): List<FlatRateJob> = listOf(
+internal val FLAT_RATE_JOBS_PART_2: List<FlatRateJob> = listOf(
         FlatRateJob(
             id = "elc_obd_diagnostic",
             name = "Check Engine / Electrical Diagnostic (1 Hr)",

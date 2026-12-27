@@ -1,7 +1,7 @@
 package com.northfield.shopfair.domain
 
 object FlatRateCatalog {
-    val jobs: List<FlatRateJob> = flatRateJobsPart1() + flatRateJobsPart2() + flatRateJobsPart3()
+    val jobs: List<FlatRateJob> = FLAT_RATE_JOBS_PART_1 + FLAT_RATE_JOBS_PART_2 + FLAT_RATE_JOBS_PART_3
 
     private val jobsById: Map<String, FlatRateJob> = jobs.associateBy { it.id }
 
