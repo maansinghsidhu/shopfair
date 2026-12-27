@@ -72,36 +72,38 @@ object QuoteCsvPdfExporter {
             .toList()
         if (lines.isEmpty()) return emptyList()
 
+        val lineHeaderIndex = lines.indexOfFirst { it.startsWith("Line Item", ignoreCase = true) }
+        val dataLines = if (lineHeaderIndex >= 0) {
+            lines.drop(lineHeaderIndex + 1)
+        } else {
+            lines.filterNot { it.startsWith("Vehicle", ignoreCase = true) }
+        }
+
         val parsed = mutableListOf<EstimateLineItem>()
-        lines
-            .filterNot {
-                it.startsWith("Line Item", ignoreCase = true) ||
-                    it.startsWith("Vehicle", ignoreCase = true)
+        dataLines.forEach { row ->
+            val cols = splitCsvRow(row)
+            val desc = cols.firstOrNull()?.trim()?.removePrefix("'").orEmpty()
+            if (cols.size >= 3 && desc.isNotBlank()) {
+                val partType = PartType.entries.firstOrNull {
+                    it.name.equals(cols.getOrNull(1)?.trim(), true)
+                } ?: PartType.OEM
+                val hours = cols.getOrNull(2)?.toDoubleOrNull()?.coerceIn(0.0, 60.0) ?: 1.0
+                val partCost = (cols.getOrNull(5) ?: cols.getOrNull(3))
+                    ?.toDoubleOrNull()?.coerceIn(0.0, 25000.0) ?: 0.0
+                val matched = FlatRateCatalog.matchLineDescription(desc)
+                parsed.add(
+                    EstimateLineItem(
+                        id = UUID.randomUUID().toString(),
+                        description = desc.take(120),
+                        category = matched?.category ?: JobCategory.MAINTENANCE,
+                        laborHoursCharged = hours,
+                        partCostQuoted = partCost,
+                        partType = partType,
+                        flatRateJobId = matched?.id,
+                    ),
+                )
             }
-            .forEach { row ->
-                val cols = splitCsvRow(row)
-                val desc = cols.firstOrNull()?.trim()?.removePrefix("'").orEmpty()
-                if (cols.size >= 3 && desc.isNotBlank()) {
-                    val partType = PartType.entries.firstOrNull {
-                        it.name.equals(cols.getOrNull(1)?.trim(), true)
-                    } ?: PartType.OEM
-                    val hours = cols.getOrNull(2)?.toDoubleOrNull()?.coerceIn(0.0, 60.0) ?: 1.0
-                    val partCost = (cols.getOrNull(5) ?: cols.getOrNull(3))
-                        ?.toDoubleOrNull()?.coerceIn(0.0, 25000.0) ?: 0.0
-                    val matched = FlatRateCatalog.matchLineDescription(desc)
-                    parsed.add(
-                        EstimateLineItem(
-                            id = UUID.randomUUID().toString(),
-                            description = desc.take(120),
-                            category = matched?.category ?: JobCategory.MAINTENANCE,
-                            laborHoursCharged = hours,
-                            partCostQuoted = partCost,
-                            partType = partType,
-                            flatRateJobId = matched?.id,
-                        ),
-                    )
-                }
-            }
+        }
         return parsed
     }
 

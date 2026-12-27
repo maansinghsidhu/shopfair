@@ -19,10 +19,10 @@ import com.northfield.shopfair.domain.RegionalRateProfile
 import com.northfield.shopfair.domain.RepairEstimate
 import com.northfield.shopfair.domain.ScannedLineDraft
 import com.northfield.shopfair.domain.ShopParameters
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import java.util.UUID
 
 class EstimateAiScanner(private val context: Context) {
 

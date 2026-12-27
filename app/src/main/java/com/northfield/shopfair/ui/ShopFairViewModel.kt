@@ -8,10 +8,10 @@ import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
-import com.northfield.shopfair.MainActivity
-import com.northfield.shopfair.R
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.northfield.shopfair.MainActivity
+import com.northfield.shopfair.R
 import com.northfield.shopfair.billing.AppTier
 import com.northfield.shopfair.billing.BillingProductId
 import com.northfield.shopfair.billing.EntitlementRepository
@@ -37,6 +37,8 @@ import com.northfield.shopfair.domain.RegionalRateProfile
 import com.northfield.shopfair.domain.RepairEstimate
 import com.northfield.shopfair.domain.ShopComparisonEntry
 import com.northfield.shopfair.domain.ShopParameters
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -46,8 +48,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.UUID
 
 enum class AppDestination {
     WORKBENCH,

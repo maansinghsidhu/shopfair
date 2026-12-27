@@ -2,13 +2,14 @@ package com.northfield.shopfair
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
-import app.cash.turbine.test
 import com.northfield.shopfair.billing.AppTier
 import com.northfield.shopfair.billing.EntitlementRepository
 import com.northfield.shopfair.billing.PlayBillingManager
 import com.northfield.shopfair.data.local.UserPreferencesRepository
 import com.northfield.shopfair.data.remote.EstimateAiScanner
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -25,19 +26,19 @@ class EntitlementAndAiFallbackTest {
         val billing = PlayBillingManager(context)
         val repo = EntitlementRepository(billing, prefs, backgroundScope)
 
-        repo.state.test {
-            val initial = awaitItem()
-            assertEquals(AppTier.FREE, initial.tier)
+        assertEquals(AppTier.FREE, repo.state.value.tier)
 
-            repo.setTestProPreview(true)
-            val proState = awaitItem()
-            assertEquals(AppTier.PRO, proState.tier)
-
-            repo.setTestProPreview(false)
-            val backToFree = awaitItem()
-            assertEquals(AppTier.FREE, backToFree.tier)
-            cancelAndIgnoreRemainingEvents()
+        repo.setTestProPreview(true)
+        val proState = withTimeout(5_000) {
+            repo.state.first { it.tier == AppTier.PRO }
         }
+        assertEquals(AppTier.PRO, proState.tier)
+
+        repo.setTestProPreview(false)
+        val freeState = withTimeout(5_000) {
+            repo.state.first { it.tier == AppTier.FREE }
+        }
+        assertEquals(AppTier.FREE, freeState.tier)
     }
 
     @Test

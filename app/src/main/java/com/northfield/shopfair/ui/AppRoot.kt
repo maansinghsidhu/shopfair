@@ -60,9 +60,9 @@ import com.northfield.shopfair.ui.screens.CompareScreen
 import com.northfield.shopfair.ui.screens.SettingsScreen
 import com.northfield.shopfair.ui.screens.WorkbenchScreen
 import com.northfield.shopfair.ui.theme.ShopFairTheme
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import java.io.File
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
