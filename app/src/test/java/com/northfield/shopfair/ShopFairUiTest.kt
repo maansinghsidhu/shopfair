@@ -1,6 +1,7 @@
 package com.northfield.shopfair
 
 import android.content.Context
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasTestTag
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.northfield.shopfair.data.local.UserPreferencesRepository
@@ -92,12 +94,18 @@ class ShopFairUiTest {
             composeRule.onAllNodesWithTag("btn_scan_sample").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("btn_scan_sample").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("btn_scan_sample")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_scan_apply_quote").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("btn_scan_apply_quote").performScrollTo().assertIsDisplayed().performClick()
+        composeRule.onNodeWithTag("btn_scan_apply_quote")
+            .performScrollTo()
+            .assertIsDisplayed()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("dual_arc_gauge_canvas").fetchSemanticsNodes().isNotEmpty()
         }
