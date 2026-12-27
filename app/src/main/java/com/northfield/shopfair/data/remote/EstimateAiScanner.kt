@@ -191,7 +191,9 @@ class EstimateAiScanner(private val context: Context) {
             ?.groupValues?.getOrNull(1)?.toDoubleOrNull() ?: 165.0
 
         val parsedLines = mutableListOf<ScannedLineDraft>()
-        val linePattern = Regex("""([A-Za-z0-9 &/()-]{4,60})[:\-\s]+(\d+(?:\.\d+)?)\s*(?:hr|hrs|h)\b.*?\$?(\d+(?:\.\d+)?)?""")
+        val linePattern = Regex(
+            """([A-Za-z0-9 &/()-]{4,60})[:\-\s]+(\d+(?:\.\d+)?)\s*(?:hr|hrs|h)\b.*?\$?(\d+(?:\.\d+)?)?""",
+        )
         rawText.lineSequence().take(40).forEach { line ->
             val m = linePattern.find(line.trim())
             if (m != null) {
@@ -245,6 +247,7 @@ class EstimateAiScanner(private val context: Context) {
     }
 
     private fun buildExtractionPrompt(extraText: String? = null): String {
+        val categories = JobCategory.entries.joinToString("|") { it.name }
         val suffix = if (extraText.isNullOrBlank()) "" else "\nEstimate text:\n$extraText"
         return """
             Extract this automotive repair estimate into strict JSON matching:
@@ -257,7 +260,7 @@ class EstimateAiScanner(private val context: Context) {
               "lines": [
                 {
                   "description": "string",
-                  "category": "BRAKES|ENGINE_TIMING|ELECTRICAL|SUSPENSION|COOLING_AC|DRIVETRAIN|EXHAUST_FUEL|MAINTENANCE",
+                  "category": "$categories",
                   "laborHours": 1.2,
                   "partCost": 180.0,
                   "partType": "OEM|AFTERMARKET|REMAN"

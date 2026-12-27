@@ -214,10 +214,9 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
                             onSyncNow = viewModel::syncQuotesNow,
                             onSignOut = viewModel::signOut,
                             onOpenPrivacyPolicy = {
-                                val intent = Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse("https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#shopfair"),
-                                )
+                                val url = "https://maansinghsidhu.github.io/" +
+                                    "northfield-software-ltd/privacy-policy.html#shopfair"
+                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
                                 runCatching { context.startActivity(intent) }
                             },
                             modifier = contentModifier,

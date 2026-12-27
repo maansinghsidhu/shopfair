@@ -69,7 +69,7 @@
     <string name="question_markup_fmt">%1$s applique une marge de %2$.2fx sur les pièces ; pouvez-vous aligner sur le tarif public (~%3$.0f $ en moins) ?</string>
     <string name="question_oem_fmt">Pouvons-nous utiliser des pièces de rechange équivalentes pour économiser ~%1$.0f $ ?</string>
     <string name="question_supplies_fmt">Les frais d\'atelier dépassent le plafond habituel de ~%1$.0f $ ; pouvez-vous les réduire ?</string>
-    <string name="question_rate_fmt">Votre taux de %1$.0f $/h dépasse la moyenne locale ; un geste commercial est-il possible (~%2$.0f $ d'écart) ?</string>
+    <string name="question_rate_fmt">Votre taux de %1$.0f $/h dépasse la moyenne locale ; un geste commercial est-il possible (~%2$.0f $ d\'écart) ?</string>
 
     <!-- Line Editor & Quote Dialog -->
     <string name="dialog_add_line_title">Ajouter une ligne de réparation</string>

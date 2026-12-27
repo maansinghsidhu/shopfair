@@ -88,8 +88,10 @@ object QuoteFairnessEngine {
         val overlapSavingsTotal = overlapFindings.sumOf { it.estimatedSavings }
 
         val totalHoursCharged = lineAudits.sumOf { it.chargedHours }
-        val totalBenchLow = (lineAudits.sumOf { it.benchmarkHoursLow } - overlapHoursTotal * 0.7).coerceAtLeast(0.0)
-        val totalBenchHigh = (lineAudits.sumOf { it.benchmarkHoursHigh } - overlapHoursTotal * 0.5).coerceAtLeast(totalBenchLow)
+        val totalBenchLow = (lineAudits.sumOf { it.benchmarkHoursLow } - overlapHoursTotal * 0.7)
+            .coerceAtLeast(0.0)
+        val totalBenchHigh = (lineAudits.sumOf { it.benchmarkHoursHigh } - overlapHoursTotal * 0.5)
+            .coerceAtLeast(totalBenchLow)
 
         val totalLaborCost = (totalHoursCharged * safeRate).roundToCents()
         val totalPartsCost = lineAudits.sumOf { it.partQuoted }.roundToCents()
@@ -146,8 +148,10 @@ object QuoteFairnessEngine {
         )
 
         val laborRating = when {
-            totalHoursCharged <= totalBenchHigh * 1.08 + 0.2 && safeRate <= safeBenchmarkRate * 1.18 -> FairnessRating.FAIR
-            totalHoursCharged <= totalBenchHigh * 1.30 + 0.4 && safeRate <= safeBenchmarkRate * 1.38 -> FairnessRating.ELEVATED
+            totalHoursCharged <= totalBenchHigh * 1.08 + 0.2 &&
+                safeRate <= safeBenchmarkRate * 1.18 -> FairnessRating.FAIR
+            totalHoursCharged <= totalBenchHigh * 1.30 + 0.4 &&
+                safeRate <= safeBenchmarkRate * 1.38 -> FairnessRating.ELEVATED
             else -> FairnessRating.HIGH
         }
 
@@ -303,9 +307,11 @@ object QuoteFairnessEngine {
     private fun inferAssemblyGroup(description: String): AssemblyGroup {
         val lower = description.lowercase()
         return when {
-            lower.contains("front") && (lower.contains("pad") || lower.contains("rotor") || lower.contains("caliper")) ->
+            lower.contains("front") &&
+                (lower.contains("pad") || lower.contains("rotor") || lower.contains("caliper")) ->
                 AssemblyGroup.FRONT_BRAKE_CORNER
-            lower.contains("rear") && (lower.contains("pad") || lower.contains("rotor") || lower.contains("caliper")) ->
+            lower.contains("rear") &&
+                (lower.contains("pad") || lower.contains("rotor") || lower.contains("caliper")) ->
                 AssemblyGroup.REAR_BRAKE_CORNER
             lower.contains("timing") || lower.contains("water pump") ->
                 AssemblyGroup.TIMING_COVER_BELT
@@ -386,7 +392,9 @@ object QuoteFairnessEngine {
             )
         }
 
-        lineAudits.filter { it.partsFairness != FairnessRating.FAIR && it.partQuoted > 0.0 }.forEachIndexed { idx, line ->
+        lineAudits
+            .filter { it.partsFairness != FairnessRating.FAIR && it.partQuoted > 0.0 }
+            .forEachIndexed { idx, line ->
             val fairPartMax = (line.estimatedWholesale * 1.55).roundToCents()
             val delta = (line.partQuoted - fairPartMax).coerceAtLeast(0.0).roundToCents()
             if (delta >= 15.0) {

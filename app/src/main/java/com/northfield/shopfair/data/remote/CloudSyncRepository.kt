@@ -107,7 +107,8 @@ class CloudSyncRepository(private val context: Context) {
         val auth = getTenantAuth() ?: return@withContext Result.failure(IllegalStateException("Auth unavailable."))
         val uid = auth.currentUser?.uid
             ?: return@withContext Result.failure(IllegalStateException("Sign in to sync quotes to cloud."))
-        val db = getNamedFirestore() ?: return@withContext Result.failure(IllegalStateException("Firestore unavailable."))
+        val db = getNamedFirestore()
+            ?: return@withContext Result.failure(IllegalStateException("Firestore unavailable."))
 
         mutableState.value = mutableState.value.copy(isSyncing = true)
         return@withContext runCatching {
