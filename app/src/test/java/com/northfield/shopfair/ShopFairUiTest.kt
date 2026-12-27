@@ -49,13 +49,15 @@ class ShopFairUiTest {
         composeRule.onNodeWithTag("dual_arc_gauge_canvas").assertIsDisplayed()
         composeRule.onNodeWithTag("top_tier_badge").assertTextContains("FREE")
 
-        composeRule.onNodeWithTag("workbench_list").performScrollToNode(hasTestTag("controls_panel"))
+        composeRule.onNodeWithTag("workbench_list").performScrollToNode(hasTestTag("rate_chip_105"))
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("rate_chip_105").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithText("$105/hr").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("$105/hr").fetchSemanticsNodes().size >= 2
         }
         composeRule.onNodeWithTag("active_shop_rate_text").assertTextContains("$105/hr")
 
+        composeRule.onNodeWithTag("workbench_list").performScrollToNode(hasTestTag("part_tier_aftermarket"))
         composeRule.onNodeWithTag("part_tier_aftermarket").performClick()
         composeRule.waitForIdle()
         composeRule.onNodeWithTag("workbench_list").performScrollToNode(hasTestTag("kpi_quoted_total"))
@@ -78,7 +80,7 @@ class ShopFairUiTest {
 
         composeRule.onNodeWithTag("nav_settings").performClick()
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("billing_card"))
+        composeRule.onNodeWithTag("settings_list").performScrollToNode(hasTestTag("switch_debug_pro_preview"))
         composeRule.onNodeWithTag("switch_debug_pro_preview").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithText("PRO").fetchSemanticsNodes().isNotEmpty()
@@ -89,11 +91,13 @@ class ShopFairUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_scan_sample").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_scan_sample").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_scan_sample").performScrollTo().assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("btn_scan_apply_quote").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("btn_scan_apply_quote").performScrollTo().performClick()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_scan_apply_quote").performScrollTo().assertIsDisplayed().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("dual_arc_gauge_canvas").fetchSemanticsNodes().isNotEmpty()
         }
