@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">ShopFair</string>
     <string name="app_tagline">Ulasan Kutipan Spesifikasi Garasi</string>
 
-    <!-- Navigation & Top Bar -->
+    
     <string name="nav_workbench">Meja Kerja</string>
     <string name="nav_compare">Bandingkan</string>
     <string name="nav_catalog">Tarif Tetap</string>
@@ -17,7 +17,7 @@
     <string name="cd_edit_line_item">Edit item baris perbaikan</string>
     <string name="cd_gauge_semantics">Pengukur takometer kewajaran jam kerja dan markup suku cadang</string>
 
-    <!-- App Shortcuts & Glance Widget -->
+    
     <string name="shortcut_brake_short">Cek Rem</string>
     <string name="shortcut_brake_long">Cek Kutipan Rem</string>
     <string name="shortcut_scan_short">Pindai Kutipan</string>
@@ -28,7 +28,7 @@
     <string name="widget_score_fmt">Skor %1$d/100</string>
     <string name="widget_scan_cta">Pindai</string>
 
-    <!-- Workbench Screen & Dual-Arc Gauge -->
+    
     <string name="workbench_quote_selector">Perkiraan Aktif</string>
     <string name="workbench_new_quote">Kutipan Baru</string>
     <string name="workbench_load_brake_sample">Cek Rem</string>
@@ -71,7 +71,7 @@
     <string name="question_supplies_fmt">Perlengkapan bengkel melebihi batas dolar tipikal sebesar ~$%1$.0f—dapatkah Anda membatasi biaya ini?</string>
     <string name="question_rate_fmt">Tarif $%1$.0f/jam Anda melebihi tolok ukur lokal—apakah ada diskon multi-pekerjaan (~$%2$.0f)?</string>
 
-    <!-- Line Editor & Quote Dialog -->
+    
     <string name="dialog_add_line_title">Tambah Baris Perbaikan</string>
     <string name="dialog_edit_line_title">Edit Baris Perbaikan</string>
     <string name="field_job_description">Deskripsi Pekerjaan</string>
@@ -86,7 +86,7 @@
     <string name="action_retry">Coba Lagi</string>
     <string name="action_delete">Hapus</string>
 
-    <!-- Compare, AI Scanner & Export Screen -->
+    
     <string name="compare_title">Bandingkan &amp; Pendapat Kedua</string>
     <string name="compare_matrix_title">Matriks Tarif Bengkel Regional</string>
     <string name="compare_matrix_subtitle">Bandingkan cakupan perbaikan persis ini di seluruh tarif per jam independen, nasional, dan dealer.</string>
@@ -107,19 +107,19 @@
     <string name="export_success_msg">Ekspor siap dibagikan</string>
     <string name="export_error_msg">Tidak dapat mengekspor file</string>
 
-    <!-- AI Scanner Modal Sheet -->
+    
     <string name="scanner_sheet_title">Pemindai Perkiraan AI</string>
     <string name="scanner_paste_hint">Tempel teks perkiraan mekanik (mis. Kampas Rem Depan 1.8 jam $180)…</string>
     <string name="scanner_pick_file">Pilih Foto / PDF</string>
     <string name="scanner_take_photo">Potret Kamera</string>
-    <string name="scanner_run_text">Analisis Teks Kutipan</string>
+    <string name="scanner_camera_denied">Izin kamera ditolak. Gunakan Pilih Foto / PDF sebagai gantinya.</string><string name="scanner_run_text">Analisis Teks Kutipan</string>
     <string name="scanner_run_sample">Jalankan Pemindaian Sampel</string>
     <string name="scanner_loading">Mengekstrak jam kerja dan markup suku cadang…</string>
     <string name="scanner_preview_badge">Penguraian Pratinjau Offline</string>
     <string name="scanner_live_badge">Gemini 2.5 Flash Langsung</string>
     <string name="scanner_apply_quote">Muat ke Meja Kerja</string>
 
-    <!-- Flat-Rate Catalog Screen -->
+    
     <string name="catalog_title">Panduan Tenaga Kerja Tarif Tetap</string>
     <string name="catalog_subtitle">120+ pekerjaan tolok ukur otomotif offline</string>
     <string name="catalog_search_hint">Cari rem, timing belt, alternator…</string>
@@ -137,7 +137,7 @@
     <string name="cat_exhaust_fuel">Knalpot &amp; Bahan Bakar</string>
     <string name="cat_maintenance">Pemeliharaan</string>
 
-    <!-- Settings, Cloud Sync & Pro Paywall -->
+    
     <string name="settings_title">Pengaturan ShopFair</string>
     <string name="settings_defaults_section">Tolok Ukur &amp; Tampilan</string>
     <string name="settings_dynamic_color">Warna Dinamis Material You</string>
@@ -159,7 +159,7 @@
     <string name="settings_privacy_policy">Kebijakan Privasi</string>
     <string name="settings_disclaimer">Tolok ukur tenaga kerja adalah perkiraan referensi konsumen tarif tetap; verifikasi karat, trim, atau kondisi diagnostik khusus kendaraan dengan teknisi Anda.</string>
 
-    <!-- Paywall Sheet -->
+    
     <string name="paywall_title">Buka Kunci ShopFair Pro</string>
     <string name="paywall_subtitle">Tangkap markup bengkel tersembunyi pada setiap perkiraan perbaikan kertas atau PDF.</string>
     <string name="paywall_feat_ai">Pemindai perkiraan kusut &amp; PDF Gemini 2.5 Flash</string>

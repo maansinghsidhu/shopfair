@@ -1,8 +1,10 @@
 package com.northfield.shopfair.ui
 
+import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -11,6 +13,7 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -39,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -49,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.northfield.shopfair.R
@@ -72,7 +77,9 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
     val activity = context as? Activity
     val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
-    var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
+    val exportErrorMsg = stringResource(R.string.export_error_msg)
+    val cameraDeniedMsg = stringResource(R.string.scanner_camera_denied)
+    var pendingCameraUriString by rememberSaveable { mutableStateOf<String?>(null) }
 
     val filePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
@@ -82,8 +89,28 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture(),
     ) { success ->
-        val uri = pendingCameraUri
+        val uri = pendingCameraUriString?.let(Uri::parse)
         if (success && uri != null) viewModel.scanSharedOrPickedUri(uri)
+    }
+    fun launchCameraCapture() {
+        val scanDir = File(context.cacheDir, "scans").apply { mkdirs() }
+        val photoFile = File(scanDir, "quote-${System.currentTimeMillis()}.jpg")
+        val uri = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            photoFile,
+        )
+        pendingCameraUriString = uri.toString()
+        cameraLauncher.launch(uri)
+    }
+    val cameraPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        if (granted) {
+            launchCameraCapture()
+        } else {
+            scope.launch { snackbarHostState.showSnackbar(cameraDeniedMsg) }
+        }
     }
 
     LaunchedEffect(uiState.snackbarMessage) {
@@ -137,6 +164,8 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
                         context = context,
                         activity = activity,
                         scope = scope,
+                        snackbarHostState = snackbarHostState,
+                        exportErrorMsg = exportErrorMsg,
                         modifier = Modifier.weight(1f),
                     )
                 }
@@ -159,15 +188,15 @@ fun ShopFairAppRoot(viewModel: ShopFairViewModel) {
                     onRunSampleScan = viewModel::runSampleScan,
                     onPickFile = { filePickerLauncher.launch(arrayOf("image/*", "application/pdf")) },
                     onTakePhoto = {
-                        val scanDir = File(context.cacheDir, "scans").apply { mkdirs() }
-                        val photoFile = File(scanDir, "quote-${System.currentTimeMillis()}.jpg")
-                        val uri = FileProvider.getUriForFile(
+                        val hasCamera = ContextCompat.checkSelfPermission(
                             context,
-                            "${context.packageName}.fileprovider",
-                            photoFile,
-                        )
-                        pendingCameraUri = uri
-                        cameraLauncher.launch(uri)
+                            Manifest.permission.CAMERA,
+                        ) == PackageManager.PERMISSION_GRANTED
+                        if (hasCamera) {
+                            launchCameraCapture()
+                        } else {
+                            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                        }
                     },
                     onApplyToWorkbench = viewModel::applyScannedEstimateToWorkbench,
                     onDismiss = viewModel::closeScanner,
@@ -184,6 +213,8 @@ private fun ShopFairScreenHost(
     context: Context,
     activity: Activity?,
     scope: CoroutineScope,
+    snackbarHostState: SnackbarHostState,
+    exportErrorMsg: String,
     modifier: Modifier = Modifier,
 ) {
     when (uiState.destination) {
@@ -208,16 +239,24 @@ private fun ShopFairScreenHost(
             },
             onExportCsv = {
                 scope.launch {
-                    viewModel.exportCsvShareIntent().onSuccess { intent ->
-                        context.startActivity(Intent.createChooser(intent, null))
-                    }
+                    viewModel.exportCsvShareIntent()
+                        .onSuccess { intent ->
+                            context.startActivity(Intent.createChooser(intent, null))
+                        }
+                        .onFailure {
+                            snackbarHostState.showSnackbar(exportErrorMsg)
+                        }
                 }
             },
             onExportPdf = {
                 scope.launch {
-                    viewModel.exportPdfShareIntent().onSuccess { intent ->
-                        context.startActivity(Intent.createChooser(intent, null))
-                    }
+                    viewModel.exportPdfShareIntent()
+                        .onSuccess { intent ->
+                            context.startActivity(Intent.createChooser(intent, null))
+                        }
+                        .onFailure {
+                            snackbarHostState.showSnackbar(exportErrorMsg)
+                        }
                 }
             },
             onSelectEstimate = {
@@ -274,7 +313,7 @@ private fun ShopFairNavRail(
     current: AppDestination,
     onSelect: (AppDestination) -> Unit,
 ) {
-    NavigationRail {
+    NavigationRail(modifier = Modifier.displayCutoutPadding()) {
         AppDestination.entries.forEach { dest ->
             NavigationRailItem(
                 selected = current == dest,
@@ -303,6 +342,7 @@ private fun ShopFairTopBar(
             modifier = Modifier
                 .fillMaxWidth()
                 .statusBarsPadding()
+                .displayCutoutPadding()
                 .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),

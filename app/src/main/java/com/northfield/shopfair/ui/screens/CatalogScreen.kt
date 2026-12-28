@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,8 +45,11 @@ fun CatalogScreen(
     onAddJobToEstimate: (FlatRateJob) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var query by remember { mutableStateOf("") }
-    var selectedCategory by remember { mutableStateOf<JobCategory?>(null) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var selectedCategoryName by rememberSaveable { mutableStateOf<String?>(null) }
+    val selectedCategory = selectedCategoryName?.let { name ->
+        JobCategory.entries.firstOrNull { it.name == name }
+    }
 
     val filteredJobs = remember(query, selectedCategory) {
         val q = query.trim().lowercase()
@@ -91,7 +95,7 @@ fun CatalogScreen(
             item {
                 FilterChip(
                     selected = selectedCategory == null,
-                    onClick = { selectedCategory = null },
+                    onClick = { selectedCategoryName = null },
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                     label = { Text(stringResource(R.string.catalog_all_categories)) },
                 )
@@ -99,7 +103,7 @@ fun CatalogScreen(
             items(JobCategory.entries) { cat ->
                 FilterChip(
                     selected = selectedCategory == cat,
-                    onClick = { selectedCategory = if (selectedCategory == cat) null else cat },
+                    onClick = { selectedCategoryName = if (selectedCategory == cat) null else cat.name },
                     modifier = Modifier.defaultMinSize(minHeight = 48.dp),
                     label = { Text(categoryLabel(cat)) },
                 )

@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">ShopFair</string>
     <string name="app_tagline">Garage Spec Quote Reviewer</string>
 
-    <!-- Navigation & Top Bar -->
+    
     <string name="nav_workbench">Workbench</string>
     <string name="nav_compare">Compare</string>
     <string name="nav_catalog">Flat-Rate</string>
@@ -17,7 +17,7 @@
     <string name="cd_edit_line_item">Edit repair line item</string>
     <string name="cd_gauge_semantics">Labor hours and parts markup fairness tachometer gauge</string>
 
-    <!-- App Shortcuts & Glance Widget -->
+    
     <string name="shortcut_brake_short">Brake Check</string>
     <string name="shortcut_brake_long">Check Brake Quote</string>
     <string name="shortcut_scan_short">Scan Quote</string>
@@ -28,7 +28,7 @@
     <string name="widget_score_fmt">Score %1$d/100</string>
     <string name="widget_scan_cta">Scan</string>
 
-    <!-- Workbench Screen & Dual-Arc Gauge -->
+    
     <string name="workbench_quote_selector">Active Estimate</string>
     <string name="workbench_new_quote">New Quote</string>
     <string name="workbench_load_brake_sample">Brake Check</string>
@@ -71,7 +71,7 @@
     <string name="question_supplies_fmt">Shop supplies exceed the typical dollar cap by ~$%1$.0f—can you cap this fee?</string>
     <string name="question_rate_fmt">Your $%1$.0f/hr rate exceeds the local benchmark—is there a multi-job discount (~$%2$.0f)?</string>
 
-    <!-- Line Editor & Quote Dialog -->
+    
     <string name="dialog_add_line_title">Add Repair Line</string>
     <string name="dialog_edit_line_title">Edit Repair Line</string>
     <string name="field_job_description">Job Description</string>
@@ -86,7 +86,7 @@
     <string name="action_retry">Retry</string>
     <string name="action_delete">Delete</string>
 
-    <!-- Compare, AI Scanner & Export Screen -->
+    
     <string name="compare_title">Compare &amp; Second Opinion</string>
     <string name="compare_matrix_title">Regional Shop Rate Matrix</string>
     <string name="compare_matrix_subtitle">Compare this exact repair scope across independent, national, and dealer hourly rates.</string>
@@ -107,19 +107,19 @@
     <string name="export_success_msg">Export ready to share</string>
     <string name="export_error_msg">Could not export file</string>
 
-    <!-- AI Scanner Modal Sheet -->
+    
     <string name="scanner_sheet_title">AI Estimate Scanner</string>
     <string name="scanner_paste_hint">Paste mechanic estimate text (e.g. Front Brake Pads 1.8 hrs $180)…</string>
     <string name="scanner_pick_file">Pick Photo / PDF</string>
     <string name="scanner_take_photo">Camera Snap</string>
-    <string name="scanner_run_text">Analyze Quote Text</string>
+    <string name="scanner_camera_denied">Camera permission denied. Use Pick Photo / PDF instead.</string><string name="scanner_run_text">Analyze Quote Text</string>
     <string name="scanner_run_sample">Run Sample Scan</string>
     <string name="scanner_loading">Extracting labor hours and parts markup…</string>
     <string name="scanner_preview_badge">Offline Preview Parse</string>
     <string name="scanner_live_badge">Gemini 2.5 Flash Live</string>
     <string name="scanner_apply_quote">Load Into Workbench</string>
 
-    <!-- Flat-Rate Catalog Screen -->
+    
     <string name="catalog_title">Flat-Rate Labor Guide</string>
     <string name="catalog_subtitle">120+ offline automotive benchmark jobs</string>
     <string name="catalog_search_hint">Search brakes, timing belt, alternator…</string>
@@ -137,7 +137,7 @@
     <string name="cat_exhaust_fuel">Exhaust &amp; Fuel</string>
     <string name="cat_maintenance">Maintenance</string>
 
-    <!-- Settings, Cloud Sync & Pro Paywall -->
+    
     <string name="settings_title">ShopFair Settings</string>
     <string name="settings_defaults_section">Benchmarks &amp; Appearance</string>
     <string name="settings_dynamic_color">Material You Dynamic Color</string>
@@ -159,7 +159,7 @@
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_disclaimer">Labor benchmarks are flat-rate consumer reference estimates; verify vehicle-specific rust, trim, or diagnostic conditions with your technician.</string>
 
-    <!-- Paywall Sheet -->
+    
     <string name="paywall_title">Unlock ShopFair Pro</string>
     <string name="paywall_subtitle">Catch hidden shop markups on every paper or PDF repair estimate.</string>
     <string name="paywall_feat_ai">Gemini 2.5 Flash crumpled-estimate &amp; PDF scanner</string>

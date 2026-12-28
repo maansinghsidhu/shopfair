@@ -47,7 +47,7 @@ class MainActivity : ComponentActivity() {
                 viewModel.navigateTo(AppDestination.WORKBENCH)
             }
             ACTION_CHECK_BRAKE_QUOTE -> viewModel.loadBrakeCheckPreset()
-            ACTION_SCAN_ESTIMATE -> viewModel.openScanner(requireProGate = false)
+            ACTION_SCAN_ESTIMATE -> viewModel.openScanner(requireProGate = true)
             ACTION_FLAT_RATE_LOOKUP -> viewModel.navigateTo(AppDestination.CATALOG)
             Intent.ACTION_SEND -> {
                 val streamUri: Uri? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

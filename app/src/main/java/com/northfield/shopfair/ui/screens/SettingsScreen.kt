@@ -97,7 +97,7 @@ private fun SettingsDefaultsCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("billing_card"),
+            .testTag("defaults_card"),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -241,7 +241,7 @@ private fun SettingsCloudSyncCard(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("billing_card"),
+            .testTag("cloud_sync_card"),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),
@@ -301,7 +301,7 @@ private fun SettingsPrivacyCard(onOpenPrivacyPolicy: () -> Unit) {
         color = MaterialTheme.colorScheme.surfaceContainerLow,
         modifier = Modifier
             .fillMaxWidth()
-            .testTag("billing_card"),
+            .testTag("privacy_card"),
     ) {
         Column(
             modifier = Modifier.padding(14.dp),

@@ -4,10 +4,13 @@
 
 # Kotlin Serialization models (AI JSON responses, Cloud Sync, Quote payloads)
 -keepattributes SourceFile,LineNumberTable
--keepclassmembers class * {
-    @kotlinx.serialization.Serializable <fields>;
-}
+-keep @kotlinx.serialization.Serializable class com.northfield.shopfair.** { *; }
 -keep,includedescriptorclasses class com.northfield.shopfair.domain.**$$serializer { *; }
+
+# ViewModel (AndroidViewModelFactory reflection)
+-keep class * extends androidx.lifecycle.AndroidViewModel {
+    public <init>(android.app.Application);
+}
 -keepclassmembers class com.northfield.shopfair.domain.** {
     *** Companion;
 }
