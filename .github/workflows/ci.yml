@@ -118,28 +118,6 @@ jobs:
       - name: Free disk space for Android emulator
         run: sudo rm -rf /usr/share/dotnet /usr/share/swift /opt/ghc
 
-      - name: AVD Cache
-        uses: actions/cache@v4
-        id: avd-cache
-        with:
-          path: |
-            ~/.android/avd/*
-            ~/.android/adb*
-          key: avd-api33-pixel6-v1
-
-      - name: Create AVD snapshot on cache miss
-        if: steps.avd-cache.outputs.cache-hit != 'true'
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 33
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: true
-          script: echo "Generated AVD snapshot."
-
       - name: Run KVM Android Emulator, Maestro E2E Flows & Logcat 0-Crash Gate
         id: maestro
         uses: reactivecircus/android-emulator-runner@v2
@@ -148,8 +126,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          force-avd-creation: false
-          emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          force-avd-creation: true
+          emulator-options: -no-snapshot -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: true
           script: bash .github/scripts/run-maestro-e2e.sh
 
